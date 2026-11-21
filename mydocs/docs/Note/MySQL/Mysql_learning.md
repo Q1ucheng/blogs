@@ -16,7 +16,7 @@ pip install pymysql -i https://pypi.tuna.tsinghua.edu.cn/simple
 
 下载完成打开，新建（输入任意名称）--> 设置密码：
 
-![](.\pic\image-20240805154435632.png)
+![](.\pic\image-20240805154435632.webp)
 
 结果报错：
 
@@ -29,7 +29,7 @@ can't connect to serve on 'localhost' (10061)
 
 > 发现一个小技巧，可以使用`pip show <package_name>`来找到`Location`（与后文无关）
 >
-> ![](.\pic\image-20240805163729860.png)
+> ![](./pic/image-20240805163729860.png)
 
 下载MySQL：[Download MySQL Community Server](https://dev.mysql.com/downloads/mysql/)
 
@@ -99,7 +99,7 @@ MySQL 服务正在启动 .
 MySQL 服务已经启动成功。
 ```
 
-![](.\pic\image-20240805165220199.png)
+![](.\pic\image-20240805165220199.webp)
 
 ----
 
@@ -184,7 +184,7 @@ finally:
         con.close()
 ```
 
-![](.\pic\image-20240805171612985.png)
+![](.\pic\image-20240805171612985.webp)
 
 > 继续创建表后需要刷新对象浏览器才能看到新建的结果
 
@@ -192,7 +192,7 @@ finally:
 
 为了测试，可以直接在SQLyog当中修改数据库内容：
 
-![](.\pic\image-20240805172950422.png)
+![](.\pic\image-20240805172950422.webp)
 
 ```python
 from pymysql import Connection
@@ -260,7 +260,7 @@ finally:
 
 刷新就可以看到`insert_man`加入到数据库中了
 
-![](.\pic\image-20240805173936634.png)
+![](.\pic\image-20240805173936634.webp)
 
 更新和删除操作也很简单：
 

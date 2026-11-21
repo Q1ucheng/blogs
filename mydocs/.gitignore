@@ -1,0 +1,10 @@
+# Local build / verification artifacts (not part of the site)
+_shots/
+site_test*/
+site_new/
+_chrome-profile/
+*.bak
+
+# Python
+__pycache__/
+*.py[cod]

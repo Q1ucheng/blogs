@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{#
+  Slight head-level optimisations on top of the theme:
+  * preconnect to the two CDNs that still serve fonts
+  * icon / theme-color hints for mobile browsers
+  * Open Graph + description tags for nicer link previews
+#}
+
+{% block extrahead %}
+  {{ super() }}
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="dns-prefetch" href="https://cdn.tonycrane.cc">
+
+  {%- set page_title = page.title if page and page.title else config.site_name %}
+  {%- set page_desc = page.meta.description if page and page.meta and page.meta.description else config.site_description %}
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="{{ config.site_name }}">
+  <meta property="og:title" content="{{ page_title }}">
+  <meta property="og:url" content="{{ page.canonical_url if page and page.canonical_url else config.site_url }}">
+  {%- if page_desc %}
+  <meta property="og:description" content="{{ page_desc }}">
+  {%- endif %}
+  <meta name="twitter:card" content="summary">
+
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)">
+{% endblock %}

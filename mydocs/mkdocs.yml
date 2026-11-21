@@ -1,31 +1,40 @@
 site_name: Wayne's blogs
 site_url: https://q1ucheng.github.io/blogs/
 site_author: Wayne
+site_description: >-
+  Wayne 的学习笔记 —— CS61A、CS106B、STM32、Linux/ROS2、PyQt 与科研记录。
 
 # Repository, 用于生成右上角的仓库链接
 repo_name: Q1ucheng/blogs
 repo_url: https://github.com/Q1ucheng/blogs
 
 theme:
+  name: material
+  language: zh
+  custom_dir: overrides
   icon:
     repo: fontawesome/brands/github    # 更改右上角仓库图标
     logo: material/marker              # 更改左上角网站logo(marker是一支钢笔)
-    # admonition:
-    #   <type>: <icon> 
-  name: material
+  font: false                          # 不再加载 Google Fonts（正文/代码字体在 extra.css 中指定）
   features:
-    - navigation.top   # 返回顶部的按钮 在上滑时出现
-    - admonition
-    - navigation.footer
-    - navigation.tabs
-    - navigation.sections
-    - navigation.path
+    - navigation.top          # 返回顶部的按钮 在上滑时出现
+    - navigation.tabs         # 顶部导航标签
+    - navigation.tracking     # URL 随滚动同步
+    - navigation.footer       # 上一页/下一页
+    - navigation.path         # 面包屑
+    - navigation.instant      # SPA 式站内跳转（无整页刷新）
+    - navigation.instant.prefetch   # 悬停即预取目标页面
+    - navigation.instant.progress   # 顶部加载进度条
+    - header.autohide         # 向下滚动时自动隐藏顶栏，阅读区域更大
     - toc.follow
+    - admonition
     - content.tabs.link
     - content.code.copy
     - content.code.select
-  highlightjs: true
-  palette: 
+    - content.code.annotate
+    - search.suggest
+    - search.highlight
+  palette:
     - media: "(prefers-color-scheme: light)"
       scheme: default
       accent: cyan
@@ -40,6 +49,7 @@ theme:
       toggle:
         icon: material/weather-sunny
         name: Switch to light mode
+
 nav:
   - Home: index.md
   - CS61A:
@@ -70,7 +80,7 @@ nav:
     - Scheme: Note/CS61A/21.Scheme.md
     - Calculation: Note/CS61A/22.Calculation.md
     # - Interpreters: Note/CS61A/23.Interpreters.md
-    - scals.zip: Note/CS61A/24.Scheme部分总和.md
+    - Scheme 项目代码: Note/CS61A/24.Scheme部分总和.md
     - Lab11 & Scheme Project: Note/CS61A/25.Lab11.md
     - Declarative Programming: Note/CS61A/26.Declarative_Programming.md
     - Tables: Note/CS61A/27.Tables.md
@@ -80,62 +90,63 @@ nav:
     - Macros(optional): Note/CS61A/31.Macros.md
     - Final Example: Note/CS61A/32.Final_Example.md
     - Conclusions🎉: Note/CS61A/Conclusions.md
+  - CS106B:
+    - Welcome to CS 106B: Note/CS106B/Lecture01.md
+    - Functions and Strings: Note/CS106B/Lecture02.md
+    - Vector and Grid: Note/CS106B/Lecture03.md
+    - File I/O and Debugging: Note/CS106B/Lecture04.md
+    - Stacks and Big O: Note/CS106B/Lecture05.md
+  - STM32:
+    - CLion中编辑STM32CubeMX项目的工作流: Note/STM32/00_CLion_STM32_Related.md
+    - GPIO 输入输出控制: Note/STM32/01_GPIO.md
+    - USART串口通信: Note/STM32/02_USART.md
+    - TIM 基本定时器: Note/STM32/03_TIM.md
+    - TIM 通用定时器与 PWM: Note/STM32/04_TIM_PWM.md
   - Note: 
-    # - CS61A Fall20:
-    #   - introduction: Note/CS61A/1. CS61A Structure and Interpretation of Computer Programs.md
-    #   - Functions: Note/CS61A/2. Functions.md
-    #   - Control: Note/CS61A/3. Control.md
-    #   - Higher-Order Function: Note/CS61A/4. Higher-Order Function.md
-    #   - Environments: Note/CS61A/5. Environments.md
-    #   - Function example: Note/CS61A/6. Function example.md
-    #   - Recursive Function: Note/CS61A/7. Recursive Function.md
-    #   - Tree Recursion: Note/CS61A/8. Tree Recursion.md
-    #   - Containers:  Note/CS61A/9. Containers.md
-    #   - Data abstraction: Note/CS61A/10. Data abstraction.md
-    #   - Trees: Note/CS61A/11. Trees.md
-    #   - Mutable Values: Note/CS61A/12. Mutable Values.md
     - Tools: 
-      - Git: Note/Git related/Git.md
-      - Github: Note/Git related/Github.md 
-      - Numpy: Note/PyQt6&PySide6/Numpy.md
+      - Git: Note/Git_related/Git.md
+      - Github: Note/Git_related/Github.md 
+      - IDEA 集成 Git: Note/Git_related/IDEA_Git.md
+      - Numpy: Note/PyQt6_and_PySide6/Numpy.md
+      - Matplotlib: Note/PyQt6_and_PySide6/matplotlib.md
     - Ubuntu & Linux: 
-      - 一些基本的配置: Note\Ubuntu related\一些基本的配置.md
+      - Ubuntu22.04与ROS2: Note/Ubuntu_related/一些基本的配置.md
+      - Ubuntu22.04中的小工具: Note/Ubuntu_related/tools.md
+      - MoveIt2教程: Note/Ubuntu_related/moveit2.md
     - MySQL:
       - 记录学习使用MySQL的过程: Note/MySQL/Mysql_learning.md
     - PyQt6 & PySide6:
-      - PyQt6/PySide6: Note/PyQt6&PySide6/PyQt6PySide6.md
-    - Numerical analysis:
-      - 计算方法第二章: Note/Numerical analysis/计算方法第二章.md
-      - NPUCM2024: Note/Numerical analysis/记录.md
+      - PyQt6/PySide6: Note/PyQt6_and_PySide6/PyQt6PySide6.md
     - LaTeX related:
       - 数学建模中的LaTeX代码: Note/LaTeX related/数学建模中的LaTeX代码.md
-    - Markdown related:
+    - Website related:
       - 一些Markdown的用法: Note/Markdown related/practice.md
-    - MkDocs-material:
       - MkDocs部署配置中error的解决: Note/Mkdocs-material/mkdocs部署配置中error的解决.md
       - 设计MkDocs: Note/Mkdocs-material/mkdocs设计.md
       - 尝试用HTML+CSS实现首页打字效果渲染: Note/Mkdocs-material/用HTML+CSS实现首页打字效果渲染.md
-      - 搭建个人主页(github.io)的过程: Note/Mkdocs-material/搭建个人主页（github.io）的过程.md
+    - 零散的笔记:
+      - 计算方法: Note/Numerical analysis/number_analysis.md
+      - 西北工业大学数学建模校赛: Note/Numerical analysis/NPUCM.md
   - Research:
     - 多模态信息融合感知的手势识别方法与系统设计: Research/CSIETPP.md
+    - Ubuntu22.04下的KUKA youbot仿真: Research/kuka_youbot.md
   - Blog: Blog/Blog.md
-    
+
+hooks:
+  - hooks.py
+
+extra_css:
+  - https://cdn.tonycrane.cc/jbmono/jetbrainsmono.css
+  - stylesheets/extra.css
+
 extra_javascript:
-  - javascripts/katex.js
-  - https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.7/katex.min.js
-  - https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.7/contrib/auto-render.min.js
-  # - javascripts/mathjax.js
-  # - https://polyfill.io/v3/polyfill.min.js?features=es6
-  # - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
-# extra_css:
-#   - stylesheets/extra.css
-#   - https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.1.0/style.css
-#   - https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.7/katex.min.css
+  - javascripts/math.js
+  - javascripts/blog.js
 
 extra:
   analytics:
     provider: google
-    property: G-XXXXXXXXXX
+    property: G-R81REJ8SR2
     feedback:
       title: Was this page helpful?
       ratings:
@@ -148,8 +159,8 @@ extra:
           name: This page could be improved
           data: 0
           note: >- 
-            Thanks for your feedback! Help us improve this page by
-            using our <a href="..." target="_blank" rel="noopener">feedback form</a>.
+            Thanks for your feedback! Help us improve this page by opening an
+            <a href="https://github.com/Q1ucheng/blogs/issues" target="_blank" rel="noopener">issue on GitHub</a>.
   generator: false  #删除页脚显示“使用 MkDocs 材料制造”
   social:
     - icon: fontawesome/brands/github
@@ -158,20 +169,6 @@ extra:
       link: https://space.bilibili.com/2001723051?spm_id_from=333.1007.0.0
     - icon: fontawesome/solid/paper-plane
       link: https://ronaldln.github.io/MyPamphlet/
-  alternate:
-    - name: English(功能未开放)
-      link: /en/ 
-      lang: en
-    - name: Chinese(功能未开放)
-      link: /zh/
-      lang: zh
-
-extra_css:
-  - stylesheets/extra.css
-  - https://cdn.tonycrane.cc/jbmono/jetbrainsmono.css
-  # - https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.1.0/style.css
-  - https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.7/katex.min.css
-
 
 markdown_extensions:
   - admonition  # 此配置启用告诫，允许使它们可折叠，并允许在告诫中嵌套任意内容
@@ -209,7 +206,7 @@ markdown_extensions:
       emoji_generator: !!python/name:material.extensions.emoji.to_svg
 
 
-copyright: Copyright &copy; 2023 Wayne # 左下角的版权声明
+copyright: Copyright &copy; 2023–2026 Wayne # 左下角的版权声明
 
 plugins:
   - search:
