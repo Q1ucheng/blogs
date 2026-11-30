@@ -97,3 +97,5 @@ html[data-theme=light] .search-launch:hover,html[data-theme=light] .search-launc
 .blog-archive>h2{font-size:14px;color:var(--muted);font-weight:500;margin:0 0 18px}.blog-archive>a{display:block;padding:22px 0;border-bottom:1px solid var(--line)}.blog-archive>a:first-of-type{padding-top:0}.blog-archive h3{font-size:19px;line-height:1.5;font-weight:550;margin:10px 0}.blog-archive p{font-size:14px}.blog-archive a:hover h3,.blog-feature:hover h2{color:var(--accent)}
 @media(max-width:800px){.blog-layout{grid-template-columns:1fr;gap:55px}.blog-page{padding-bottom:80px}.blog-archive>h2{font-size:16px}}
 @media(max-width:600px){.blog-page{padding-top:100px}.blog-intro h1{font-size:40px}}
+.blog-meta time{color:var(--muted);letter-spacing:normal;font-weight:400;margin-left:.65rem;text-transform:none}
+.article-date{color:var(--muted);font-size:14px;margin:12px 0 0}

@@ -5,15 +5,15 @@
   <title>新版博客的设计与实现 · Wayne's blogs</title>
   <meta name="description" content="Wayne 的学习笔记 —— CS61A、CS106B、STM32、Linux/ROS2、PyQt 与科研记录。">
   <script>try { document.documentElement.dataset.theme = localStorage.getItem('wayne-theme') || 'dark' } catch(e) { document.documentElement.dataset.theme = 'dark' }</script>
-  <link rel="stylesheet" href="../../../stylesheets/new-app.css">
+  <link rel="stylesheet" href="../../stylesheets/new-app.css">
   
-  <script defer src="../../../javascripts/new-app.js"></script>
+  <script defer src="../../javascripts/new-app.js"></script>
 </head>
-<body data-base="../../..">
+<body data-base="../..">
   <aside class="rail" aria-label="Main navigation">
-    <a class="brand" href="../../.." aria-label="Home">W<span>.</span></a>
+    <a class="brand" href="../.." aria-label="Home">W<span>.</span></a>
     <button class="rail-button menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
-    <a class="rail-button" href="../../.." aria-label="Home">⌂</a>
+    <a class="rail-button" href="../.." aria-label="Home">⌂</a>
     <a class="rail-button" href="https://github.com/Q1ucheng" aria-label="GitHub" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.77-.24.77-.54v-2.15c-3.14.68-3.8-1.33-3.8-1.33-.51-1.3-1.25-1.64-1.25-1.64-1.02-.7.08-.68.08-.68 1.13.08 1.72 1.16 1.72 1.16 1 1.72 2.63 1.22 3.27.94.1-.73.39-1.22.71-1.5-2.5-.29-5.14-1.25-5.14-5.54 0-1.22.43-2.22 1.15-3-.11-.28-.5-1.42.11-2.96 0 0 .94-.3 3.08 1.15a10.7 10.7 0 0 1 5.6 0c2.14-1.45 3.07-1.15 3.07-1.15.62 1.54.23 2.68.12 2.96.72.78 1.15 1.78 1.15 3.01 0 4.3-2.64 5.24-5.15 5.52.4.35.76 1.03.76 2.08v3.08c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .8Z"/></svg></a>
     <div class="rail-bottom"><button class="rail-button theme-toggle" aria-label="Toggle light and dark mode">☼</button></div>
   </aside>
@@ -23,190 +23,188 @@
     <div class="layout">
       <nav id="article-navigation" class="sidebar" aria-label="Article navigation">
         <div class="sidebar-heading">Explore <button class="sidebar-close" aria-label="Close navigation">×</button></div>
-        <div class="mobile-actions"><a href="../../.." aria-label="Home" title="Home">⌂</a><button class="theme-toggle" aria-label="Toggle light and dark mode" title="Toggle light and dark mode">☼</button><a href="https://github.com/Q1ucheng" aria-label="GitHub" title="GitHub" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.77-.24.77-.54v-2.15c-3.14.68-3.8-1.33-3.8-1.33-.51-1.3-1.25-1.64-1.25-1.64-1.02-.7.08-.68.08-.68 1.13.08 1.72 1.16 1.72 1.16 1 1.72 2.63 1.22 3.27.94.1-.73.39-1.22.71-1.5-2.5-.29-5.14-1.25-5.14-5.54 0-1.22.43-2.22 1.15-3-.11-.28-.5-1.42.11-2.96 0 0 .94-.3 3.08 1.15a10.7 10.7 0 0 1 5.6 0c2.14-1.45 3.07-1.15 3.07-1.15.62 1.54.23 2.68.12 2.96.72.78 1.15 1.78 1.15 3.01 0 4.3-2.64 5.24-5.15 5.52.4.35.76 1.03.76 2.08v3.08c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .8Z"/></svg></a></div>
+        <div class="mobile-actions"><a href="../.." aria-label="Home" title="Home">⌂</a><button class="theme-toggle" aria-label="Toggle light and dark mode" title="Toggle light and dark mode">☼</button><a href="https://github.com/Q1ucheng" aria-label="GitHub" title="GitHub" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.77-.24.77-.54v-2.15c-3.14.68-3.8-1.33-3.8-1.33-.51-1.3-1.25-1.64-1.25-1.64-1.02-.7.08-.68.08-.68 1.13.08 1.72 1.16 1.72 1.16 1 1.72 2.63 1.22 3.27.94.1-.73.39-1.22.71-1.5-2.5-.29-5.14-1.25-5.14-5.54 0-1.22.43-2.22 1.15-3-.11-.28-.5-1.42.11-2.96 0 0 .94-.3 3.08 1.15a10.7 10.7 0 0 1 5.6 0c2.14-1.45 3.07-1.15 3.07-1.15.62 1.54.23 2.68.12 2.96.72.78 1.15 1.78 1.15 3.01 0 4.3-2.64 5.24-5.15 5.52.4.35.76 1.03.76 2.08v3.08c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .8Z"/></svg></a></div>
         
         <template id="navigation-template">
           <ul>
-            <li><a class="" href="../../../Blog/Blog/">Blog</a></li>
+            <li><a class="" href="../..">Home</a></li>
           
-            <li><a class="" href="../../..">Home</a></li>
+            <li><a class="" href="../Blog/">Blog</a></li>
           
             <li><details ><summary>CS61A</summary>
           <ul>
-            <li><a class="" href="../../CS61A/1.CS61A_Structure_and_Interpretation_of_Computer_Programs/">introduction</a></li>
+            <li><a class="" href="../../Note/CS61A/1.CS61A_Structure_and_Interpretation_of_Computer_Programs/">introduction</a></li>
           
-            <li><a class="" href="../../CS61A/2.Functions/">Functions</a></li>
+            <li><a class="" href="../../Note/CS61A/2.Functions/">Functions</a></li>
           
-            <li><a class="" href="../../CS61A/3.Control/">Control</a></li>
+            <li><a class="" href="../../Note/CS61A/3.Control/">Control</a></li>
           
-            <li><a class="" href="../../CS61A/4.Higher-Order_function/">Higher-Order Function</a></li>
+            <li><a class="" href="../../Note/CS61A/4.Higher-Order_function/">Higher-Order Function</a></li>
           
-            <li><a class="" href="../../CS61A/5.Environments/">Environments</a></li>
+            <li><a class="" href="../../Note/CS61A/5.Environments/">Environments</a></li>
           
-            <li><a class="" href="../../CS61A/6.Function_example/">Function example</a></li>
+            <li><a class="" href="../../Note/CS61A/6.Function_example/">Function example</a></li>
           
-            <li><a class="" href="../../CS61A/7.Recursive_function/">Recursive Function</a></li>
+            <li><a class="" href="../../Note/CS61A/7.Recursive_function/">Recursive Function</a></li>
           
-            <li><a class="" href="../../CS61A/8.Tree_recursion/">Tree Recursion</a></li>
+            <li><a class="" href="../../Note/CS61A/8.Tree_recursion/">Tree Recursion</a></li>
           
-            <li><a class="" href="../../CS61A/9.Containers/">Containers</a></li>
+            <li><a class="" href="../../Note/CS61A/9.Containers/">Containers</a></li>
           
-            <li><a class="" href="../../CS61A/10.Data_abstraction/">Data abstraction</a></li>
+            <li><a class="" href="../../Note/CS61A/10.Data_abstraction/">Data abstraction</a></li>
           
-            <li><a class="" href="../../CS61A/11.Trees/">Trees</a></li>
+            <li><a class="" href="../../Note/CS61A/11.Trees/">Trees</a></li>
           
-            <li><a class="" href="../../CS61A/12.Mutable_values/">Mutable Values</a></li>
+            <li><a class="" href="../../Note/CS61A/12.Mutable_values/">Mutable Values</a></li>
           
-            <li><a class="" href="../../CS61A/HW03/">HW03</a></li>
+            <li><a class="" href="../../Note/CS61A/HW03/">HW03</a></li>
           
-            <li><a class="" href="../../CS61A/13.Mutable_functions/">Mutable Function</a></li>
+            <li><a class="" href="../../Note/CS61A/13.Mutable_functions/">Mutable Function</a></li>
           
-            <li><a class="" href="../../CS61A/14.Iterators/">Iterators</a></li>
+            <li><a class="" href="../../Note/CS61A/14.Iterators/">Iterators</a></li>
           
-            <li><a class="" href="../../CS61A/15.Object/">Object</a></li>
+            <li><a class="" href="../../Note/CS61A/15.Object/">Object</a></li>
           
-            <li><a class="" href="../../CS61A/HW04/">HW04</a></li>
+            <li><a class="" href="../../Note/CS61A/HW04/">HW04</a></li>
           
-            <li><a class="" href="../../CS61A/16.Inheritance/">Inheritance</a></li>
+            <li><a class="" href="../../Note/CS61A/16.Inheritance/">Inheritance</a></li>
           
-            <li><a class="" href="../../CS61A/Ants/">Project Ants</a></li>
+            <li><a class="" href="../../Note/CS61A/Ants/">Project Ants</a></li>
           
-            <li><a class="" href="../../CS61A/17.Representation/">Representation</a></li>
+            <li><a class="" href="../../Note/CS61A/17.Representation/">Representation</a></li>
           
-            <li><a class="" href="../../CS61A/18.Composition/">Composition</a></li>
+            <li><a class="" href="../../Note/CS61A/18.Composition/">Composition</a></li>
           
-            <li><a class="" href="../../CS61A/19.Efficiency/">Efficiency</a></li>
+            <li><a class="" href="../../Note/CS61A/19.Efficiency/">Efficiency</a></li>
           
-            <li><a class="" href="../../CS61A/Lab08%27s_Optional_Problems/">Lab08's Option Problems</a></li>
+            <li><a class="" href="../../Note/CS61A/Lab08%27s_Optional_Problems/">Lab08's Option Problems</a></li>
           
-            <li><a class="" href="../../CS61A/20.Decomposition/">Decomposition & Data example</a></li>
+            <li><a class="" href="../../Note/CS61A/20.Decomposition/">Decomposition & Data example</a></li>
           
-            <li><a class="" href="../../CS61A/21.Scheme/">Scheme</a></li>
+            <li><a class="" href="../../Note/CS61A/21.Scheme/">Scheme</a></li>
           
-            <li><a class="" href="../../CS61A/22.Calculation/">Calculation</a></li>
+            <li><a class="" href="../../Note/CS61A/22.Calculation/">Calculation</a></li>
           
-            <li><a class="" href="../../CS61A/24.Scheme%E9%83%A8%E5%88%86%E6%80%BB%E5%92%8C/">Scheme 项目代码</a></li>
+            <li><a class="" href="../../Note/CS61A/24.Scheme%E9%83%A8%E5%88%86%E6%80%BB%E5%92%8C/">Scheme 项目代码</a></li>
           
-            <li><a class="" href="../../CS61A/25.Lab11/">Lab11 & Scheme Project</a></li>
+            <li><a class="" href="../../Note/CS61A/25.Lab11/">Lab11 & Scheme Project</a></li>
           
-            <li><a class="" href="../../CS61A/26.Declarative_Programming/">Declarative Programming</a></li>
+            <li><a class="" href="../../Note/CS61A/26.Declarative_Programming/">Declarative Programming</a></li>
           
-            <li><a class="" href="../../CS61A/27.Tables/">Tables</a></li>
+            <li><a class="" href="../../Note/CS61A/27.Tables/">Tables</a></li>
           
-            <li><a class="" href="../../CS61A/28.Aggregation/">Aggregation</a></li>
+            <li><a class="" href="../../Note/CS61A/28.Aggregation/">Aggregation</a></li>
           
-            <li><a class="" href="../../CS61A/29.Database/">Database(optional)</a></li>
+            <li><a class="" href="../../Note/CS61A/29.Database/">Database(optional)</a></li>
           
-            <li><a class="" href="../../CS61A/30.Tail_Calls/">Tail Calls(optional)</a></li>
+            <li><a class="" href="../../Note/CS61A/30.Tail_Calls/">Tail Calls(optional)</a></li>
           
-            <li><a class="" href="../../CS61A/31.Macros/">Macros(optional)</a></li>
+            <li><a class="" href="../../Note/CS61A/31.Macros/">Macros(optional)</a></li>
           
-            <li><a class="" href="../../CS61A/32.Final_Example/">Final Example</a></li>
+            <li><a class="" href="../../Note/CS61A/32.Final_Example/">Final Example</a></li>
           
-            <li><a class="" href="../../CS61A/Conclusions/">Conclusions🎉</a></li>
+            <li><a class="" href="../../Note/CS61A/Conclusions/">Conclusions🎉</a></li>
           </ul>
         </details></li>
             
           
             <li><details ><summary>CS106B</summary>
           <ul>
-            <li><a class="" href="../../CS106B/Lecture01/">Welcome to CS 106B</a></li>
+            <li><a class="" href="../../Note/CS106B/Lecture01/">Welcome to CS 106B</a></li>
           
-            <li><a class="" href="../../CS106B/Lecture02/">Functions and Strings</a></li>
+            <li><a class="" href="../../Note/CS106B/Lecture02/">Functions and Strings</a></li>
           
-            <li><a class="" href="../../CS106B/Lecture03/">Vector and Grid</a></li>
+            <li><a class="" href="../../Note/CS106B/Lecture03/">Vector and Grid</a></li>
           
-            <li><a class="" href="../../CS106B/Lecture04/">File I/O and Debugging</a></li>
+            <li><a class="" href="../../Note/CS106B/Lecture04/">File I/O and Debugging</a></li>
           
-            <li><a class="" href="../../CS106B/Lecture05/">Stacks and Big O</a></li>
+            <li><a class="" href="../../Note/CS106B/Lecture05/">Stacks and Big O</a></li>
           </ul>
         </details></li>
             
           
             <li><details ><summary>STM32</summary>
           <ul>
-            <li><a class="" href="../../STM32/00_CLion_STM32_Related/">CLion中编辑STM32CubeMX项目的工作流</a></li>
+            <li><a class="" href="../../Note/STM32/00_CLion_STM32_Related/">CLion中编辑STM32CubeMX项目的工作流</a></li>
           
-            <li><a class="" href="../../STM32/01_GPIO/">GPIO 输入输出控制</a></li>
+            <li><a class="" href="../../Note/STM32/01_GPIO/">GPIO 输入输出控制</a></li>
           
-            <li><a class="" href="../../STM32/02_USART/">USART串口通信</a></li>
+            <li><a class="" href="../../Note/STM32/02_USART/">USART串口通信</a></li>
           
-            <li><a class="" href="../../STM32/03_TIM/">TIM 基本定时器</a></li>
+            <li><a class="" href="../../Note/STM32/03_TIM/">TIM 基本定时器</a></li>
           
-            <li><a class="" href="../../STM32/04_TIM_PWM/">TIM 通用定时器与 PWM</a></li>
+            <li><a class="" href="../../Note/STM32/04_TIM_PWM/">TIM 通用定时器与 PWM</a></li>
           </ul>
         </details></li>
             
           
-            <li><details open><summary>Note</summary>
+            <li><details ><summary>Note</summary>
           <ul>
             <li><details ><summary>Tools</summary>
           <ul>
-            <li><a class="" href="../../Git_related/Git/">Git</a></li>
+            <li><a class="" href="../../Note/Git_related/Git/">Git</a></li>
           
-            <li><a class="" href="../../Git_related/Github/">Github</a></li>
+            <li><a class="" href="../../Note/Git_related/Github/">Github</a></li>
           
-            <li><a class="" href="../../Git_related/IDEA_Git/">IDEA 集成 Git</a></li>
+            <li><a class="" href="../../Note/Git_related/IDEA_Git/">IDEA 集成 Git</a></li>
           
-            <li><a class="" href="../../PyQt6_and_PySide6/Numpy/">Numpy</a></li>
+            <li><a class="" href="../../Note/PyQt6_and_PySide6/Numpy/">Numpy</a></li>
           
-            <li><a class="" href="../../PyQt6_and_PySide6/matplotlib/">Matplotlib</a></li>
+            <li><a class="" href="../../Note/PyQt6_and_PySide6/matplotlib/">Matplotlib</a></li>
           </ul>
         </details></li>
             
           
             <li><details ><summary>Ubuntu & Linux</summary>
           <ul>
-            <li><a class="" href="../../Ubuntu_related/%E4%B8%80%E4%BA%9B%E5%9F%BA%E6%9C%AC%E7%9A%84%E9%85%8D%E7%BD%AE/">Ubuntu22.04与ROS2</a></li>
+            <li><a class="" href="../../Note/Ubuntu_related/%E4%B8%80%E4%BA%9B%E5%9F%BA%E6%9C%AC%E7%9A%84%E9%85%8D%E7%BD%AE/">Ubuntu22.04与ROS2</a></li>
           
-            <li><a class="" href="../../Ubuntu_related/tools/">Ubuntu22.04中的小工具</a></li>
+            <li><a class="" href="../../Note/Ubuntu_related/tools/">Ubuntu22.04中的小工具</a></li>
           
-            <li><a class="" href="../../Ubuntu_related/moveit2/">MoveIt2教程</a></li>
+            <li><a class="" href="../../Note/Ubuntu_related/moveit2/">MoveIt2教程</a></li>
           </ul>
         </details></li>
             
           
             <li><details ><summary>MySQL</summary>
           <ul>
-            <li><a class="" href="../../MySQL/Mysql_learning/">记录学习使用MySQL的过程</a></li>
+            <li><a class="" href="../../Note/MySQL/Mysql_learning/">记录学习使用MySQL的过程</a></li>
           </ul>
         </details></li>
             
           
             <li><details ><summary>PyQt6 & PySide6</summary>
           <ul>
-            <li><a class="" href="../../PyQt6_and_PySide6/PyQt6PySide6/">PyQt6/PySide6</a></li>
+            <li><a class="" href="../../Note/PyQt6_and_PySide6/PyQt6PySide6/">PyQt6/PySide6</a></li>
           </ul>
         </details></li>
             
           
             <li><details ><summary>LaTeX related</summary>
           <ul>
-            <li><a class="" href="../../LaTeX%20related/%E6%95%B0%E5%AD%A6%E5%BB%BA%E6%A8%A1%E4%B8%AD%E7%9A%84LaTeX%E4%BB%A3%E7%A0%81/">数学建模中的LaTeX代码</a></li>
+            <li><a class="" href="../../Note/LaTeX%20related/%E6%95%B0%E5%AD%A6%E5%BB%BA%E6%A8%A1%E4%B8%AD%E7%9A%84LaTeX%E4%BB%A3%E7%A0%81/">数学建模中的LaTeX代码</a></li>
           </ul>
         </details></li>
             
           
-            <li><details open><summary>Website related</summary>
+            <li><details ><summary>Website related</summary>
           <ul>
-            <li><a class="active" href="./">新版博客的设计与实现</a></li>
+            <li><a class="" href="../../Note/Markdown%20related/practice/">一些Markdown的用法</a></li>
           
-            <li><a class="" href="../../Markdown%20related/practice/">一些Markdown的用法</a></li>
+            <li><a class="" href="../../Note/Mkdocs-material/mkdocs%E9%83%A8%E7%BD%B2%E9%85%8D%E7%BD%AE%E4%B8%ADerror%E7%9A%84%E8%A7%A3%E5%86%B3/">MkDocs部署配置中error的解决</a></li>
           
-            <li><a class="" href="../mkdocs%E9%83%A8%E7%BD%B2%E9%85%8D%E7%BD%AE%E4%B8%ADerror%E7%9A%84%E8%A7%A3%E5%86%B3/">MkDocs部署配置中error的解决</a></li>
+            <li><a class="" href="../../Note/Mkdocs-material/mkdocs%E8%AE%BE%E8%AE%A1/">设计MkDocs</a></li>
           
-            <li><a class="" href="../mkdocs%E8%AE%BE%E8%AE%A1/">设计MkDocs</a></li>
-          
-            <li><a class="" href="../%E7%94%A8HTML%2BCSS%E5%AE%9E%E7%8E%B0%E9%A6%96%E9%A1%B5%E6%89%93%E5%AD%97%E6%95%88%E6%9E%9C%E6%B8%B2%E6%9F%93/">尝试用HTML+CSS实现首页打字效果渲染</a></li>
+            <li><a class="" href="../../Note/Mkdocs-material/%E7%94%A8HTML%2BCSS%E5%AE%9E%E7%8E%B0%E9%A6%96%E9%A1%B5%E6%89%93%E5%AD%97%E6%95%88%E6%9E%9C%E6%B8%B2%E6%9F%93/">尝试用HTML+CSS实现首页打字效果渲染</a></li>
           </ul>
         </details></li>
             
           
             <li><details ><summary>零散的笔记</summary>
           <ul>
-            <li><a class="" href="../../Numerical%20analysis/number_analysis/">计算方法</a></li>
+            <li><a class="" href="../../Note/Numerical%20analysis/number_analysis/">计算方法</a></li>
           
-            <li><a class="" href="../../Numerical%20analysis/NPUCM/">西北工业大学数学建模校赛</a></li>
+            <li><a class="" href="../../Note/Numerical%20analysis/NPUCM/">西北工业大学数学建模校赛</a></li>
           </ul>
         </details></li>
             
@@ -216,9 +214,9 @@
           
             <li><details ><summary>Research</summary>
           <ul>
-            <li><a class="" href="../../../Research/CSIETPP/">多模态信息融合感知的手势识别方法与系统设计</a></li>
+            <li><a class="" href="../../Research/CSIETPP/">多模态信息融合感知的手势识别方法与系统设计</a></li>
           
-            <li><a class="" href="../../../Research/kuka_youbot/">Ubuntu22.04下的KUKA youbot仿真</a></li>
+            <li><a class="" href="../../Research/kuka_youbot/">Ubuntu22.04下的KUKA youbot仿真</a></li>
           </ul>
         </details></li>
             
@@ -228,7 +226,7 @@
       </nav>
       <main id="content">
         
-        <article class="article"><div class="article-kicker">WAYNE'S NOTEBOOK</div><h1 id="_1">新版博客的设计与实现<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
+        <article class="article"><div class="article-kicker">WAYNE'S NOTEBOOK</div><p class="article-date"><time datetime="2026-11-30">November 30, 2026</time></p><h1 id="_1">新版博客的设计与实现<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
 <p>这个博客最初使用 MkDocs Material 记录课程笔记和研究过程。随着内容逐渐增多，我希望首页更安静，文章阅读界面也能更贴近自己的习惯，因此保留 Markdown 内容，重新设计了一套独立的前端界面。</p>
 <h2 id="_2">设计思路<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
 <p>新版借鉴了简洁的对话式产品界面：深色背景、缓慢变化的蓝色光晕和较大的留白构成首页。首页的打字机从一句介绍开始，随后随机展示几句与学习和探索有关的短句。搜索框采用半透明背景和模糊效果，不支持背景模糊的浏览器会退回普通背景。</p>
