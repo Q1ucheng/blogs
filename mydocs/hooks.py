@@ -111,3 +111,13 @@ def on_page_content(html: str, page, config, files):  # noqa: ANN001
         return f"<img {attrs} {' '.join(extras)}{slash}>"
 
     return IMG_RE.sub(repl, html)
+
+
+def on_env(env, config, files):
+    """Version custom assets by content so browsers fetch updates."""
+    import hashlib
+    docs = Path(config["docs_dir"])
+    for name, relative in (("blog_css_version", "stylesheets/new-app.css"),
+                           ("blog_js_version", "javascripts/new-app.js")):
+        env.globals[name] = hashlib.sha256((docs / relative).read_bytes()).hexdigest()[:12]
+    return env

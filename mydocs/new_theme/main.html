@@ -5,9 +5,9 @@
   <title>{% if not page.is_homepage %}{{ page.title }} · {% endif %}{{ config.site_name }}</title>
   <meta name="description" content="{{ config.site_description }}">
   <script>try { document.documentElement.dataset.theme = localStorage.getItem('wayne-theme') || 'dark' } catch(e) { document.documentElement.dataset.theme = 'dark' }</script>
-  <link rel="stylesheet" href="{{ 'stylesheets/new-app.css' | url }}">
+  <link rel="stylesheet" href="{{ 'stylesheets/new-app.css' | url }}?v={{ blog_css_version }}">
   {% if page.content and "arithmatex" in page.content %}<script defer src="{{ 'javascripts/math.js' | url }}"></script>{% endif %}
-  <script defer src="{{ 'javascripts/new-app.js' | url }}"></script>
+  <script defer src="{{ 'javascripts/new-app.js' | url }}?v={{ blog_js_version }}"></script>
 </head>
 <body data-base="{{ base_url }}">
   <aside class="rail" aria-label="Main navigation">
