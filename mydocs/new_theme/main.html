@@ -6,7 +6,8 @@
   <meta name="description" content="{{ config.site_description }}">
   <script>try { document.documentElement.dataset.theme = localStorage.getItem('wayne-theme') || 'dark' } catch(e) { document.documentElement.dataset.theme = 'dark' }</script>
   <link rel="stylesheet" href="{{ 'stylesheets/new-app.css' | url }}">
-  {% for path in extra_javascript %}{% if path != "search/main.js" %}<script defer src="{{ path | url }}"></script>{% endif %}{% endfor %}
+  {% if page.content and "arithmatex" in page.content %}<script defer src="{{ 'javascripts/math.js' | url }}"></script>{% endif %}
+  <script defer src="{{ 'javascripts/new-app.js' | url }}"></script>
 </head>
 <body data-base="{{ base_url }}">
   <aside class="rail" aria-label="Main navigation">
@@ -30,7 +31,8 @@
             {% else %}<li><a class="{% if item.active %}active{% endif %}" href="{{ item.url | url }}">{{ item.title }}</a></li>{% endif %}
           {% endfor %}</ul>
         {% endmacro %}
-        {{ nav_tree(nav.items) }}
+        <template id="navigation-template">{{ nav_tree(nav.items) }}</template>
+        <div class="navigation-items"></div>
       </nav>
       <main id="content">
         {% if page.is_homepage %}

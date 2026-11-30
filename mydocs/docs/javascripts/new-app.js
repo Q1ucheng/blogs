@@ -50,6 +50,10 @@
    try { localStorage.setItem('wayne-theme', root.dataset.theme); } catch (_) {}
  }));
  function setSidebar(open) {
+   if (open && !sidebar.dataset.loaded) {
+     sidebar.querySelector('.navigation-items').append(document.querySelector('#navigation-template').content.cloneNode(true));
+     sidebar.dataset.loaded = 'true';
+   }
    sidebar.classList.toggle('open', open);
    menu.setAttribute('aria-expanded', String(open));
    mobileMenu.setAttribute('aria-expanded', String(open));

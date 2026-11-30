@@ -47,8 +47,8 @@ html[data-theme=light] .hero::before{background:radial-gradient(ellipse 40% 36% 
 @media(prefers-reduced-motion:reduce){.sidebar,.sidebar.open{transition:none}}
 
 /* Keep the interface and code fonts independent from article typography. */
-@font-face{font-family:"LXGW WenKai";src:url("../fonts/lxgw-wenkai-regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:"LXGW WenKai";src:url("../fonts/lxgw-wenkai-bold.woff2") format("woff2");font-weight:500 900;font-style:normal;font-display:swap}
+@font-face{font-family:"LXGW WenKai";src:url("../fonts/lxgw-wenkai-regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+3000-303F,U+3400-4DBF,U+4E00-9FFF,U+F900-FAFF,U+FF00-FFEF}
+@font-face{font-family:"LXGW WenKai";src:url("../fonts/lxgw-wenkai-bold.woff2") format("woff2");font-weight:500 900;font-style:normal;font-display:swap;unicode-range:U+3000-303F,U+3400-4DBF,U+4E00-9FFF,U+F900-FAFF,U+FF00-FFEF}
 .article{font-family:"LXGW WenKai",-apple-system,BlinkMacSystemFont,"Microsoft YaHei",sans-serif}
 
 @font-face{font-family:"Outfit";src:local("Outfit Regular"),local("Outfit-Regular"),url("../fonts/outfit-regular.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
