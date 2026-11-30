@@ -8,3 +8,5 @@ _chrome-profile/
 # Python
 __pycache__/
 *.py[cod]
+
+_preview/

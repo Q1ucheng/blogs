@@ -1,0 +1,8 @@
+INHERIT: mkdocs.yml
+theme:
+  name: null
+  custom_dir: new_theme
+extra_css: []
+extra_javascript:
+  - javascripts/math.js
+  - javascripts/new-app.js
