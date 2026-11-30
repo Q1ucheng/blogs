@@ -99,3 +99,6 @@ html[data-theme=light] .search-launch:hover,html[data-theme=light] .search-launc
 @media(max-width:600px){.blog-page{padding-top:100px}.blog-intro h1{font-size:40px}}
 .blog-meta time{color:var(--muted);letter-spacing:normal;font-weight:400;margin-left:.65rem;text-transform:none}
 .article-date{color:var(--muted);font-size:14px;margin:12px 0 0}
+.about-page{max-width:900px;min-height:100vh;margin:auto;padding:clamp(110px,18vh,190px) clamp(28px,6vw,75px) 100px;font-size:clamp(19px,2.1vw,25px);line-height:1.85;color:var(--text)}
+.about-page p{margin:0 0 1.8em}.about-page a{color:var(--accent);text-decoration:underline;text-decoration-color:transparent;text-underline-offset:.18em;transition:text-decoration-color .2s ease}.about-page a:hover,.about-page a:focus-visible{text-decoration-color:currentColor}
+@media(max-width:600px){.about-page{padding:110px 26px 60px;font-size:19px;line-height:1.8}}
