@@ -41,6 +41,21 @@
             <button class="search-launch search-open"><span>⌕</span> Search notes</button>
           </div>
         </section>
+        {% elif page.file.src_uri == "Blog/Blog.md" %}
+        <section class="blog-page">
+          <header class="blog-intro"><p class="eyebrow">WAYNE'S NOTEBOOK</p><h1>Notes &amp; stories.</h1><p>Thoughts on building, learning, and exploring.</p></header>
+          <div class="blog-layout">
+            <a class="blog-feature" href="{{ 'Note/Mkdocs-material/新版博客的设计与实现/' | url }}">
+              <img src="{{ 'Blog/notebook-cover.webp' | url }}" alt="A luminous digital notebook made of blue particles" width="1672" height="941" fetchpriority="high">
+              <div class="blog-meta">FEATURED · WEBSITE</div><h2>新版博客的设计与实现</h2><p>从设计思路到页面构建，记录这个数字笔记的新开始。</p>
+            </a>
+            <section class="blog-archive" aria-label="Earlier articles"><h2>Earlier articles</h2>
+              <a href="{{ 'Note/Mkdocs-material/用HTML+CSS实现首页打字效果渲染/' | url }}"><span>WEBSITE</span><h3>用 HTML 和 CSS 实现首页打字效果</h3><p>一次关于首页文字动画的尝试。</p></a>
+              <a href="{{ 'Note/Mkdocs-material/mkdocs设计/' | url }}"><span>WEBSITE</span><h3>设计 MkDocs</h3><p>整理博客配置与界面设计的过程。</p></a>
+              <a href="{{ 'Note/Mkdocs-material/mkdocs部署配置中error的解决/' | url }}"><span>WEBSITE</span><h3>解决 MkDocs 部署配置中的错误</h3><p>搭建和部署过程中遇到的问题与记录。</p></a>
+            </section>
+          </div>
+        </section>
         {% else %}
         <article class="article"><div class="article-kicker">WAYNE'S NOTEBOOK</div>{{ page.content }}</article>
         {% endif %}

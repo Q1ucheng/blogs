@@ -51,6 +51,7 @@ theme:
         name: Switch to light mode
 
 nav:
+  - Blog: Blog/Blog.md
   - Home: index.md
   - CS61A:
     - introduction: Note/CS61A/1.CS61A_Structure_and_Interpretation_of_Computer_Programs.md
@@ -131,7 +132,6 @@ nav:
   - Research:
     - 多模态信息融合感知的手势识别方法与系统设计: Research/CSIETPP.md
     - Ubuntu22.04下的KUKA youbot仿真: Research/kuka_youbot.md
-  - Blog: Blog/Blog.md
 
 hooks:
   - hooks.py
