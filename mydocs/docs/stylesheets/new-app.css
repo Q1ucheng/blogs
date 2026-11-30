@@ -81,3 +81,5 @@ html[data-theme=light] .search-launch:hover,html[data-theme=light] .search-launc
  .search-launch span{font-size:21px}
  .article{padding-top:76px}
 }
+.rail-button svg,.mobile-actions svg{display:block;width:22px;height:22px}
+@media(max-width:600px){.mobile-actions a,.mobile-actions button{width:42px;height:42px;display:grid;place-items:center;padding:0;font-size:23px;border-radius:50%}}
