@@ -24,9 +24,11 @@
      if (reduceMotion.matches) { nodes.forEach(entry => { entry.node.nodeValue = entry.chars.join(''); }); return; }
      if (item >= nodes.length) return;
      const entry = nodes[item];
-     entry.node.nodeValue += entry.chars[offset++];
+     const char = entry.chars[offset++];
+     entry.node.nodeValue += char;
      if (offset >= entry.chars.length) { item++; offset = 0; }
-     setTimeout(typeAbout, 12);
+     const hesitation = char === ' ' && Math.random() < 0.08 ? 180 + Math.random() * 220 : 0;
+     setTimeout(typeAbout, 28 + Math.random() * 18 + hesitation);
    }
    setTimeout(typeAbout, 200);
  }
