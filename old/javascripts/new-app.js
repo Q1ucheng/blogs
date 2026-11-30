@@ -27,8 +27,8 @@
      const char = entry.chars[offset++];
      entry.node.nodeValue += char;
      if (offset >= entry.chars.length) { item++; offset = 0; }
-     const hesitation = char === ' ' && Math.random() < 0.08 ? 250 + Math.random() * 300 : 0;
-     setTimeout(typeAbout, 55 + Math.random() * 25 + hesitation);
+     const hesitation = char === ' ' && Math.random() < 0.06 ? 180 + Math.random() * 220 : 0;
+     setTimeout(typeAbout, 36 + Math.random() * 18 + hesitation);
    }
    setTimeout(typeAbout, 200);
  }
