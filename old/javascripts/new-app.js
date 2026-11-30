@@ -11,6 +11,26 @@
  let lastFocus, closeTimer, docs, loading;
  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
+ const about = document.querySelector('.about-page');
+ if (about && !reduceMotion.matches) {
+   const walker = document.createTreeWalker(about, NodeFilter.SHOW_TEXT, {
+     acceptNode: node => node.nodeValue.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT
+   });
+   const nodes = [];
+   while (walker.nextNode()) nodes.push({ node: walker.currentNode, chars: Array.from(walker.currentNode.nodeValue) });
+   nodes.forEach(item => { item.node.nodeValue = ''; });
+   let item = 0, offset = 0;
+   function typeAbout() {
+     if (reduceMotion.matches) { nodes.forEach(entry => { entry.node.nodeValue = entry.chars.join(''); }); return; }
+     if (item >= nodes.length) return;
+     const entry = nodes[item];
+     entry.node.nodeValue += entry.chars[offset++];
+     if (offset >= entry.chars.length) { item++; offset = 0; }
+     setTimeout(typeAbout, 12);
+   }
+   setTimeout(typeAbout, 200);
+ }
+
  const typewriter = document.querySelector('.typewriter');
  if (typewriter && !reduceMotion.matches) {
    const first = "This is Wayne's digital notebook.";
