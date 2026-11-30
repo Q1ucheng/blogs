@@ -6,7 +6,8 @@
   <meta name="description" content="Wayne 的学习笔记 —— CS61A、CS106B、STM32、Linux/ROS2、PyQt 与科研记录。">
   <script>try { document.documentElement.dataset.theme = localStorage.getItem('wayne-theme') || 'dark' } catch(e) { document.documentElement.dataset.theme = 'dark' }</script>
   <link rel="stylesheet" href="stylesheets/new-app.css">
-  <script defer src="javascripts/math.js"></script><script defer src="javascripts/new-app.js"></script>
+  
+  <script defer src="javascripts/new-app.js"></script>
 </head>
 <body data-base=".">
   <aside class="rail" aria-label="Main navigation">
@@ -25,7 +26,7 @@
         <div class="sidebar-heading">Explore <button class="sidebar-close" aria-label="Close navigation">×</button></div>
         <div class="mobile-actions"><a href=".">Home</a><button class="search-open">Search</button><button class="theme-toggle">Toggle theme</button><a href="https://github.com/Q1ucheng" target="_blank" rel="noopener">GitHub</a></div>
         
-        
+        <template id="navigation-template">
           <ul>
             <li><a class="active" href=".">Home</a></li>
           
@@ -187,6 +188,8 @@
           
             <li><details ><summary>Website related</summary>
           <ul>
+            <li><a class="" href="Note/Mkdocs-material/%E6%96%B0%E7%89%88%E5%8D%9A%E5%AE%A2%E7%9A%84%E8%AE%BE%E8%AE%A1%E4%B8%8E%E5%AE%9E%E7%8E%B0/">新版博客的设计与实现</a></li>
+          
             <li><a class="" href="Note/Markdown%20related/practice/">一些Markdown的用法</a></li>
           
             <li><a class="" href="Note/Mkdocs-material/mkdocs%E9%83%A8%E7%BD%B2%E9%85%8D%E7%BD%AE%E4%B8%ADerror%E7%9A%84%E8%A7%A3%E5%86%B3/">MkDocs部署配置中error的解决</a></li>
@@ -221,7 +224,8 @@
           
             <li><a class="" href="Blog/Blog/">Blog</a></li>
           </ul>
-        
+        </template>
+        <div class="navigation-items"></div>
       </nav>
       <main id="content">
         
