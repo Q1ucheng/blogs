@@ -4,7 +4,7 @@
 
 - [访问博客](https://q1ucheng.github.io/blogs/)
 - [访问旧版界面](https://q1ucheng.github.io/blogs/old/)
-- [新版博客的设计与实现](https://q1ucheng.github.io/blogs/Note/Mkdocs-material/新版博客的设计与实现/)
+- [新版博客的设计与实现](https://q1ucheng.github.io/blogs/Blog/新版博客的设计与实现/)
 
 ## 内容
 

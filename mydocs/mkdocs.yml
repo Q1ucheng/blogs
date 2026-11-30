@@ -51,8 +51,8 @@ theme:
         name: Switch to light mode
 
 nav:
-  - Blog: Blog/Blog.md
   - Home: index.md
+  - Blog: Blog/Blog.md
   - CS61A:
     - introduction: Note/CS61A/1.CS61A_Structure_and_Interpretation_of_Computer_Programs.md
     - Functions: Note/CS61A/2.Functions.md
@@ -121,7 +121,6 @@ nav:
     - LaTeX related:
       - 数学建模中的LaTeX代码: Note/LaTeX related/数学建模中的LaTeX代码.md
     - Website related:
-      - 新版博客的设计与实现: Note/Mkdocs-material/新版博客的设计与实现.md
       - 一些Markdown的用法: Note/Markdown related/practice.md
       - MkDocs部署配置中error的解决: Note/Mkdocs-material/mkdocs部署配置中error的解决.md
       - 设计MkDocs: Note/Mkdocs-material/mkdocs设计.md
