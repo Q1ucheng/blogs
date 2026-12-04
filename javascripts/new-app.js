@@ -124,6 +124,17 @@
      });
    } catch (_) { loading = null; results.textContent = 'Unable to load search. Please try again.'; }
  }
+ const glassSearch = document.querySelector('.search-launch');
+ if (glassSearch && matchMedia('(hover: hover) and (pointer: fine)').matches && !reduceMotion.matches) {
+   glassSearch.addEventListener('pointermove', event => {
+     const bounds = glassSearch.getBoundingClientRect();
+     glassSearch.style.setProperty('--glass-x', `${(event.clientX - bounds.left) / bounds.width * 100}%`);
+     glassSearch.style.setProperty('--glass-y', `${(event.clientY - bounds.top) / bounds.height * 100}%`);
+   });
+   glassSearch.addEventListener('pointerleave', () => {
+     glassSearch.style.removeProperty('--glass-x'); glassSearch.style.removeProperty('--glass-y');
+   });
+ }
  document.querySelectorAll('.search-open').forEach(button => button.addEventListener('click', openSearch));
  document.querySelector('.search-close').addEventListener('click', closeSearch);
  dialog.addEventListener('cancel', event => { event.preventDefault(); closeSearch(); });
