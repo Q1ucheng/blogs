@@ -125,6 +125,43 @@
    } catch (_) { loading = null; results.textContent = 'Unable to load search. Please try again.'; }
  }
  const glassSearch = document.querySelector('.search-launch');
+ // Create a small displacement map that bends the backdrop at the capsule edge.
+ // Browsers that do not support SVG backdrop filters retain the CSS glass style.
+ if (glassSearch && CSS.supports('backdrop-filter', 'url(#liquid-lens)') && !matchMedia('(prefers-reduced-transparency: reduce)').matches) {
+   const ns = 'http://www.w3.org/2000/svg';
+   const svg = document.createElementNS(ns, 'svg');
+   svg.setAttribute('aria-hidden', 'true');
+   svg.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden;pointer-events:none';
+   svg.innerHTML = '<defs><filter id="liquid-lens" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB"><feImage id="liquid-map" preserveAspectRatio="none" result="map"/><feDisplacementMap in="SourceGraphic" in2="map" scale="18" xChannelSelector="R" yChannelSelector="G"/></filter></defs>';
+   document.body.appendChild(svg);
+   const map = svg.querySelector('#liquid-map');
+   let timer;
+   function updateLens() {
+     const bounds = glassSearch.getBoundingClientRect();
+     const width = Math.max(1, Math.round(bounds.width));
+     const height = Math.max(1, Math.round(bounds.height));
+     const canvas = document.createElement('canvas'); canvas.width = width; canvas.height = height;
+     const context = canvas.getContext('2d'); if (!context) return;
+     const pixels = context.createImageData(width, height);
+     const radius = height / 2, halfLine = Math.max(0, (width - height) / 2);
+     for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) {
+       const dx = x - width / 2, dy = y - height / 2;
+       const nx = dx - Math.max(-halfLine, Math.min(halfLine, dx));
+       const distance = Math.hypot(nx, dy) || 1;
+       const edge = Math.max(0, Math.min(1, (distance - radius + 14) / 14));
+       const strength = edge * edge * .42;
+       const i = (y * width + x) * 4;
+       pixels.data[i] = 128 - 127 * strength * nx / distance;
+       pixels.data[i + 1] = 128 - 127 * strength * dy / distance;
+       pixels.data[i + 2] = 128; pixels.data[i + 3] = 255;
+     }
+     context.putImageData(pixels, 0, 0);
+     map.setAttribute('href', canvas.toDataURL());
+     glassSearch.classList.add('liquid-refractive');
+   }
+   updateLens();
+   window.addEventListener('resize', () => { clearTimeout(timer); timer = setTimeout(updateLens, 200); }, { passive: true });
+ }
  if (glassSearch && matchMedia('(hover: hover) and (pointer: fine)').matches && !reduceMotion.matches) {
    glassSearch.addEventListener('pointermove', event => {
      const bounds = glassSearch.getBoundingClientRect();
