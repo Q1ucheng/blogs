@@ -25,6 +25,7 @@ async function start() {
     instance = glass;
     button.classList.remove('liquid-refractive');
     button.classList.add('webgl-ready');
+    if (!motion.matches) refreshTimer = setInterval(() => { if (!document.hidden) instance?.markChanged(scene); }, 750);
 
   } catch (error) {
     console.warn('Liquid glass unavailable; using CSS fallback.', error);
