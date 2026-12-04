@@ -1,48 +1,37 @@
-/* @ybouane/liquidglass 1.0.3: initialize small, isolated decorative surfaces. */
+/* WebGL glass samples the actual hero background, a sibling of the search button. */
 const preference = matchMedia('(prefers-reduced-transparency: reduce)');
-let modulePromise;
-const instances = new Map();
-async function start(host) {
-  if (!host || instances.has(host) || preference.matches) return;
-  instances.set(host, null);
+const motion = matchMedia('(prefers-reduced-motion: reduce)');
+const root = document.querySelector('.hero');
+const button = root?.querySelector('.search-launch');
+const scene = root?.querySelector('.hero-scene');
+let instance, pending = false, refreshTimer, generation = 0;
+function stop() {
+  generation++;
+  clearInterval(refreshTimer); refreshTimer = null;
+  button?.classList.remove('webgl-ready');
+  if (instance) { instance.destroy(); instance = null; }
+}
+async function start() {
+  if (!root || !button || !scene || preference.matches || pending || instance) return;
+  pending = true;
+  const current = ++generation;
   try {
-    modulePromise ||= import('./vendor/liquidglass-1.0.3.js');
-    const { LiquidGlass } = await modulePromise;
-    if (preference.matches || !host.isConnected) { instances.delete(host); return; }
-    const surface = host.querySelector('.liquid-surface');
-    const sidebar = host.classList.contains('liquid-host--sidebar');
-    const instance = await LiquidGlass.init({root: host, glassElements: [surface], defaults: {
-      cornerRadius: sidebar ? 20 : host.clientHeight / 2, zRadius: sidebar ? 18 : 28,
-      refraction: .45, blurAmount: .12, chromAberration: .015,
-      edgeHighlight: .025, specular: .12, fresnel: .5, shadowOpacity: 0
+    const { LiquidGlass } = await import('./vendor/liquidglass-1.0.3.js');
+    if (preference.matches || current !== generation) return;
+    const glass = await LiquidGlass.init({root, glassElements:[button], defaults:{
+      cornerRadius:button.clientHeight / 2,zRadius:28,refraction:.5,blurAmount:.12,
+      chromAberration:.012,edgeHighlight:.035,specular:.1,fresnel:.6,shadowOpacity:.18,button:true
     }});
-    if (preference.matches || !host.isConnected) { instance.destroy(); instances.delete(host); return; }
-    instances.set(host, instance); host.classList.add('ready');
+    if (preference.matches || current !== generation) { glass.destroy(); return; }
+    instance = glass;
+    button.classList.remove('liquid-refractive');
+    button.classList.add('webgl-ready');
+    if (!motion.matches) refreshTimer = setInterval(() => { if (!document.hidden) instance?.markChanged(scene); }, 750);
   } catch (error) {
-    instances.delete(host); host.classList.remove('ready');
     console.warn('Liquid glass unavailable; using CSS fallback.', error);
-  }
+  } finally { pending = false; }
 }
-const search = document.querySelector('.liquid-host--search');
-const sidebar = document.querySelector('.sidebar');
-const sidebarHost = document.querySelector('.liquid-host--sidebar');
-if (search) start(search);
-if (sidebar && sidebarHost) {
-  const observer = new MutationObserver(() => { if (sidebar.classList.contains('open')) start(sidebarHost); });
-  observer.observe(sidebar, {attributes:true, attributeFilter:['class']});
-}
-preference.addEventListener('change', () => {
-  if (preference.matches) {
-    instances.forEach((instance, host) => { if (instance) instance.destroy(); host.classList.remove('ready'); });
-    instances.clear();
-  } else { if (search) start(search); if (sidebar?.classList.contains('open')) start(sidebarHost); }
-});
-
-// Theme changes alter the local scene without changing its DOM.
-let themeTimer;
-new MutationObserver(() => {
-  clearTimeout(themeTimer);
-  themeTimer = setTimeout(() => instances.forEach((instance, host) => {
-    if (instance) instance.markChanged(host.querySelector('.liquid-scene'));
-  }), 400);
-}).observe(document.documentElement, {attributes:true, attributeFilter:['data-theme']});
+preference.addEventListener('change', () => { if (preference.matches) stop(); else start(); });
+motion.addEventListener('change', () => { stop(); start(); });
+new MutationObserver(() => { if (instance) setTimeout(() => instance?.markChanged(scene), 400); }).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+start();
