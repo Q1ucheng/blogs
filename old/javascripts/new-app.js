@@ -35,8 +35,8 @@
 
  const typewriter = document.querySelector('.typewriter');
  if (typewriter && !reduceMotion.matches) {
-   const first = "This is Wayne's digital notebook.";
-   const phrases = ['What is robotics?', 'Never stop learning.', 'Curiosity is a good debugger.', 'One more experiment.', 'It worked on my machine.'];
+   const first = "This is Wayne's notebook.";
+   const phrases = ['What is robotics?', 'Never stop learning.', 'Curiosity is a good debugger.', 'One more experiment.', 'The World!'];
    let current = first, index = current.length, deleting = false, pool = [];
    function nextPhrase() {
      if (!pool.length) {
