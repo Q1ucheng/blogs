@@ -136,3 +136,10 @@ html[data-theme=light] .search-launch,html[data-theme=light] .search-launch:hove
 /* SVG edge displacement adds refraction where the browser supports it. */
 .search-launch.liquid-refractive{-webkit-backdrop-filter:url(#liquid-lens) blur(5px) saturate(145%);backdrop-filter:url(#liquid-lens) blur(5px) saturate(145%)}
 @media(prefers-reduced-transparency:reduce){.search-launch.liquid-refractive{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--panel)}}
+
+/* A single soft edge avoids visible rings around the glass surface. */
+.search-launch{border-color:rgba(220,233,255,.14);box-shadow:inset 0 1px 3px rgba(231,242,255,.19),inset 0 -2px 5px rgba(157,188,238,.08),0 14px 36px var(--glass-shadow)}
+.search-launch::after{content:none}
+.search-launch::before{background:radial-gradient(ellipse 55% 140% at var(--glass-x,50%) var(--glass-y,0%),rgba(216,233,255,.13),transparent 75%)}
+.search-launch:hover,.search-launch:focus-visible{border-color:rgba(220,233,255,.22);box-shadow:inset 0 1px 4px rgba(231,242,255,.24),inset 0 -2px 5px rgba(157,188,238,.1),0 16px 40px var(--glass-shadow)}
+html[data-theme=light] .search-launch{border-color:rgba(255,255,255,.55);box-shadow:inset 0 1px 4px rgba(255,255,255,.55),inset 0 -2px 5px rgba(140,170,220,.08),0 14px 36px var(--glass-shadow)}
