@@ -143,3 +143,11 @@ html[data-theme=light] .search-launch,html[data-theme=light] .search-launch:hove
 .search-launch::before{background:radial-gradient(ellipse 55% 140% at var(--glass-x,50%) var(--glass-y,0%),rgba(216,233,255,.13),transparent 75%)}
 .search-launch:hover,.search-launch:focus-visible{border-color:rgba(220,233,255,.22);box-shadow:inset 0 1px 4px rgba(231,242,255,.24),inset 0 -2px 5px rgba(157,188,238,.1),0 16px 40px var(--glass-shadow)}
 html[data-theme=light] .search-launch{border-color:rgba(255,255,255,.55);box-shadow:inset 0 1px 4px rgba(255,255,255,.55),inset 0 -2px 5px rgba(140,170,220,.08),0 14px 36px var(--glass-shadow)}
+/* Localized WebGL glass: base CSS remains in place until initialization succeeds. */
+.liquid-host{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden;border-radius:inherit;opacity:0;transition:opacity .35s ease}
+.liquid-host.ready{opacity:.72}.liquid-scene,.liquid-surface{position:absolute;inset:0;display:block;border-radius:inherit}.liquid-scene{background:radial-gradient(ellipse at 38% 40%,#38528c,#1d293e 45%,#151a25 85%)}.liquid-surface{isolation:isolate}
+html[data-theme=light] .liquid-scene{background:radial-gradient(ellipse at 38% 40%,#dae9ff,#b9cbe5 50%,#e7effa 90%)}
+.sidebar{isolation:isolate}.sidebar>.liquid-host{z-index:-1}.search-launch .search-content{position:relative;z-index:1}.search-launch .search-content>span{font-size:24px;margin-right:12px}
+@media(prefers-reduced-transparency:reduce){.liquid-host{display:none}}
+@media(prefers-reduced-motion:reduce){.liquid-host{transition:none}}
+.search-launch .liquid-host,.search-launch .liquid-scene,.search-launch .liquid-surface,.search-launch .search-content{margin:0;font-size:inherit}

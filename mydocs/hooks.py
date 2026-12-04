@@ -118,6 +118,7 @@ def on_env(env, config, files):
     import hashlib
     docs = Path(config["docs_dir"])
     for name, relative in (("blog_css_version", "stylesheets/new-app.css"),
-                           ("blog_js_version", "javascripts/new-app.js")):
+                           ("blog_js_version", "javascripts/new-app.js"),
+                           ("blog_liquid_version", "javascripts/liquid-init.js")):
         env.globals[name] = hashlib.sha256((docs / relative).read_bytes()).hexdigest()[:12]
     return env
