@@ -151,3 +151,16 @@ html[data-theme=light] .liquid-scene{background:radial-gradient(ellipse at 38% 4
 @media(prefers-reduced-transparency:reduce){.liquid-host{display:none}}
 @media(prefers-reduced-motion:reduce){.liquid-host{transition:none}}
 .search-launch .liquid-host,.search-launch .liquid-scene,.search-launch .liquid-surface,.search-launch .search-content{margin:0;font-size:inherit}
+/* The glass and its actual background are siblings for WebGL sampling. */
+.hero{display:flex;flex-direction:column;justify-content:center;align-items:center}
+.hero::before{content:none}
+.hero-scene{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.hero-scene::before{content:"";position:absolute;inset:-20%;background:radial-gradient(ellipse 40% 36% at 50% 50%,rgba(42,72,153,.32),transparent 75%);animation:glow-drift 18s ease-in-out infinite alternate}
+html[data-theme=light] .hero-scene::before{background:radial-gradient(ellipse 40% 36% at 50% 50%,rgba(134,166,240,.25),transparent 75%)}
+.hero>.search-launch{width:min(760px,100%);flex:none}
+.search-launch.webgl-ready,.search-launch.webgl-ready:hover,.search-launch.webgl-ready:focus-visible,html[data-theme=light] .search-launch.webgl-ready{background:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.search-launch.webgl-ready::before,.search-launch.webgl-ready::after{content:none}
+@media(max-width:600px){.hero>.search-launch{width:min(100%,360px)}}
+@media(prefers-reduced-motion:reduce){.hero-scene::before{animation:none}}
+@media(prefers-reduced-transparency:reduce){.search-launch.webgl-ready{background:var(--panel)}}
+.hero-scene{background:var(--bg)}
