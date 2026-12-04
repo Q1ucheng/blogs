@@ -8,7 +8,6 @@
   <link rel="stylesheet" href="{{ 'stylesheets/new-app.css' | url }}?v={{ blog_css_version }}">
   {% if page.content and "arithmatex" in page.content %}<script defer src="{{ 'javascripts/math.js' | url }}"></script>{% endif %}
   <script defer src="{{ 'javascripts/new-app.js' | url }}?v={{ blog_js_version }}"></script>
-  <script type="module" src="{{ 'javascripts/liquid-init.js' | url }}?v={{ blog_liquid_version }}"></script>
 </head>
 <body data-base="{{ base_url }}">
   <aside class="rail" aria-label="Main navigation">
@@ -38,9 +37,10 @@
       <main id="content">
         {% if page.is_homepage %}
         <section class="hero">
-          <div class="hero-scene" aria-hidden="true"></div>
-          <div class="hero-inner"><h1 class="hero-title"><span class="typewriter">This is Wayne's digital notebook.</span></h1></div>
-          <button class="search-launch search-open"><span class="search-content"><span aria-hidden="true">⌕</span> Search notes</span></button>
+          <div class="hero-inner">
+            <h1 class="hero-title"><span class="typewriter">This is Wayne's digital notebook.</span></h1>
+            <button class="search-launch search-open"><span>⌕</span> Search notes</button>
+          </div>
         </section>
         {% elif page.file.src_uri == "about.md" %}
         <section class="about-page" aria-label="About me">{{ page.content }}</section>
