@@ -132,11 +132,7 @@ html[data-theme=light] .search-launch,html[data-theme=light] .search-launch:hove
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.sidebar,.search-dialog,.search-launch,html[data-theme=light] .search-launch{background:var(--panel)}}
 @media(prefers-reduced-transparency:reduce){.sidebar,.search-dialog,.search-launch,html[data-theme=light] .search-launch{background:var(--panel)}}
 
-/* Slowly drifting colour fields keep the homepage calm and lightweight. */
-.hero::before{inset:-18%;background:radial-gradient(ellipse 36% 36% at 39% 46%,rgba(52,94,198,.27),transparent 74%),radial-gradient(ellipse 32% 30% at 67% 58%,rgba(91,69,174,.16),transparent 74%);animation:hero-aurora 24s ease-in-out infinite alternate}
-.hero::after{content:"";position:absolute;z-index:-1;inset:-18%;pointer-events:none;background:radial-gradient(ellipse 30% 24% at 62% 40%,rgba(80,161,226,.14),transparent 72%),radial-gradient(ellipse 36% 24% at 42% 68%,rgba(78,84,190,.14),transparent 72%);animation:hero-aurora-second 31s ease-in-out infinite alternate}
-html[data-theme=light] .hero::before{background:radial-gradient(ellipse 36% 36% at 39% 46%,rgba(99,155,240,.22),transparent 74%),radial-gradient(ellipse 32% 30% at 67% 58%,rgba(161,137,229,.15),transparent 74%)}
-html[data-theme=light] .hero::after{background:radial-gradient(ellipse 30% 24% at 62% 40%,rgba(105,191,224,.14),transparent 72%),radial-gradient(ellipse 36% 24% at 42% 68%,rgba(157,156,229,.13),transparent 72%)}
-@keyframes hero-aurora{from{transform:translate3d(-2%,-1%,0) scale(.96) rotate(-3deg)}to{transform:translate3d(3%,2%,0) scale(1.08) rotate(4deg)}}
-@keyframes hero-aurora-second{from{transform:translate3d(3%,2%,0) scale(1.05)}to{transform:translate3d(-3%,-2%,0) scale(.96)}}
-@media(prefers-reduced-motion:reduce){.hero::before,.hero::after{animation:none}}
+
+/* SVG edge displacement adds refraction where the browser supports it. */
+.search-launch.liquid-refractive{-webkit-backdrop-filter:url(#liquid-lens) blur(5px) saturate(145%);backdrop-filter:url(#liquid-lens) blur(5px) saturate(145%)}
+@media(prefers-reduced-transparency:reduce){.search-launch.liquid-refractive{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--panel)}}
