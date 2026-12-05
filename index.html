@@ -6,10 +6,10 @@
   <meta name="description" content="Wayne 的学习笔记 —— CS61A、CS106B、STM32、Linux/ROS2、PyQt 与科研记录。">
   <script>document.documentElement.classList.add('js'); window.addEventListener('DOMContentLoaded',()=>setTimeout(()=>document.querySelector('.search-launch')?.classList.add('glass-revealed'),6000));</script>
   <script>try { document.documentElement.dataset.theme = localStorage.getItem('wayne-theme') || 'dark' } catch(e) { document.documentElement.dataset.theme = 'dark' }</script>
-  <link rel="stylesheet" href="stylesheets/liquid-layout.css?v=9cabf187814a">
+  <link rel="stylesheet" href="stylesheets/liquid-layout.css?v=584e36d33865">
   
-  <script defer src="javascripts/liquid-app.js?v=7563e248ff9d"></script>
-  <script type="module" src="javascripts/liquid-init.js?v=8e88f150cb78"></script>
+  <script defer src="javascripts/liquid-app.js?v=0efac687547f"></script>
+  <script type="module" src="javascripts/liquid-init.js?v=52ee95061bf4"></script>
 </head>
 <body data-base=".">
   <aside class="rail" aria-label="Main navigation">
@@ -232,7 +232,34 @@
         
         <section class="hero">
           <div class="hero-scene" aria-hidden="true"><img id="hero-wallpaper" alt=""></div>
-          <script> { const files = ["harmony01.png"]; if (files.length) document.getElementById('hero-wallpaper').src = "./wallpapers/" + encodeURIComponent(files[Math.floor(Math.random() * files.length)]); } </script>
+          <script>
+          (() => {
+            const files = {"common": [], "dark": ["explosion-color-3840x2160-22201.jpg", "harmonyos01.png", "harmonyos02.png", "os-x-mountain-lion-3840x2160-24074.jpg"], "light": ["ios01.jpg"]}, base = "./wallpapers/";
+            const chosen = {}, cache = {};
+            function source(theme) {
+              if (Object.hasOwn(chosen, theme)) return chosen[theme];
+              const themed = files[theme] || [], common = files.common || [];
+              const list = themed.length ? themed : common;
+              chosen[theme] = list.length ? base + (themed.length ? theme + '/' : '') + encodeURIComponent(list[Math.floor(Math.random() * list.length)]) : '';
+              return chosen[theme];
+            }
+            function prepare(theme) {
+              if (cache[theme]) return cache[theme];
+              const url = source(theme);
+              if (!url) return Promise.resolve('');
+              const image = new Image(); image.src = url;
+              cache[theme] = (image.decode ? image.decode().catch(() => {}) : Promise.resolve()).then(() => url);
+              return cache[theme];
+            }
+            function apply(theme) {
+              const img = document.getElementById('hero-wallpaper'), url = source(theme);
+              if (url) img.src = url; else img.removeAttribute('src');
+            }
+            window.homeWallpaper = {prepare, apply};
+            const theme = document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
+            apply(theme);
+          })();
+          </script>
           <div class="hero-inner"><h1 class="hero-title"><span class="typewriter">This is Wayne's notebook.</span></h1></div>
           <button class="search-launch search-open"><span>⌕</span> Search notes</button>
         </section>

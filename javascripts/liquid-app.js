@@ -67,10 +67,35 @@
    }
    setTimeout(tick, 350);
  }
- document.querySelectorAll('.theme-toggle').forEach(button => button.addEventListener('click', () => {
-   root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-   try { localStorage.setItem('wayne-theme', root.dataset.theme); } catch (_) {}
- }));
+ let switchingTheme = false;
+ document.querySelectorAll('.theme-toggle').forEach(button => {
+ button.addEventListener('pointerenter', () => window.homeWallpaper?.prepare(root.dataset.theme === 'dark' ? 'light' : 'dark'), {once:true});
+ button.addEventListener('focus', () => window.homeWallpaper?.prepare(root.dataset.theme === 'dark' ? 'light' : 'dark'), {once:true});
+ button.addEventListener('click', async () => {
+   if (switchingTheme) return;
+   switchingTheme = true;
+   const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+   const rect = button.getBoundingClientRect();
+   const x = rect.left + rect.width / 2, y = rect.top + rect.height / 2;
+   const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+   root.style.setProperty('--theme-x', `${x}px`);
+   root.style.setProperty('--theme-y', `${y}px`);
+   root.style.setProperty('--theme-radius', `${radius}px`);
+   if (window.homeWallpaper) await Promise.race([window.homeWallpaper.prepare(next), new Promise(resolve => setTimeout(resolve, 1500))]);
+   const update = () => {
+     root.dataset.theme = next;
+     window.homeWallpaper?.apply(next);
+     try { localStorage.setItem('wayne-theme', next); } catch (_) {}
+   };
+   try {
+     if (document.startViewTransition && !reduceMotion.matches) {
+       root.classList.add('theme-switching');
+       const transition = document.startViewTransition(update);
+       await transition.finished.catch(() => {});
+     } else update();
+   } catch (_) { update(); } finally { root.classList.remove('theme-switching'); switchingTheme = false; }
+ });
+ });
  function setSidebar(open) {
    if (open && !sidebar.dataset.loaded) {
      sidebar.querySelector('.navigation-items').append(document.querySelector('#navigation-template').content.cloneNode(true));
