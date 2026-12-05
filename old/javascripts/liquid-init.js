@@ -16,7 +16,7 @@ async function start() {
   pending = true;
   const current = ++generation;
   try {
-    const { LiquidGlass } = await import('./vendor/liquidglass-1.0.3.js');
+    const { LiquidGlass } = await import('./vendor/liquidglass-59af227.js');
     if (preference.matches || current !== generation) return;
     const glass = await LiquidGlass.init({root, glassElements:[button], defaults:{
       cornerRadius:28,blurAmount:.3,button:true
@@ -41,11 +41,11 @@ const sidebar = document.querySelector('.sidebar');
 const layout = document.querySelector('.layout');
 let sidebarGlass, sidebarPending = false, sidebarGeneration = 0;
 async function startSidebar() {
-  if (!sidebar || !layout || preference.matches || sidebarPending || sidebarGlass || layout.scrollHeight > 3000) return;
+  if (!sidebar || !layout || preference.matches || sidebarPending || sidebarGlass) return;
   sidebarPending = true;
   const current = ++sidebarGeneration;
   try {
-    const {LiquidGlass} = await import('./vendor/liquidglass-1.0.3.js');
+    const {LiquidGlass} = await import('./vendor/liquidglass-59af227.js');
     if (current !== sidebarGeneration || !sidebar.classList.contains('open')) return;
     const glass = await LiquidGlass.init({root:layout, glassElements:[sidebar], defaults:{cornerRadius:20,blurAmount:.3,refraction:.69,shadowOpacity:.3}});
     if (current !== sidebarGeneration || !sidebar.classList.contains('open')) { glass.destroy(); return; }
