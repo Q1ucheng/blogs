@@ -36,7 +36,7 @@
  const typewriter = document.querySelector('.typewriter');
  if (typewriter && !reduceMotion.matches) {
    const first = "This is Wayne's notebook.";
-   const phrases = ['What is robotics?', 'Never stop learning.', 'Curiosity is a good debugger.', 'One more experiment.', 'The World!'];
+   const phrases = ['What is robotics?', 'Never stop learning.', '你好！', 'The World !'];
    let current = first, index = current.length, deleting = false, pool = [];
    function nextPhrase() {
      if (!pool.length) {
@@ -133,18 +133,28 @@
      event.preventDefault(); openSearch();
    }
  });
- function openSearch() {
+ let searchOpenSequence = 0;
+ async function openSearch() {
    if (dialog.open && dialog.classList.contains('visible')) { input.focus(); return; }
    clearTimeout(closeTimer);
+   const sequence = ++searchOpenSequence;
    lastFocus = document.activeElement;
    if (!dialog.open) dialog.showModal();
-   dialog.dispatchEvent(new Event('liquid-open'));
-   requestAnimationFrame(() => requestAnimationFrame(() => { if (dialog.open) { dialog.classList.add('visible'); input.focus(); } }));
+   input.focus();
+   // Wait for the shader when available; never leave the dialog inaccessible.
+   if (window.prepareSearchGlass) {
+     await Promise.race([window.prepareSearchGlass(), new Promise(resolve => setTimeout(resolve, 3000))]);
+   }
+   if (sequence !== searchOpenSequence || !dialog.open) return;
+   requestAnimationFrame(() => requestAnimationFrame(() => {
+     if (sequence === searchOpenSequence && dialog.open) dialog.classList.add('visible');
+   }));
  }
  function closeSearch() {
    if (!dialog.open) return;
+   searchOpenSequence++;
    dialog.classList.remove('visible');
-   closeTimer = setTimeout(() => { dialog.close(); if (lastFocus) lastFocus.focus(); }, reduceMotion.matches ? 0 : 360);
+   closeTimer = setTimeout(() => { dialog.close(); if (lastFocus) lastFocus.focus(); }, reduceMotion.matches ? 0 : 480);
  }
  async function search() {
    const q = input.value.trim().toLowerCase();

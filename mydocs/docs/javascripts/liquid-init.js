@@ -58,7 +58,11 @@ async function startDialog() {
   finally { dialogPending = false; }
 }
 function stopDialog() { dialogGeneration++; dialog?.classList.remove('webgl-dialog-ready'); if (dialogGlass) {dialogGlass.destroy(); dialogGlass = null;} }
-dialog?.addEventListener('liquid-open', startDialog);
+let dialogReadyPromise;
+window.prepareSearchGlass = () => {
+  if (!dialogReadyPromise) dialogReadyPromise = startDialog().finally(() => { dialogReadyPromise = null; });
+  return dialogReadyPromise;
+};
 dialog?.addEventListener('close', stopDialog);
 preference.addEventListener('change', () => { if ((preference.matches || mobile.matches)) stopDialog(); else if (dialog?.open) startDialog(); });
 
