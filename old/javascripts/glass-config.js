@@ -15,5 +15,5 @@ export const GLASS = {
   rail: {...defaults},
   sidebar: {...defaults},
   slider: {...defaults},
-  dialog: {...defaults, blurAmount:0.35}
+  dialog: {...defaults, blurAmount:1, specular:0}
 };
