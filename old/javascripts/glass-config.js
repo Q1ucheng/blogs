@@ -2,7 +2,7 @@
 // The same defaults are used for all components; each component may override them.
 const defaults = {
   blurAmount: 0.02, refraction: 0.85, chromAberration: 0.08,
-  edgeHighlight: 0.27, specular: 0.05, fresnel: 0,
+  edgeHighlight: 0.27, specular: 0, fresnel: 0,
   distortion: 0, cornerRadius: 50, zRadius: 42, opacity: 1,
   saturation: 0.22, brightness: 0.01, shadowOpacity: 0.19,
   shadowSpread: 7, shadowOffsetY: 1, tintStrength: 0,
