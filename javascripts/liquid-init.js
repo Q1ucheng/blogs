@@ -1,11 +1,7 @@
 /* WebGL glass samples the actual hero background, a sibling of the search button. */
-// Visual parameters: adjust these presets for each component.
-const GLASS = {
-  search: {cornerRadius:28, blurAmount:.3, button:true},
-  sidebar: {cornerRadius:0, blurAmount:.3, refraction:.69, shadowOpacity:.3},
-  dialog: {cornerRadius:22, blurAmount:.4, refraction:.69, shadowOpacity:.25},
-  code: {cornerRadius:12, blurAmount:.2, refraction:.55, shadowOpacity:.15}
-};
+// Keep the settings module version aligned with this entry point.
+const configVersion = new URL(import.meta.url).searchParams.get('v') || '';
+const { GLASS } = await import('./glass-config.js?v=' + encodeURIComponent(configVersion));
 const preference = matchMedia('(prefers-reduced-transparency: reduce)');
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 const root = document.querySelector('.hero');
@@ -30,7 +26,7 @@ async function start() {
     instance = glass;
     button.classList.remove('liquid-refractive');
     button.classList.add('webgl-ready');
-    if (!motion.matches) refreshTimer = setInterval(() => { if (!document.hidden) instance?.markChanged(scene); }, 750);
+    scene.querySelector('img')?.addEventListener('load', () => instance?.markChanged(scene), {once:true});
 
   } catch (error) {
     console.warn('Liquid glass unavailable; using CSS fallback.', error);

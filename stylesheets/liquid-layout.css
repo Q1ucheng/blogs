@@ -130,3 +130,10 @@ html[data-theme=light] .hero-scene::before{background:radial-gradient(ellipse 40
 @media(prefers-reduced-motion:reduce){.search-dialog,.search-dialog::backdrop{transition:none}}
 /* Keep syntax colours legible in both themes. */
 .code-glass-scene{background:#1d212a}
+
+/* Homepage wallpaper: dark fallback and legible text over light photographs. */
+.hero-scene::before,html[data-theme=light] .hero-scene::before{content:none}
+.hero-scene img{display:block;width:100%;height:100%;object-fit:cover}
+.hero-scene::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.38);pointer-events:none}
+.hero .hero-title .typewriter{color:#fff;background:none;-webkit-text-fill-color:currentColor;text-shadow:0 2px 16px rgba(0,0,0,.6)}
+.hero>.search-launch{color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.6)}
