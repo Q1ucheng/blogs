@@ -154,3 +154,25 @@ html[data-theme=light] .hero-scene::before{background:radial-gradient(ellipse 40
 ::view-transition-new(root){animation:theme-reveal .75s cubic-bezier(.22,1,.36,1) both;z-index:2}
 @keyframes theme-reveal{from{clip-path:circle(0 at var(--theme-x) var(--theme-y))}to{clip-path:circle(var(--theme-radius) at var(--theme-x) var(--theme-y))}}
 @media(prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}}
+/* The same full-viewport image is used under the rail and the hero. */
+.rail-root{position:fixed;inset:0 auto 0 0;width:68px;height:100vh;z-index:5;pointer-events:none}
+.rail-root .rail{pointer-events:auto}
+.rail-wallpaper{position:fixed;inset:0;width:100vw;height:100vh;object-fit:cover;pointer-events:none}
+.rail-dimmer{position:fixed;inset:0;width:100vw;height:100vh;background:rgba(0,0,0,.38);pointer-events:none}
+.rail.webgl-rail-ready{background:transparent;border-color:transparent;box-shadow:none}
+.hero-scene{position:fixed;inset:0;width:100vw;height:100vh;object-fit:cover;background:var(--bg)}
+.hero-dimmer{position:fixed;inset:0;background:rgba(0,0,0,.38);pointer-events:none;z-index:-1}
+.sidebar,.sidebar a,.sidebar summary,.sidebar .sidebar-heading,.sidebar .sidebar-close,.sidebar .mobile-actions a,.sidebar .mobile-actions button{color:#fff}
+.sidebar a,.sidebar summary,.sidebar-heading{text-shadow:0 1px 4px rgba(0,0,0,.65)}
+.sidebar a.active{color:#fff;background:rgba(0,0,0,.38)}
+.sidebar .mobile-actions a,.sidebar .mobile-actions button{background:rgba(0,0,0,.38)}
+.code-glass-root{border-radius:12px;overflow:hidden}
+.code-glass-scene{border-radius:inherit}
+.hero .hero-title{letter-spacing:.012em}
+@media(max-width:600px){.rail-root{display:none}}
+.rail-root{clip-path:inset(0)}
+
+.rail.webgl-rail-ready{color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.7)}
+/* Avoid capturing the previous wallpaper in a theme-transition snapshot. */
+.glass-refreshing .search-launch.webgl-ready{background:var(--panel);border-radius:45px}
+.glass-refreshing .search-launch.webgl-ready>canvas{visibility:hidden}
