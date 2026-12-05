@@ -11,10 +11,9 @@ const defaults = {
 
 // Component overrides. Omitted properties use defaults above.
 export const GLASS = {
-  search: {...defaults, button:true},
+  search: {...defaults},
   rail: {...defaults},
   sidebar: {...defaults},
   slider: {...defaults},
-  dialog: {...defaults},
-  code: {...defaults}
+  dialog: {...defaults, blurAmount:0.35}
 };
