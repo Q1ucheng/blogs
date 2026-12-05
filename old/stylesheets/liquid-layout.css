@@ -137,3 +137,14 @@ html[data-theme=light] .hero-scene::before{background:radial-gradient(ellipse 40
 .hero-scene::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.38);pointer-events:none}
 .hero .hero-title .typewriter{color:#fff;background:none;-webkit-text-fill-color:currentColor;text-shadow:0 2px 16px rgba(0,0,0,.6)}
 .hero>.search-launch{color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+/* Reveal the search control only when the glass is ready; retain a JS timeout fallback. */
+.js .search-launch:not(.glass-revealed){opacity:0;pointer-events:none;transform:translateY(12px) scale(.98)}
+.js .search-launch{transition:opacity .65s ease,transform .65s cubic-bezier(.2,.8,.2,1)}
+.sidebar-slider{position:absolute;top:0;left:0;z-index:1;pointer-events:none;isolation:isolate;opacity:0;transition:transform .24s cubic-bezier(.2,.8,.2,1),width .24s ease,height .24s ease,opacity .18s ease}
+.sidebar-slider.visible{opacity:1}
+.sidebar .navigation-items{position:relative;z-index:2}
+.sidebar:has(.sidebar-slider.visible) .navigation-items a:hover,.sidebar:has(.sidebar-slider.visible) .navigation-items summary:hover{background:transparent}
+.about-page{display:flex;flex-direction:column;justify-content:center}
+.about-page p:last-child{margin-bottom:0}
+.hero .hero-title{letter-spacing:-.015em}
+@media(prefers-reduced-motion:reduce){.js .search-launch,.sidebar-slider{transition:none}}

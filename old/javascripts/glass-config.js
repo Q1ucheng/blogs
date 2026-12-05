@@ -26,6 +26,7 @@ const defaults = {
 export const GLASS = {
   search:  {...defaults, cornerRadius:28, blurAmount:.3, button:true},
   sidebar: {...defaults, cornerRadius:0, blurAmount:.3},
+  slider:  {...defaults, cornerRadius:10, blurAmount:.22, refraction:.6, shadowOpacity:.12},
   dialog:  {...defaults, cornerRadius:22, blurAmount:.4, shadowOpacity:.25},
   code:    {...defaults, cornerRadius:12, blurAmount:.2, refraction:.55, shadowOpacity:.15}
 };
