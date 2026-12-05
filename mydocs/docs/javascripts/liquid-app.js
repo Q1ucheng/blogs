@@ -74,6 +74,9 @@
  button.addEventListener('click', async () => {
    if (switchingTheme) return;
    switchingTheme = true;
+   const search = document.querySelector('.search-launch');
+   search?.classList.remove('glass-revealed');
+   if (search && !reduceMotion.matches) await new Promise(resolve => setTimeout(resolve, 200));
    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
    const rect = button.getBoundingClientRect();
    const x = rect.left + rect.width / 2, y = rect.top + rect.height / 2;
@@ -96,7 +99,16 @@
        transition.ready.catch(() => {});
        await transition.finished.catch(() => {});
      } else update();
-   } catch (_) { update(); } finally { root.classList.remove('theme-switching', 'glass-refreshing'); switchingTheme = false; }
+   } catch (_) { update(); } finally {
+     root.classList.remove('theme-switching', 'glass-refreshing');
+     if (search) {
+       try { await Promise.race([document.querySelector('#hero-wallpaper')?.decode() || Promise.resolve(), new Promise(resolve => setTimeout(resolve, 3000))]); } catch (_) {}
+       window.refreshLiveGlass?.();
+       await window.waitForSearchGlass?.();
+       search.classList.add('glass-revealed');
+     }
+     switchingTheme = false;
+   }
  });
  });
  function setSidebar(open) {

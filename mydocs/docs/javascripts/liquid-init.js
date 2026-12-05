@@ -40,42 +40,7 @@ preference.addEventListener('change', () => { if ((preference.matches || mobile.
 motion.addEventListener('change', () => { stop(); start(); });
 new MutationObserver(() => { if (instance) setTimeout(() => instance?.markChanged(scene), 400); }).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 start();
-// Use the repository's glass renderer for the navigation when its background
-// is reasonably sized; the CSS panel remains available for long articles.
-const sidebar = document.querySelector('.sidebar');
 const layout = document.querySelector('.layout');
-let sidebarGlass, sidebarPending = false, sidebarGeneration = 0;
-async function startSidebar() {
-  if (!sidebar || !layout || (preference.matches || mobile.matches) || sidebarPending || sidebarGlass) return;
-  sidebarPending = true;
-  const current = ++sidebarGeneration;
-  try {
-    const {LiquidGlass} = await import('./vendor/liquidglass-cached.js');
-    if (current !== sidebarGeneration) return;
-    const glass = await LiquidGlass.init({root:layout, glassElements:[sidebar], defaults:GLASS.sidebar});
-    if (current !== sidebarGeneration) { glass.destroy(); return; }
-    sidebar.style.overflow = 'auto';
-    sidebarGlass = glass;
-    sidebar.classList.add('webgl-sidebar-ready');
-  } catch (error) { console.warn('Sidebar glass unavailable; using CSS fallback.', error); }
-  finally { sidebarPending = false; }
-}
-function stopSidebar() {
-  sidebarGeneration++;
-  sidebar?.classList.remove('webgl-sidebar-ready');
-  if (sidebarGlass) { sidebarGlass.destroy(); sidebarGlass = null; }
-  if (sidebar) sidebar.style.removeProperty('overflow');
-}
-let sidebarWasOpen = false;
-if (sidebar) new MutationObserver(() => {
-  const isOpen = sidebar.classList.contains('open');
-  if (isOpen === sidebarWasOpen) return;
-  sidebarWasOpen = isOpen;
-  if (isOpen) { startSidebar(); sidebarGlass?.markChanged(); }
-}).observe(sidebar,{attributes:true,attributeFilter:['class']});
-preference.addEventListener('change', () => { if ((preference.matches || mobile.matches)) stopSidebar(); else startSidebar(); });
-if ('requestIdleCallback' in window) requestIdleCallback(startSidebar, {timeout:1500}); else setTimeout(startSidebar, 300);
-
 // The modal is a direct child of the layout root. Keep the native dialog and
 // its focus handling; the library only draws its material.
 const dialog = document.querySelector('.search-dialog');
@@ -97,101 +62,16 @@ dialog?.addEventListener('liquid-open', startDialog);
 dialog?.addEventListener('close', stopDialog);
 preference.addEventListener('change', () => { if ((preference.matches || mobile.matches)) stopDialog(); else if (dialog?.open) startDialog(); });
 
-// Re-capture only while the navigation is open; limit expensive DOM captures.
-let scrollCaptureFrame;
-function refreshSidebar() {
-  if (!sidebarGlass || !sidebar?.classList.contains('open') || scrollCaptureFrame) return;
-  scrollCaptureFrame = requestAnimationFrame(() => {
-    scrollCaptureFrame = 0;
-    sidebarGlass?.markChanged();
-  });
-}
-window.addEventListener('scroll', refreshSidebar, {passive:true});
-let sliderScrollTimer;
-sidebar?.addEventListener('scroll', () => {
-  if (sliderScrollTimer || !sliderGlass) return;
-  sliderScrollTimer = setTimeout(() => { sliderScrollTimer = null; sliderGlass?.markChanged(); }, 100);
-}, {passive:true});
-
-// One reusable WebGL slider follows the hovered or keyboard-focused item.
-const slider = document.querySelector('.sidebar-slider');
-let sliderGlass, sliderPending = false, sliderTarget;
-async function showSlider(target) {
-  if (!slider || !sidebar || (preference.matches || mobile.matches)) return;
-  sliderTarget = target;
-  const box = target.getBoundingClientRect(), parent = sidebar.getBoundingClientRect();
-  slider.style.width = box.width + 'px'; slider.style.height = box.height + 'px';
-  slider.style.transform = `translate(${box.left-parent.left+sidebar.scrollLeft}px, ${box.top-parent.top+sidebar.scrollTop}px)`;
-  if (sliderGlass) { slider.classList.add('visible'); return; }
-  if (sliderPending) return;
-  sliderPending = true;
-  try {
-    const { LiquidGlass } = await import('./vendor/liquidglass-cached.js');
-    if (!sidebar.classList.contains('open') || (preference.matches || mobile.matches)) return;
-    const glass = await LiquidGlass.init({root:sidebar, glassElements:[slider], defaults:GLASS.slider});
-    if (!sidebar.classList.contains('open') || (preference.matches || mobile.matches)) {glass.destroy(); return;}
-    sliderGlass = glass; if (sliderTarget) slider.classList.add('visible');
-  } catch (error) { console.warn('Navigation slider unavailable.', error); }
-  finally { sliderPending = false; }
-}
-function hideSlider() {sliderTarget = null; slider?.classList.remove('visible');}
-sidebar?.addEventListener('pointerover', event => {const target=event.target.closest('.navigation-items a, .navigation-items summary'); if (target) showSlider(target);});
-sidebar?.addEventListener('pointerleave', hideSlider);
-sidebar?.addEventListener('focusin', event => {const target=event.target.closest('.navigation-items a, .navigation-items summary'); if (target) showSlider(target);});
-sidebar?.addEventListener('focusout', event => {if (!sidebar.contains(event.relatedTarget)) hideSlider();});
-preference.addEventListener('change', () => {if ((preference.matches || mobile.matches)) {hideSlider(); sliderGlass?.destroy(); sliderGlass = null;}});
-// Release the navigation slider's WebGL context when the drawer closes.
-if (sidebar) new MutationObserver(() => {
-  if (sidebar.classList.contains('open')) return;
-  hideSlider();
-  if (sliderGlass) { sliderGlass.destroy(); sliderGlass = null; }
-}).observe(sidebar, {attributes:true, attributeFilter:['class']});
-
-// The collapsed rail is a separate positioned root with the same wallpaper.
-const railRoot = document.querySelector('.rail-root');
-const rail = railRoot?.querySelector('.rail');
-const railWallpaper = document.querySelector('#rail-wallpaper');
-let railGlass;
-const smallScreen = matchMedia('(max-width: 600px)');
-async function startRail() {
-  if (!railRoot || !rail || !railWallpaper || (preference.matches || mobile.matches) || smallScreen.matches || railGlass) return;
-  try {
-    const {LiquidGlass} = await import('./vendor/liquidglass-cached.js');
-    if ((preference.matches || mobile.matches)) return;
-    const glass = await LiquidGlass.init({root:railRoot,glassElements:[rail],defaults:GLASS.rail});
-    if ((preference.matches || mobile.matches) || smallScreen.matches) {glass.destroy();return;}
-    railGlass=glass; rail.classList.add('webgl-rail-ready');
-    railWallpaper.addEventListener('load', () => railGlass?.markChanged(railWallpaper));
-  } catch (error) {console.warn('Rail glass unavailable; using solid fallback.',error);}
-}
-preference.addEventListener('change',()=>{if((preference.matches || mobile.matches)){railGlass?.destroy();railGlass=null;rail?.classList.remove('webgl-rail-ready')}else startRail()});
-smallScreen.addEventListener('change', () => {
-  if (smallScreen.matches) {railGlass?.destroy();railGlass=null;rail?.classList.remove('webgl-rail-ready')} else startRail();
-});
-startRail();
-
-// Invalidate the material immediately; the image load event redraws again
-// once a newly selected wallpaper has decoded.
-window.refreshLiveGlass = () => {
-  instance?.markChanged(scene);
-  railGlass?.markChanged(railWallpaper);
-  if (sidebarGlass) sidebarGlass.refresh(layout.querySelector('main'));
+// When the wallpaper changes, direct image sampling is redrawn by the library.
+window.refreshLiveGlass = () => { if (scene) instance?.markChanged(scene); };
+window.waitForSearchGlass = async () => {
+  if (!button || mobile.matches || preference.matches) return;
+  const deadline = Date.now() + 5000;
+  while (pending && !instance && Date.now() < deadline) await new Promise(resolve => setTimeout(resolve, 50));
+  if (instance && scene) instance.markChanged(scene);
+  await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
 };
-
-// A main-content image or a theme change actually changes the cached raster.
-let contentRefreshTimer;
-document.addEventListener('load', event => {
-  if (!layout?.querySelector('main')?.contains(event.target) || !sidebarGlass) return;
-  clearTimeout(contentRefreshTimer);
-  contentRefreshTimer = setTimeout(() => sidebarGlass?.refresh(layout.querySelector('main')), 120);
-}, true);
 mobile.addEventListener('change', () => {
-  if (mobile.matches) {
-    stop(); stopSidebar(); stopDialog();
-    hideSlider(); sliderGlass?.destroy(); sliderGlass = null;
-    railGlass?.destroy(); railGlass = null; rail?.classList.remove('webgl-rail-ready');
-    button?.classList.add('glass-revealed');
-  } else {
-    start(); startSidebar(); if (dialog?.open) startDialog(); startRail();
-  }
+  if (mobile.matches) { stop(); stopDialog(); button?.classList.add('glass-revealed'); }
+  else { start(); if (dialog?.open) startDialog(); }
 });
