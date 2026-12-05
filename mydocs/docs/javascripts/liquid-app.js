@@ -98,12 +98,13 @@
    clearTimeout(closeTimer);
    lastFocus = document.activeElement;
    if (!dialog.open) dialog.showModal();
-   requestAnimationFrame(() => { dialog.classList.add('visible'); input.focus(); });
+   dialog.dispatchEvent(new Event('liquid-open'));
+   requestAnimationFrame(() => requestAnimationFrame(() => { if (dialog.open) { dialog.classList.add('visible'); input.focus(); } }));
  }
  function closeSearch() {
    if (!dialog.open) return;
    dialog.classList.remove('visible');
-   closeTimer = setTimeout(() => { dialog.close(); if (lastFocus) lastFocus.focus(); }, reduceMotion.matches ? 0 : 220);
+   closeTimer = setTimeout(() => { dialog.close(); if (lastFocus) lastFocus.focus(); }, reduceMotion.matches ? 0 : 360);
  }
  async function search() {
    const q = input.value.trim().toLowerCase();

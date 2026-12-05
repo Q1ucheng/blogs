@@ -117,3 +117,16 @@ html[data-theme=light] .hero-scene::before{background:radial-gradient(ellipse 40
 @media(prefers-reduced-motion:reduce){.hero-scene::before{animation:none}}
 .hero-title .typewriter{width:auto;max-width:none;overflow:visible;white-space:normal;animation:caret .8s step-end infinite;padding-right:.08em}
 @media(prefers-reduced-motion:reduce){.hero-title .typewriter{animation:none;border:0}}
+.sidebar{overflow-x:hidden!important;overflow-y:auto!important;scrollbar-width:none;border-radius:0 20px 20px 0;clip-path:inset(0 round 0 20px 20px 0)}
+.sidebar::-webkit-scrollbar{width:0;height:0;display:none}
+.search-dialog{transition:opacity .36s cubic-bezier(.22,1,.36,1),transform .36s cubic-bezier(.22,1,.36,1);transform:translateY(16px) scale(.97);isolation:isolate}
+.search-dialog.visible{transform:translateY(0) scale(1)}
+.search-dialog::backdrop{transition:background-color .36s ease}
+.search-dialog.webgl-dialog-ready{background:transparent;border-color:transparent;box-shadow:none}
+.code-glass-root{position:relative;isolation:isolate;margin:1.5em 0}
+.code-glass-scene{position:absolute;inset:0;background:var(--bg);pointer-events:none}
+.article .code-glass-root .highlight{margin:0;isolation:isolate}
+.article .code-glass-root .highlight.webgl-code-ready{background:transparent;border-color:transparent}
+@media(prefers-reduced-motion:reduce){.search-dialog,.search-dialog::backdrop{transition:none}}
+/* Keep syntax colours legible in both themes. */
+.code-glass-scene{background:#1d212a}
