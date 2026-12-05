@@ -15,7 +15,8 @@ function stop() {
   if (instance) { instance.destroy(); instance = null; }
 }
 async function start() {
-  if (!root || !button || !scene || preference.matches || pending || instance) return;
+  if (!root || !button || !scene || pending || instance) return;
+  if (preference.matches) { button.classList.add('glass-revealed'); return; }
   pending = true;
   const current = ++generation;
   try {
@@ -26,9 +27,11 @@ async function start() {
     instance = glass;
     button.classList.remove('liquid-refractive');
     button.classList.add('webgl-ready');
+    requestAnimationFrame(() => requestAnimationFrame(() => button.classList.add('glass-revealed')));
     scene.querySelector('img')?.addEventListener('load', () => instance?.markChanged(scene), {once:true});
 
   } catch (error) {
+    button?.classList.add('glass-revealed');
     console.warn('Liquid glass unavailable; using CSS fallback.', error);
   } finally { pending = false; }
 }
@@ -137,3 +140,53 @@ preference.addEventListener('change', () => {
   if (preference.matches) [...codeStates.keys()].forEach(stopCode);
   else pumpCode();
 });
+
+// Re-capture only while the navigation is open; limit expensive DOM captures.
+let scrollCaptureTimer, lastSidebarCapture = 0;
+function refreshSidebar() {
+  if (!sidebarGlass || !sidebar?.classList.contains('open')) return;
+  const now = performance.now();
+  const run = () => { scrollCaptureTimer = null; lastSidebarCapture = performance.now(); sidebarGlass?.markChanged(layout.querySelector('main')); };
+  const wait = Math.max(0, 180 - (now - lastSidebarCapture));
+  if (!scrollCaptureTimer) scrollCaptureTimer = setTimeout(run, wait);
+}
+window.addEventListener('scroll', refreshSidebar, {passive:true});
+let sliderScrollTimer;
+sidebar?.addEventListener('scroll', () => {
+  if (sliderScrollTimer || !sliderGlass) return;
+  sliderScrollTimer = setTimeout(() => { sliderScrollTimer = null; sliderGlass?.markChanged(); }, 100);
+}, {passive:true});
+
+// One reusable WebGL slider follows the hovered or keyboard-focused item.
+const slider = document.querySelector('.sidebar-slider');
+let sliderGlass, sliderPending = false, sliderTarget;
+async function showSlider(target) {
+  if (!slider || !sidebar || preference.matches) return;
+  sliderTarget = target;
+  const box = target.getBoundingClientRect(), parent = sidebar.getBoundingClientRect();
+  slider.style.width = box.width + 'px'; slider.style.height = box.height + 'px';
+  slider.style.transform = `translate(${box.left-parent.left+sidebar.scrollLeft}px, ${box.top-parent.top+sidebar.scrollTop}px)`;
+  if (sliderGlass) { slider.classList.add('visible'); return; }
+  if (sliderPending) return;
+  sliderPending = true;
+  try {
+    const { LiquidGlass } = await import('./vendor/liquidglass-59af227.js');
+    if (!sidebar.classList.contains('open') || preference.matches) return;
+    const glass = await LiquidGlass.init({root:sidebar, glassElements:[slider], defaults:GLASS.slider});
+    if (!sidebar.classList.contains('open') || preference.matches) {glass.destroy(); return;}
+    sliderGlass = glass; if (sliderTarget) slider.classList.add('visible');
+  } catch (error) { console.warn('Navigation slider unavailable.', error); }
+  finally { sliderPending = false; }
+}
+function hideSlider() {sliderTarget = null; slider?.classList.remove('visible');}
+sidebar?.addEventListener('pointerover', event => {const target=event.target.closest('.navigation-items a, .navigation-items summary'); if (target) showSlider(target);});
+sidebar?.addEventListener('pointerleave', hideSlider);
+sidebar?.addEventListener('focusin', event => {const target=event.target.closest('.navigation-items a, .navigation-items summary'); if (target) showSlider(target);});
+sidebar?.addEventListener('focusout', event => {if (!sidebar.contains(event.relatedTarget)) hideSlider();});
+preference.addEventListener('change', () => {if (preference.matches) {hideSlider(); sliderGlass?.destroy(); sliderGlass = null;}});
+// Release the navigation slider's WebGL context when the drawer closes.
+if (sidebar) new MutationObserver(() => {
+  if (sidebar.classList.contains('open')) return;
+  hideSlider();
+  if (sliderGlass) { sliderGlass.destroy(); sliderGlass = null; }
+}).observe(sidebar, {attributes:true, attributeFilter:['class']});
