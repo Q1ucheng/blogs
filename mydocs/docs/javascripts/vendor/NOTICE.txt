@@ -1,4 +1,4 @@
-@ybouane/liquidglass 1.0.3
+@ybouane/liquidglass 1.0.3 (source commit 59af227)
 Project: https://github.com/ybouane/liquidglass
 The upstream package declares MIT; its distribution does not include a separate copyright notice.
 
