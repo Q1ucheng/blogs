@@ -10,6 +10,14 @@ with tempfile.TemporaryDirectory(prefix="wayne-blog-") as tmp:
     new = Path(tmp) / "new"
     for config, dest in (("mkdocs.yml", old), ("mkdocs-new.yml", new)):
         subprocess.run([sys.executable, "-m", "mkdocs", "build", "-f", str(root / config), "-d", str(dest)], check=True)
+    wallpapers = root / "wallpapers"
+    if wallpapers.is_dir():
+        allowed = {".jpg", ".jpeg", ".png", ".webp", ".avif"}
+        destination = new / "wallpapers"
+        destination.mkdir(exist_ok=True)
+        for image in wallpapers.iterdir():
+            if image.is_file() and image.suffix.lower() in allowed:
+                shutil.copy2(image, destination / image.name)
     shutil.copytree(old, new / "old")
     output = root / "_preview"
     if output.exists():

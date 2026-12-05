@@ -120,5 +120,13 @@ def on_env(env, config, files):
     for name, relative in (("blog_css_version", "stylesheets/liquid-layout.css"),
                            ("blog_js_version", "javascripts/liquid-app.js"),
                            ("blog_liquid_version", "javascripts/liquid-init.js")):
-        env.globals[name] = hashlib.sha256((docs / relative).read_bytes()).hexdigest()[:12]
+        content = (docs / relative).read_bytes()
+        if name == "blog_liquid_version":
+            content += (docs / "javascripts/glass-config.js").read_bytes()
+        env.globals[name] = hashlib.sha256(content).hexdigest()[:12]
+    wallpaper_dir = docs.parent / "wallpapers"
+    allowed = {".jpg", ".jpeg", ".png", ".webp", ".avif"}
+    env.globals["wallpaper_files"] = sorted(
+        p.name for p in wallpaper_dir.iterdir() if p.is_file() and p.suffix.lower() in allowed
+    ) if wallpaper_dir.is_dir() else []
     return env

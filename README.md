@@ -60,3 +60,9 @@ python -m ghp_import -n -p -m "Deploy site" _preview
 ## 字体许可
 
 站点使用 Outfit 和霞鹜文楷，均按 SIL Open Font License 分发。许可文件分别位于 `mydocs/docs/fonts/OUTFIT-OFL.txt` 和 `mydocs/docs/fonts/OFL.txt`。博客内容与其他第三方资源的权利以各自声明为准。
+
+## LiquidGlass 与首页壁纸
+
+玻璃效果的默认值和组件覆盖值集中在 `mydocs/docs/javascripts/glass-config.js`。修改后运行 `python build.py`，再按上面的步骤发布。`search`、`sidebar`、`dialog` 和 `code` 可以分别设置；未覆盖的参数使用文件中的 `defaults`。
+
+把 JPG、JPEG、PNG、WebP 或 AVIF 图片放入 `mydocs/wallpapers/`，构建时会自动复制到站点；首页每次加载随机选择一张。新增或删除壁纸后需要重新构建并发布。壁纸文件应与其他源码一起提交到 Git。

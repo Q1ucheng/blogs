@@ -38,7 +38,8 @@
       <main id="content">
         {% if page.is_homepage %}
         <section class="hero">
-          <div class="hero-scene" aria-hidden="true"></div>
+          <div class="hero-scene" aria-hidden="true"><img id="hero-wallpaper" alt=""></div>
+          <script> { const files = {{ wallpaper_files | tojson }}; if (files.length) document.getElementById('hero-wallpaper').src = {{ (base_url ~ '/wallpapers/') | tojson }} + encodeURIComponent(files[Math.floor(Math.random() * files.length)]); } </script>
           <div class="hero-inner"><h1 class="hero-title"><span class="typewriter">This is Wayne's notebook.</span></h1></div>
           <button class="search-launch search-open"><span>⌕</span> Search notes</button>
         </section>
