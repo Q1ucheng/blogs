@@ -20,7 +20,7 @@ async function start() {
   pending = true;
   const current = ++generation;
   try {
-    const { LiquidGlass } = await import('./vendor/liquidglass-59af227.js');
+    const { LiquidGlass } = await import('./vendor/liquidglass-live.js');
     if (preference.matches || current !== generation) return;
     const glass = await LiquidGlass.init({root, glassElements:[button], defaults:GLASS.search});
     if (preference.matches || current !== generation) { glass.destroy(); return; }
@@ -28,7 +28,7 @@ async function start() {
     button.classList.remove('liquid-refractive');
     button.classList.add('webgl-ready');
     requestAnimationFrame(() => requestAnimationFrame(() => button.classList.add('glass-revealed')));
-    scene.querySelector('img')?.addEventListener('load', () => instance?.markChanged(scene));
+    scene.addEventListener('load', () => instance?.markChanged(scene));
 
   } catch (error) {
     button?.classList.add('glass-revealed');
@@ -49,10 +49,10 @@ async function startSidebar() {
   sidebarPending = true;
   const current = ++sidebarGeneration;
   try {
-    const {LiquidGlass} = await import('./vendor/liquidglass-59af227.js');
-    if (current !== sidebarGeneration || !sidebar.classList.contains('open')) return;
+    const {LiquidGlass} = await import('./vendor/liquidglass-live.js');
+    if (current !== sidebarGeneration) return;
     const glass = await LiquidGlass.init({root:layout, glassElements:[sidebar], defaults:GLASS.sidebar});
-    if (current !== sidebarGeneration || !sidebar.classList.contains('open')) { glass.destroy(); return; }
+    if (current !== sidebarGeneration) { glass.destroy(); return; }
     sidebar.style.overflow = 'auto';
     sidebarGlass = glass;
     sidebar.classList.add('webgl-sidebar-ready');
@@ -70,9 +70,10 @@ if (sidebar) new MutationObserver(() => {
   const isOpen = sidebar.classList.contains('open');
   if (isOpen === sidebarWasOpen) return;
   sidebarWasOpen = isOpen;
-  if (isOpen) startSidebar(); else stopSidebar();
+  if (isOpen) { startSidebar(); sidebarGlass?.markChanged(); }
 }).observe(sidebar,{attributes:true,attributeFilter:['class']});
-preference.addEventListener('change', () => { if (preference.matches) stopSidebar(); else if (sidebar?.classList.contains('open')) startSidebar(); });
+preference.addEventListener('change', () => { if (preference.matches) stopSidebar(); else startSidebar(); });
+if ('requestIdleCallback' in window) requestIdleCallback(startSidebar, {timeout:1500}); else setTimeout(startSidebar, 300);
 
 // The modal is a direct child of the layout root. Keep the native dialog and
 // its focus handling; the library only draws its material.
@@ -82,7 +83,7 @@ async function startDialog() {
   if (!dialog || !layout || preference.matches || dialogPending || dialogGlass || !dialog.open) return;
   dialogPending = true; const current = ++dialogGeneration;
   try {
-    const { LiquidGlass } = await import('./vendor/liquidglass-59af227.js');
+    const { LiquidGlass } = await import('./vendor/liquidglass-live.js');
     if (!dialog.open || current !== dialogGeneration) return;
     const glass = await LiquidGlass.init({root:layout, glassElements:[dialog], defaults:GLASS.dialog});
     if (!dialog.open || current !== dialogGeneration) { glass.destroy(); return; }
@@ -115,7 +116,7 @@ async function startCode(host) {
   if (preference.matches || codeStates.has(host)) return;
   const token = {}; codeStates.set(host, token);
   try {
-    const {LiquidGlass} = await import('./vendor/liquidglass-59af227.js');
+    const {LiquidGlass} = await import('./vendor/liquidglass-live.js');
     if (preference.matches || codeStates.get(host) !== token) return;
     const block = host.querySelector('.highlight');
     const glass = await LiquidGlass.init({root:host, glassElements:[block], defaults:GLASS.code});
@@ -142,13 +143,13 @@ preference.addEventListener('change', () => {
 });
 
 // Re-capture only while the navigation is open; limit expensive DOM captures.
-let scrollCaptureTimer, lastSidebarCapture = 0;
+let scrollCaptureFrame;
 function refreshSidebar() {
-  if (!sidebarGlass || !sidebar?.classList.contains('open')) return;
-  const now = performance.now();
-  const run = () => { scrollCaptureTimer = null; lastSidebarCapture = performance.now(); sidebarGlass?.markChanged(layout.querySelector('main')); };
-  const wait = Math.max(0, 180 - (now - lastSidebarCapture));
-  if (!scrollCaptureTimer) scrollCaptureTimer = setTimeout(run, wait);
+  if (!sidebarGlass || !sidebar?.classList.contains('open') || scrollCaptureFrame) return;
+  scrollCaptureFrame = requestAnimationFrame(() => {
+    scrollCaptureFrame = 0;
+    sidebarGlass?.markChanged(layout.querySelector('main'));
+  });
 }
 window.addEventListener('scroll', refreshSidebar, {passive:true});
 let sliderScrollTimer;
@@ -170,7 +171,7 @@ async function showSlider(target) {
   if (sliderPending) return;
   sliderPending = true;
   try {
-    const { LiquidGlass } = await import('./vendor/liquidglass-59af227.js');
+    const { LiquidGlass } = await import('./vendor/liquidglass-live.js');
     if (!sidebar.classList.contains('open') || preference.matches) return;
     const glass = await LiquidGlass.init({root:sidebar, glassElements:[slider], defaults:GLASS.slider});
     if (!sidebar.classList.contains('open') || preference.matches) {glass.destroy(); return;}
@@ -190,3 +191,34 @@ if (sidebar) new MutationObserver(() => {
   hideSlider();
   if (sliderGlass) { sliderGlass.destroy(); sliderGlass = null; }
 }).observe(sidebar, {attributes:true, attributeFilter:['class']});
+
+// The collapsed rail is a separate positioned root with the same wallpaper.
+const railRoot = document.querySelector('.rail-root');
+const rail = railRoot?.querySelector('.rail');
+const railWallpaper = document.querySelector('#rail-wallpaper');
+let railGlass;
+const smallScreen = matchMedia('(max-width: 600px)');
+async function startRail() {
+  if (!railRoot || !rail || !railWallpaper || preference.matches || smallScreen.matches || railGlass) return;
+  try {
+    const {LiquidGlass} = await import('./vendor/liquidglass-live.js');
+    if (preference.matches) return;
+    const glass = await LiquidGlass.init({root:railRoot,glassElements:[rail],defaults:GLASS.rail});
+    if (preference.matches || smallScreen.matches) {glass.destroy();return;}
+    railGlass=glass; rail.classList.add('webgl-rail-ready');
+    railWallpaper.addEventListener('load', () => railGlass?.markChanged(railWallpaper));
+  } catch (error) {console.warn('Rail glass unavailable; using solid fallback.',error);}
+}
+preference.addEventListener('change',()=>{if(preference.matches){railGlass?.destroy();railGlass=null;rail?.classList.remove('webgl-rail-ready')}else startRail()});
+smallScreen.addEventListener('change', () => {
+  if (smallScreen.matches) {railGlass?.destroy();railGlass=null;rail?.classList.remove('webgl-rail-ready')} else startRail();
+});
+startRail();
+
+// Invalidate the material immediately; the image load event redraws again
+// once a newly selected wallpaper has decoded.
+window.refreshLiveGlass = () => {
+  instance?.markChanged(scene);
+  railGlass?.markChanged(railWallpaper);
+  if (sidebarGlass && sidebar?.classList.contains('open')) sidebarGlass.markChanged(layout.querySelector('main'));
+};

@@ -83,17 +83,20 @@
    root.style.setProperty('--theme-radius', `${radius}px`);
    if (window.homeWallpaper) await Promise.race([window.homeWallpaper.prepare(next), new Promise(resolve => setTimeout(resolve, 1500))]);
    const update = () => {
+     root.classList.add('glass-refreshing');
      root.dataset.theme = next;
      window.homeWallpaper?.apply(next);
      try { localStorage.setItem('wayne-theme', next); } catch (_) {}
+     window.refreshLiveGlass?.();
    };
    try {
      if (document.startViewTransition && !reduceMotion.matches) {
        root.classList.add('theme-switching');
        const transition = document.startViewTransition(update);
+       transition.ready.catch(() => {});
        await transition.finished.catch(() => {});
      } else update();
-   } catch (_) { update(); } finally { root.classList.remove('theme-switching'); switchingTheme = false; }
+   } catch (_) { update(); } finally { root.classList.remove('theme-switching', 'glass-refreshing'); switchingTheme = false; }
  });
  });
  function setSidebar(open) {
