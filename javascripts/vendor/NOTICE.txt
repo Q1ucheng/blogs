@@ -23,3 +23,5 @@ SOFTWARE.
 The bundle also contains html-to-image; see html-to-image-LICENSE.txt.
 
 liquidglass-live.js contains a local change: markChanged(element) invalidates the captured-element cache before redrawing.
+
+liquidglass-cached.js retains cached scroll sampling and adds refresh(element) to invalidate a changed source.
