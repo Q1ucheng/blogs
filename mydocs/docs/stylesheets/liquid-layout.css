@@ -176,3 +176,11 @@ html[data-theme=light] .hero-scene::before{background:radial-gradient(ellipse 40
 /* Avoid capturing the previous wallpaper in a theme-transition snapshot. */
 .glass-refreshing .search-launch.webgl-ready{background:var(--panel);border-radius:45px}
 .glass-refreshing .search-launch.webgl-ready>canvas{visibility:hidden}
+/* Mobile uses the previous lightweight CSS presentation, without WebGL. */
+@media(max-width:600px){
+ .search-launch,.search-launch.webgl-ready{background:rgba(31,35,43,.9);color:#fff;border:1px solid rgba(255,255,255,.14);box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+ .sidebar,.sidebar.webgl-sidebar-ready{background:#1b1d21;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+ .search-dialog,.search-dialog.webgl-dialog-ready{background:var(--panel);border:1px solid var(--line);box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+ .sidebar-slider{display:none}
+ .article .code-glass-root .highlight,.article .code-glass-root .highlight.webgl-code-ready{background:#1d212a;border-color:#353a45}
+}
