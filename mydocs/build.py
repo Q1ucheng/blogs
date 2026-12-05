@@ -15,9 +15,12 @@ with tempfile.TemporaryDirectory(prefix="wayne-blog-") as tmp:
         allowed = {".jpg", ".jpeg", ".png", ".webp", ".avif"}
         destination = new / "wallpapers"
         destination.mkdir(exist_ok=True)
-        for image in wallpapers.iterdir():
+        for image in wallpapers.rglob("*"):
             if image.is_file() and image.suffix.lower() in allowed:
-                shutil.copy2(image, destination / image.name)
+                relative = image.relative_to(wallpapers)
+                target = destination / relative
+                target.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(image, target)
     shutil.copytree(old, new / "old")
     output = root / "_preview"
     if output.exists():

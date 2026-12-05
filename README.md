@@ -65,4 +65,4 @@ python -m ghp_import -n -p -m "Deploy site" _preview
 
 玻璃效果的默认值和组件覆盖值集中在 `mydocs/docs/javascripts/glass-config.js`。修改后运行 `python build.py`，再按上面的步骤发布。`search`、`sidebar`、`slider`、`dialog` 和 `code` 可以分别设置；未覆盖的参数使用文件中的 `defaults`。
 
-把 JPG、JPEG、PNG、WebP 或 AVIF 图片放入 `mydocs/wallpapers/`，构建时会自动复制到站点；首页每次加载随机选择一张。新增或删除壁纸后需要重新构建并发布。壁纸文件应与其他源码一起提交到 Git。
+把 JPG、JPEG、PNG、WebP 或 AVIF 图片放入 `mydocs/wallpapers/dark/` 或 `mydocs/wallpapers/light/`，分别用于深色和浅色模式；构建时会自动复制到站点，首页每次加载随机选择一张。根目录的图片作为对应主题文件夹为空时的备用。新增或删除壁纸后需要重新构建并发布。壁纸文件应与其他源码一起提交到 Git。

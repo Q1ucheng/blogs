@@ -148,3 +148,9 @@ html[data-theme=light] .hero-scene::before{background:radial-gradient(ellipse 40
 .about-page p:last-child{margin-bottom:0}
 .hero .hero-title{letter-spacing:-.015em}
 @media(prefers-reduced-motion:reduce){.js .search-launch,.sidebar-slider{transition:none}}
+/* Reveal the incoming theme from the control that was pressed. */
+.theme-switching *{transition:none!important}
+::view-transition-old(root){animation:none;z-index:1}
+::view-transition-new(root){animation:theme-reveal .75s cubic-bezier(.22,1,.36,1) both;z-index:2}
+@keyframes theme-reveal{from{clip-path:circle(0 at var(--theme-x) var(--theme-y))}to{clip-path:circle(var(--theme-radius) at var(--theme-x) var(--theme-y))}}
+@media(prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}}

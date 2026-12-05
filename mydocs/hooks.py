@@ -126,7 +126,11 @@ def on_env(env, config, files):
         env.globals[name] = hashlib.sha256(content).hexdigest()[:12]
     wallpaper_dir = docs.parent / "wallpapers"
     allowed = {".jpg", ".jpeg", ".png", ".webp", ".avif"}
-    env.globals["wallpaper_files"] = sorted(
-        p.name for p in wallpaper_dir.iterdir() if p.is_file() and p.suffix.lower() in allowed
-    ) if wallpaper_dir.is_dir() else []
+    def images_in(directory):
+        return sorted(p.name for p in directory.iterdir() if p.is_file() and p.suffix.lower() in allowed) if directory.is_dir() else []
+    env.globals["wallpaper_files"] = {
+        "dark": images_in(wallpaper_dir / "dark"),
+        "light": images_in(wallpaper_dir / "light"),
+        "common": images_in(wallpaper_dir),
+    }
     return env

@@ -28,7 +28,7 @@ async function start() {
     button.classList.remove('liquid-refractive');
     button.classList.add('webgl-ready');
     requestAnimationFrame(() => requestAnimationFrame(() => button.classList.add('glass-revealed')));
-    scene.querySelector('img')?.addEventListener('load', () => instance?.markChanged(scene), {once:true});
+    scene.querySelector('img')?.addEventListener('load', () => instance?.markChanged(scene));
 
   } catch (error) {
     button?.classList.add('glass-revealed');
