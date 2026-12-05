@@ -97,52 +97,6 @@ dialog?.addEventListener('liquid-open', startDialog);
 dialog?.addEventListener('close', stopDialog);
 preference.addEventListener('change', () => { if ((preference.matches || mobile.matches)) stopDialog(); else if (dialog?.open) startDialog(); });
 
-// One small rendering root per visible code block. Disconnect off-screen blocks
-// to avoid keeping a WebGL context for every code snippet in a long article.
-const codeStates = new Map();
-const visibleCode = new Set();
-const MAX_CODE_CONTEXTS = 3;
-function pumpCode() {
-  if ((preference.matches || mobile.matches)) return;
-  for (const host of visibleCode) {
-    if (codeStates.size >= MAX_CODE_CONTEXTS) break;
-    if (!codeStates.has(host)) startCode(host);
-  }
-}
-const observer = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
-  entries.forEach(entry => { if (entry.isIntersecting) visibleCode.add(entry.target); else { visibleCode.delete(entry.target); stopCode(entry.target); } });
-  pumpCode();
-}, {rootMargin:'100px 0px'}) : null;
-async function startCode(host) {
-  if ((preference.matches || mobile.matches) || codeStates.has(host)) return;
-  const token = {}; codeStates.set(host, token);
-  try {
-    const {LiquidGlass} = await import('./vendor/liquidglass-cached.js');
-    if ((preference.matches || mobile.matches) || codeStates.get(host) !== token) return;
-    const block = host.querySelector('.highlight');
-    const glass = await LiquidGlass.init({root:host, glassElements:[block], defaults:GLASS.code});
-    if ((preference.matches || mobile.matches) || codeStates.get(host) !== token) { glass.destroy(); return; }
-    token.instance = glass; block.style.overflow = 'hidden'; block.classList.add('webgl-code-ready');
-  } catch (error) { codeStates.delete(host); visibleCode.delete(host); console.warn('Code glass unavailable; using solid fallback.', error); }
-  finally { pumpCode(); }
-}
-function stopCode(host) {
-  const token = codeStates.get(host); if (!token) return;
-  codeStates.delete(host); const block = host.querySelector('.highlight');
-  block?.classList.remove('webgl-code-ready'); if (token.instance) token.instance.destroy();
-  block?.style.removeProperty('overflow');
-}
-document.querySelectorAll('.article .highlight').forEach(block => {
-  const host = document.createElement('div'); host.className = 'code-glass-root';
-  const scene = document.createElement('div'); scene.className = 'code-glass-scene'; scene.setAttribute('aria-hidden','true');
-  block.parentNode.insertBefore(host, block); host.append(scene,block);
-  if (observer) observer.observe(host);
-});
-preference.addEventListener('change', () => {
-  if ((preference.matches || mobile.matches)) [...codeStates.keys()].forEach(stopCode);
-  else pumpCode();
-});
-
 // Re-capture only while the navigation is open; limit expensive DOM captures.
 let scrollCaptureFrame;
 function refreshSidebar() {
@@ -234,11 +188,10 @@ document.addEventListener('load', event => {
 mobile.addEventListener('change', () => {
   if (mobile.matches) {
     stop(); stopSidebar(); stopDialog();
-    [...codeStates.keys()].forEach(stopCode);
     hideSlider(); sliderGlass?.destroy(); sliderGlass = null;
     railGlass?.destroy(); railGlass = null; rail?.classList.remove('webgl-rail-ready');
     button?.classList.add('glass-revealed');
   } else {
-    start(); startSidebar(); if (dialog?.open) startDialog(); pumpCode(); startRail();
+    start(); startSidebar(); if (dialog?.open) startDialog(); startRail();
   }
 });

@@ -184,3 +184,6 @@ html[data-theme=light] .hero-scene::before{background:radial-gradient(ellipse 40
  .sidebar-slider{display:none}
  .article .code-glass-root .highlight,.article .code-glass-root .highlight.webgl-code-ready{background:#1d212a;border-color:#353a45}
 }
+/* Smooth hover brightness without changing the renderer's button uniforms. */
+@media(hover:hover) and (pointer:fine){.search-launch.webgl-ready{transition:filter .3s ease,opacity .65s ease,transform .65s ease}.search-launch.webgl-ready:hover{filter:brightness(1.18)}}
+@media(prefers-reduced-motion:reduce){.search-launch.webgl-ready{transition:none}}
