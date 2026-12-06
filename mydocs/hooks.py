@@ -124,6 +124,7 @@ def on_env(env, config, files):
         if name == "blog_liquid_version":
             content += (docs / "javascripts/glass-config.js").read_bytes()
         env.globals[name] = hashlib.sha256(content).hexdigest()[:12]
+    env.globals["blog_lite_version"] = hashlib.sha256((docs / "stylesheets/new-app.css").read_bytes() + (docs / "stylesheets/lite.css").read_bytes()).hexdigest()[:12]
     wallpaper_dir = docs.parent / "wallpapers"
     allowed = {".jpg", ".jpeg", ".png", ".webp", ".avif"}
     def images_in(directory):
