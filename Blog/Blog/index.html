@@ -6,10 +6,28 @@
   <meta name="description" content="Wayne 的学习笔记 —— CS61A、CS106B、STM32、Linux/ROS2、PyQt 与科研记录。">
   <script>document.documentElement.classList.add('js'); window.addEventListener('DOMContentLoaded',()=>setTimeout(()=>document.querySelector('.search-launch')?.classList.add('glass-revealed'),6000));</script>
   <script>try { document.documentElement.dataset.theme = localStorage.getItem('wayne-theme') || 'dark' } catch(e) { document.documentElement.dataset.theme = 'dark' }</script>
-  <link rel="stylesheet" href="../../stylesheets/liquid-layout.css?v=bf80c6c84350">
+  <script>
+  (() => {
+    const connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    let saved = false;
+    try { saved = Number(sessionStorage.getItem('wayne-lite-until') || 0) > Date.now(); } catch (_) {}
+    const slow = !!connection && (connection.saveData || ['slow-2g','2g'].includes(connection.effectiveType));
+    const lite = saved || slow;
+    document.documentElement.dataset.lite = lite ? 'true' : 'false';
+    const addStyle = (href) => { const el = document.createElement('link'); el.rel = 'stylesheet'; el.href = href; document.head.appendChild(el); };
+    if (lite) {
+      addStyle("../../stylesheets/new-app.css?v=abf8c2a5c23b");
+      addStyle("../../stylesheets/lite.css?v=abf8c2a5c23b");
+      window.addEventListener('DOMContentLoaded', () => document.querySelector('.search-launch')?.classList.add('glass-revealed'));
+    } else {
+      addStyle("../../stylesheets/liquid-layout.css?v=bf80c6c84350");
+    }
+  })();
+  </script>
+  <noscript><link rel="stylesheet" href="../../stylesheets/new-app.css"><link rel="stylesheet" href="../../stylesheets/lite.css"></noscript>
   
   <script defer src="../../javascripts/liquid-app.js?v=491093b1bd26"></script>
-  <script type="module" src="../../javascripts/liquid-init.js?v=a33b5eedd367"></script>
+  <script>if (document.documentElement.dataset.lite !== 'true') { const script = document.createElement('script'); script.type = 'module'; script.src = "../../javascripts/liquid-init.js?v=a33b5eedd367"; document.head.appendChild(script); }</script>
 </head>
 <body data-base="../..">
   <div class="rail-root">
