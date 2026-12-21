@@ -104,6 +104,8 @@ nav:
     - TIM 基本定时器: Note/STM32/03_TIM.md
     - TIM 通用定时器与 PWM: Note/STM32/04_TIM_PWM.md
   - Note: 
+    - Coffee:
+      - Elysia Tan 谈日晒冲煮: Note/Coffee/Elysia_Tan.md
     - Tools: 
       - Git: Note/Git_related/Git.md
       - Github: Note/Git_related/Github.md 
