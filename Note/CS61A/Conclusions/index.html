@@ -16,8 +16,8 @@
     document.documentElement.dataset.lite = lite ? 'true' : 'false';
     const addStyle = (href) => { const el = document.createElement('link'); el.rel = 'stylesheet'; el.href = href; document.head.appendChild(el); };
     if (lite) {
-      addStyle("../../../stylesheets/new-app.css?v=abf8c2a5c23b");
-      addStyle("../../../stylesheets/lite.css?v=abf8c2a5c23b");
+      addStyle("../../../stylesheets/new-app.css?v=d36f9cb9e4a5");
+      addStyle("../../../stylesheets/lite.css?v=d36f9cb9e4a5");
       window.addEventListener('DOMContentLoaded', () => document.querySelector('.search-launch')?.classList.add('glass-revealed'));
     } else {
       addStyle("../../../stylesheets/liquid-layout.css?v=bf80c6c84350");
@@ -164,6 +164,13 @@
           
             <li><details ><summary>Note</summary>
           <ul>
+            <li><details ><summary>Coffee</summary>
+          <ul>
+            <li><a class="" href="../../Coffee/Elysia_Tan/">Elysia Tan 谈日晒冲煮</a></li>
+          </ul>
+        </details></li>
+            
+          
             <li><details ><summary>Tools</summary>
           <ul>
             <li><a class="" href="../../Git_related/Git/">Git</a></li>
