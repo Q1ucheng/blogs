@@ -1,0 +1,164 @@
+site_name: Wayne's blogs
+site_url: https://q1ucheng.github.io/blogs/zensical/
+site_author: Wayne
+site_description: >-
+  Wayne 的学习笔记 —— CS61A、CS106B、STM32、Linux/ROS2、PyQt 与科研记录。
+
+# Repository, 用于生成右上角的仓库链接
+repo_name: Q1ucheng/blogs
+repo_url: https://github.com/Q1ucheng/blogs
+
+theme:
+  variant: modern
+  language: zh
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - toc.follow
+    - content.code.copy
+    - content.tabs.link
+    - search.suggest
+    - search.highlight
+  palette:
+    - scheme: default
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - scheme: slate
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+
+nav:
+  - Home: index.md
+  - CS61A:
+    - introduction: Note/CS61A/1.CS61A_Structure_and_Interpretation_of_Computer_Programs.md
+    - Functions: Note/CS61A/2.Functions.md
+    - Control: Note/CS61A/3.Control.md
+    - Higher-Order Function: Note/CS61A/4.Higher-Order_function.md
+    - Environments: Note/CS61A/5.Environments.md
+    - Function example: Note/CS61A/6.Function_example.md
+    - Recursive Function: Note/CS61A/7.Recursive_function.md
+    - Tree Recursion: Note/CS61A/8.Tree_recursion.md
+    - Containers:  Note/CS61A/9.Containers.md
+    - Data abstraction: Note/CS61A/10.Data_abstraction.md
+    - Trees: Note/CS61A/11.Trees.md
+    - Mutable Values: Note/CS61A/12.Mutable_values.md
+    - HW03: Note/CS61A/HW03.md
+    - Mutable Function: Note/CS61A/13.Mutable_functions.md
+    - Iterators: Note/CS61A/14.Iterators.md
+    - Object: Note/CS61A/15.Object.md
+    - HW04: Note/CS61A/HW04.md
+    - Inheritance: Note/CS61A/16.Inheritance.md 
+    - Project Ants: Note/CS61A/Ants.md
+    - Representation: Note/CS61A/17.Representation.md
+    - Composition: Note/CS61A/18.Composition.md
+    - Efficiency: Note/CS61A/19.Efficiency.md 
+    - Lab08's Option Problems: Note/CS61A/Lab08's_Optional_Problems.md
+    - Decomposition & Data example: Note/CS61A/20.Decomposition.md
+    - Scheme: Note/CS61A/21.Scheme.md
+    - Calculation: Note/CS61A/22.Calculation.md
+    # - Interpreters: Note/CS61A/23.Interpreters.md
+    - Scheme 项目代码: Note/CS61A/24.Scheme部分总和.md
+    - Lab11 & Scheme Project: Note/CS61A/25.Lab11.md
+    - Declarative Programming: Note/CS61A/26.Declarative_Programming.md
+    - Tables: Note/CS61A/27.Tables.md
+    - Aggregation: Note/CS61A/28.Aggregation.md
+    - Database(optional): Note/CS61A/29.Database.md
+    - Tail Calls(optional): Note/CS61A/30.Tail_Calls.md
+    - Macros(optional): Note/CS61A/31.Macros.md
+    - Final Example: Note/CS61A/32.Final_Example.md
+    - Conclusions🎉: Note/CS61A/Conclusions.md
+  - CS106B:
+    - Welcome to CS 106B: Note/CS106B/Lecture01.md
+    - Functions and Strings: Note/CS106B/Lecture02.md
+    - Vector and Grid: Note/CS106B/Lecture03.md
+    - File I/O and Debugging: Note/CS106B/Lecture04.md
+    - Stacks and Big O: Note/CS106B/Lecture05.md
+  - STM32:
+    - CLion中编辑STM32CubeMX项目的工作流: Note/STM32/00_CLion_STM32_Related.md
+    - GPIO 输入输出控制: Note/STM32/01_GPIO.md
+    - USART串口通信: Note/STM32/02_USART.md
+    - TIM 基本定时器: Note/STM32/03_TIM.md
+    - TIM 通用定时器与 PWM: Note/STM32/04_TIM_PWM.md
+  - Note: 
+    - Tools: 
+      - Git: Note/Git_related/Git.md
+      - Github: Note/Git_related/Github.md 
+      - IDEA 集成 Git: Note/Git_related/IDEA_Git.md
+      - Numpy: Note/PyQt6_and_PySide6/Numpy.md
+      - Matplotlib: Note/PyQt6_and_PySide6/matplotlib.md
+    - Ubuntu & Linux: 
+      - Ubuntu22.04与ROS2: Note/Ubuntu_related/一些基本的配置.md
+      - Ubuntu22.04中的小工具: Note/Ubuntu_related/tools.md
+      - MoveIt2教程: Note/Ubuntu_related/moveit2.md
+    - MySQL:
+      - 记录学习使用MySQL的过程: Note/MySQL/Mysql_learning.md
+    - PyQt6 & PySide6:
+      - PyQt6/PySide6: Note/PyQt6_and_PySide6/PyQt6PySide6.md
+    - LaTeX related:
+      - 数学建模中的LaTeX代码: Note/LaTeX related/数学建模中的LaTeX代码.md
+    - Website related:
+      - 一些Markdown的用法: Note/Markdown related/practice.md
+      - MkDocs部署配置中error的解决: Note/Mkdocs-material/mkdocs部署配置中error的解决.md
+      - 设计MkDocs: Note/Mkdocs-material/mkdocs设计.md
+      - 尝试用HTML+CSS实现首页打字效果渲染: Note/Mkdocs-material/用HTML+CSS实现首页打字效果渲染.md
+    - 零散的笔记:
+      - 计算方法: Note/Numerical analysis/number_analysis.md
+      - 西北工业大学数学建模校赛: Note/Numerical analysis/NPUCM.md
+    - Research:
+      - 多模态信息融合感知的手势识别方法与系统设计: Research/CSIETPP.md
+      - Ubuntu22.04下的KUKA youbot仿真: Research/kuka_youbot.md
+  - Coffee:
+    - Elysia Tan 谈日晒冲煮: Note/Coffee/Elysia_Tan.md
+  - About: about.md
+
+extra_css:
+  - stylesheets/zensical-home.css
+
+extra_javascript:
+  - javascripts/math.js
+  - javascripts/zensical-home.js
+
+markdown_extensions:
+  - admonition  # 此配置启用告诫，允许使它们可折叠，并允许在告诫中嵌套任意内容
+  - pymdownx.details  # 此配置启用告诫，允许使它们可折叠，并允许在告诫中嵌套任意内容
+  - pymdownx.superfences:  # 此配置启用告诫，允许使它们可折叠，并允许在告诫中嵌套任意内容
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+  - attr_list
+  - md_in_html
+  - abbr
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+  - meta # 支持Markdown文件上方自定义标题标签等
+  - pymdownx.arithmatex:  # latex支持
+      generic: true
+  - toc:
+      permalink: true # 固定标题位置为当前位置
+  - pymdownx.highlight: # 代码块高亮
+      anchor_linenums: true
+      linenums: true # 显示行号
+      auto_title: true # 显示编程语言名称
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.critic  # 突出显示文档的各个部分或应用特定格式
+  - pymdownx.caret
+  - pymdownx.keys
+  - pymdownx.mark
+  - pymdownx.tilde
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+
+
+copyright: Copyright &copy; 2023–2026 Wayne # 左下角的版权声明
+
+plugins:
+  - search

@@ -1,0 +1,11 @@
+/* Lite mode: preserve navigation and reading while avoiding wallpaper and WebGL. */
+.hero-scene,.hero-dimmer,.rail-wallpaper,.rail-dimmer{display:none!important}
+.rail-root{position:fixed;inset:0 auto 0 0;width:68px;height:100vh;z-index:5;pointer-events:none}
+.rail-root .rail{pointer-events:auto}
+.hero{display:flex;flex-direction:column;justify-content:center;align-items:center}
+.hero>.search-launch{width:min(760px,100%);flex:none}
+.js .search-launch{opacity:1;pointer-events:auto}
+.sidebar{overflow-x:hidden;overflow-y:auto;scrollbar-width:none;border-radius:0 20px 20px 0}
+.sidebar::-webkit-scrollbar{display:none}
+.article .headerlink{display:none}
+@media(max-width:600px){.rail-root{display:none}.hero>.search-launch{width:min(100%,360px)}}
