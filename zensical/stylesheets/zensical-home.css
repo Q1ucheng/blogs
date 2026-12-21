@@ -1,0 +1,33 @@
+.wayne-home {
+  min-height: 65vh;
+  display: grid;
+  place-items: center;
+  padding: 3rem 1rem;
+  text-align: center;
+}
+
+.md-typeset .wayne-home__title {
+  margin: 0;
+  color: var(--md-default-fg-color);
+  font-size: clamp(1.6rem, 4vw, 2.7rem);
+  font-weight: 600;
+  letter-spacing: 0.025em;
+  line-height: 1.3;
+}
+
+.wayne-home__cursor {
+  display: inline-block;
+  height: 0.95em;
+  margin-left: 0.1em;
+  border-right: 2px solid var(--md-accent-fg-color);
+  vertical-align: -0.08em;
+  animation: wayne-cursor 1s step-end infinite;
+}
+
+@keyframes wayne-cursor {
+  50% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wayne-home__cursor { animation: none; }
+}
