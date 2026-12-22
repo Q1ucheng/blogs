@@ -32,3 +32,4 @@ public/pagefind
 # docker compose
 compose.override.yaml
 build-check.log
+deploy-check.log
