@@ -3,11 +3,27 @@
 @import "./typography.css";
 @import "rehype-callouts/theme/obsidian";
 
+@font-face {
+  font-family: "LXGW WenKai";
+  src: url("../assets/fonts/lxgw-wenkai.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("../assets/fonts/jetbrains-mono-regular.woff2") format("woff2");
+  font-display: swap;
+}
+
+pre, code, kbd, samp {
+  font-family: "JetBrains Mono", "LXGW WenKai", monospace;
+}
+
 @custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
 
 @layer base {
   body {
-    font-size: 1.0625rem;
+    font-size: 1.125rem;
   }
 
   * {
@@ -27,7 +43,7 @@
 }
 
 .app-prose {
-  font-size: 1.0625rem;
+  font-size: 1.125rem;
 }
 
 .note-tab-list { display: flex; flex-wrap: wrap; gap: 0.25rem; border-bottom: 1px solid var(--color-border); margin-top: 1.5rem; }

@@ -12,6 +12,7 @@ import LinkButton from "@/components/LinkButton.astro";
 import { getSortedPosts } from "@/utils/getSortedPosts";
 import { useTranslations } from "@/i18n";
 import config from "@/config";
+import portrait from "@/pics/blog-icon.jpg";
 
 const { socials, posts: postsConfig } = config;
 
@@ -35,7 +36,7 @@ const homePath = getRelativeLocaleUrl(locale, "");
   >
     <section id="hero" class="border-border border-b pt-8 pb-6">
       <h1 class="my-4 inline-block text-4xl font-bold sm:my-8 sm:text-5xl">
-        <span id="wayne-typing">Welcome! 👋</span>
+        Welcome! 👋
       </h1>{" "}
       <a
         target="_blank"
@@ -52,9 +53,13 @@ const homePath = getRelativeLocaleUrl(locale, "");
         <span class="sr-only">RSS Feed</span>
       </a>
 
-      <p>I am currently a first-year master's student at the <a href="http://mse.hust.edu.cn/">School of Mechanical Science and Engineering</a>, <a href="https://www.hust.edu.cn/">Huazhong University of Science and Technology (HUST)</a>.</p>
-      <p class="mt-2">My research focuses on the control of lower-limb hip exoskeleton robots. I am particularly interested in end-to-end hip joint torque estimation algorithms based on surface electromyography (sEMG) signals.</p>
-      <p class="mt-2">Beyond my academic pursuits, I enjoy fitness, coffee, photography, and JoJo's Bizarre Adventure.</p>
+      <div class="flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-8">
+        <div class="min-w-0 flex-1">
+          <p>I am currently a first-year master's student at the <a href="http://mse.hust.edu.cn/">School of Mechanical Science and Engineering</a>, <a href="https://www.hust.edu.cn/">Huazhong University of Science and Technology (HUST)</a>.</p>
+          <p class="mt-2">Here I share my journey of learning new technologies, thoughts and reflections on life, and my adventures in exploring hand-brewed coffee ☕.</p>
+        </div>
+        <img src={portrait.src} alt="Wayne's blog profile" width="144" height="144" class="order-first aspect-square h-auto w-[70vw] max-w-full shrink-0 self-center object-cover sm:h-52 sm:w-52" />
+      </div>
       {
         socials.length > 0 && (
           <div class="mt-4 flex max-sm:flex-col sm:items-center">
@@ -124,11 +129,3 @@ const homePath = getRelativeLocaleUrl(locale, "");
   });
 </script>
 
-<script>
-const el = document.querySelector("#wayne-typing");
-if (el && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
- const characters = Array.from("Welcome! 👋");
- let i = 0; el.textContent = "";
- function tick() { if (!el) return; el.textContent = characters.slice(0, ++i).join(""); if (i < characters.length) setTimeout(tick, 75); } setTimeout(tick, 350);
-}
-</script>

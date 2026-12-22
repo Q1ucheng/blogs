@@ -78,11 +78,15 @@ export default defineConfig({
     {
       name: "Google Sans Code",
       cssVariable: "--font-google-sans-code",
-      provider: fontProviders.google(),
-      fallbacks: ["monospace"],
-      weights: [300, 400, 500, 600, 700],
-      styles: ["normal", "italic"],
-      formats: ["woff", "ttf"],
+      provider: fontProviders.local(),
+      fallbacks: ["LXGW WenKai", "monospace"],
+      optimizedFallbacks: false,
+      options: {
+        variants: [
+          { src: ["./node_modules/@fontsource-variable/google-sans-code/files/google-sans-code-latin-wght-normal.woff2"], weight: "300 800", style: "normal" },
+          { src: ["./node_modules/@fontsource-variable/google-sans-code/files/google-sans-code-latin-wght-italic.woff2"], weight: "300 800", style: "italic" },
+        ],
+      },
     },
   ],
   env: {
