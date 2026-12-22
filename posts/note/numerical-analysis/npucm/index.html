@@ -1,0 +1,1103 @@
+<!DOCTYPE html><html dir="ltr" lang="en" class="overflow-y-scroll motion-safe:scroll-smooth"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" type="image/svg+xml" href="/blogs/favicon.svg"><link rel="icon" href="/blogs/favicon.ico"><link rel="canonical" href="https://q1ucheng.github.io/blogs/posts/note/numerical-analysis/npucm/"><meta name="generator" content="Astro v7.5.3"><!-- Font --><style>:root{--font-google-sans-code:"Google Sans Code-1a30c214885cb404",monospace;}</style><!-- Primary meta --><title>记录全国大学生数学建模竞赛西北工业大学校赛的过程 | Wayne’s Notebook</title><meta name="title" content="记录全国大学生数学建模竞赛西北工业大学校赛的过程 | Wayne’s Notebook"><meta name="description" content="Notes on 记录全国大学生数学建模竞赛西北工业大学校赛的过程"><meta name="author" content="Wayne"><link rel="sitemap" href="/blogs/sitemap-index.xml"><!-- Open Graph --><meta property="og:type" content="website"><meta property="og:site_name" content="Wayne’s Notebook"><meta property="og:title" content="记录全国大学生数学建模竞赛西北工业大学校赛的过程 | Wayne’s Notebook"><meta property="og:description" content="Notes on 记录全国大学生数学建模竞赛西北工业大学校赛的过程"><meta property="og:url" content="https://q1ucheng.github.io/blogs/posts/note/numerical-analysis/npucm/"><meta property="og:image" content="https://q1ucheng.github.io/blogs/default-og.jpg"><!-- Twitter / X --><meta property="twitter:card" content="summary_large_image"><meta property="twitter:url" content="https://q1ucheng.github.io/blogs/posts/note/numerical-analysis/npucm/"><meta property="twitter:title" content="记录全国大学生数学建模竞赛西北工业大学校赛的过程 | Wayne’s Notebook"><meta property="twitter:description" content="Notes on 记录全国大学生数学建模竞赛西北工业大学校赛的过程"><meta property="twitter:image" content="https://q1ucheng.github.io/blogs/default-og.jpg"><!-- RSS autodiscovery --><link rel="alternate" type="application/rss+xml" title="Wayne’s Notebook" href="https://q1ucheng.github.io/blogs/rss.xml"><!-- Filled at runtime by theme.ts to match the current background colour --><meta name="theme-color" content=""><!-- Extra head content injected by child layouts (e.g. JSON-LD, article meta) --><meta property="og:type" content="article"><meta property="article:published_time" content="2026-11-21T00:00:00.000Z"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"记录全国大学生数学建模竞赛西北工业大学校赛的过程 | Wayne’s Notebook","datePublished":"2026-11-21T00:00:00.000Z","author":[{"@type":"Person","name":"Wayne","url":"https://github.com/Q1ucheng"}]}</script><!--
+      Inline FOUC-prevention script: sets data-theme on <html> before
+      the browser paints. Runs synchronously, no defer/async.
+    --><script>
+      (function () {
+        const stored = localStorage.getItem("theme");
+        const prefersDark = window.matchMedia(
+          "(prefers-color-scheme: dark)"
+        ).matches;
+        const theme = stored ?? (prefersDark ? "dark" : "light");
+        const root = document.firstElementChild;
+        root?.setAttribute("data-theme", theme);
+        root?.classList.toggle("dark", theme === "dark");
+        // Expose value so theme.ts can skip re-detection.
+        window.__theme = { value: theme };
+      })();
+    </script><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="animate"><script type="module" src="/blogs/_astro/ClientRouter.astro_astro_type_script_index_0_lang.Dte3A4UB.js"></script><link rel="stylesheet" href="/blogs/_astro/Footer.Diiby-j6.css"><style>@keyframes astroFadeInOut{0%{opacity:1}to{opacity:0}}@keyframes astroFadeIn{0%{opacity:0;mix-blend-mode:plus-lighter}to{opacity:1;mix-blend-mode:plus-lighter}}@keyframes astroFadeOut{0%{opacity:1;mix-blend-mode:plus-lighter}to{opacity:0;mix-blend-mode:plus-lighter}}@keyframes astroSlideFromRight{0%{transform:translate(100%)}}@keyframes astroSlideFromLeft{0%{transform:translate(-100%)}}@keyframes astroSlideToRight{to{transform:translate(100%)}}@keyframes astroSlideToLeft{to{transform:translate(-100%)}}@media (prefers-reduced-motion){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*),[data-astro-transition-scope]{animation:none!important}}
+</style><link rel="stylesheet" href="/blogs/_astro/index.CVT8B135.css"><style>[data-astro-transition-scope="astro-bztu2lml-1"] { view-transition-name: numerical-analysis; }@layer astro { ::view-transition-old(numerical-analysis) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }::view-transition-new(numerical-analysis) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(numerical-analysis) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(numerical-analysis) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-bztu2lml-1"],
+			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-bztu2lml-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-bztu2lml-1"],
+			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-bztu2lml-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-bztu2lml-1"],
+			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-bztu2lml-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-bztu2lml-1"],
+			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-bztu2lml-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }</style><style>[data-astro-transition-scope="astro-bztu2lml-2"] { view-transition-name: algorithms; }@layer astro { ::view-transition-old(algorithms) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }::view-transition-new(algorithms) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(algorithms) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(algorithms) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-bztu2lml-2"],
+			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-bztu2lml-2"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-bztu2lml-2"],
+			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-bztu2lml-2"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-bztu2lml-2"],
+			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-bztu2lml-2"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-bztu2lml-2"],
+			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-bztu2lml-2"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }</style><style>[data-astro-transition-scope="astro-bztu2lml-3"] { view-transition-name: machine-learning; }@layer astro { ::view-transition-old(machine-learning) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }::view-transition-new(machine-learning) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(machine-learning) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(machine-learning) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-bztu2lml-3"],
+			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-bztu2lml-3"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-bztu2lml-3"],
+			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-bztu2lml-3"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-bztu2lml-3"],
+			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-bztu2lml-3"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-bztu2lml-3"],
+			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-bztu2lml-3"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }</style><style>[data-astro-transition-scope="astro-bztu2lml-4"] { view-transition-name: web-development; }@layer astro { ::view-transition-old(web-development) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }::view-transition-new(web-development) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(web-development) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(web-development) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-bztu2lml-4"],
+			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-bztu2lml-4"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-bztu2lml-4"],
+			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-bztu2lml-4"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-bztu2lml-4"],
+			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-bztu2lml-4"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-bztu2lml-4"],
+			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-bztu2lml-4"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }</style><style>[data-astro-transition-scope="astro-bztu2lml-5"] { view-transition-name: mathematics; }@layer astro { ::view-transition-old(mathematics) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }::view-transition-new(mathematics) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(mathematics) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(mathematics) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-bztu2lml-5"],
+			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-bztu2lml-5"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-bztu2lml-5"],
+			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-bztu2lml-5"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-bztu2lml-5"],
+			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-bztu2lml-5"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-bztu2lml-5"],
+			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-bztu2lml-5"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }</style></head><body class="bg-background font-app text-foreground selection:bg-accent/75 selection:text-accent-foreground flex min-h-svh flex-col"><a id="skip-to-content" href="#main-content" class="bg-background text-accent absolute inset-s-16 -top-full z-50 px-3 py-2 backdrop-blur-lg transition-all focus:top-4">Skip to content</a><header class="app-layout flex flex-col items-center justify-between sm:flex-row"><div class="border-border bg-background relative flex w-full items-baseline justify-between border-b py-4 sm:items-center sm:py-6"><a href="/blogs/" class="absolute py-1 text-xl leading-8 font-semibold whitespace-nowrap sm:static sm:my-auto sm:text-2xl sm:leading-none">Wayne’s Notebook</a><nav id="nav-menu" class="flex w-full flex-col items-center sm:ms-2 sm:flex-row sm:justify-end sm:space-x-4 sm:py-0"><button id="menu-btn" class="focus-outline self-end p-2 sm:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="menu-items" data-label-open="Open menu" data-label-close="Close menu"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="hidden" viewBox="0 0 24 24" id="close-icon"><path stroke="none" d="M0 0h24v24H0z" /><path d="M18 6 6 18M6 6l12 12" /></svg><svg width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="icon icon-tabler icons-tabler-outline icon-tabler-menu-deep" viewBox="0 0 24 24" id="menu-icon"><path stroke="none" d="M0 0h24v24H0z" /><path d="M4 6h16M7 12h13M10 18h10" /></svg></button><ul id="menu-items" class="[&amp;&gt;li&gt;a]:hover:text-accent mt-4 hidden w-44 grid-cols-2 place-content-center gap-2 sm:mt-0 sm:flex sm:w-auto sm:gap-x-5 sm:gap-y-0 sm:[&amp;&gt;li]:h-8 [&amp;&gt;li&gt;a]:block [&amp;&gt;li&gt;a]:px-4 [&amp;&gt;li&gt;a]:py-3 [&amp;&gt;li&gt;a]:text-center [&amp;&gt;li&gt;a]:font-medium sm:[&amp;&gt;li&gt;a]:px-2 sm:[&amp;&gt;li&gt;a]:py-1"><li class="col-span-2"><a href="/blogs/posts/" class="active-nav">Posts</a></li><li class="col-span-2"><a href="/blogs/tags/">Tags</a></li><li class="col-span-2"><a href="/blogs/about/">About</a></li><li class="col-span-2"><a href="/blogs/archives/" title="Archives" aria-label="Archives" class="group inline-flex items-center gap-1 hover:text-accent focus-outline flex size-full justify-center p-3 sm:relative sm:size-8 sm:p-0"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="hidden sm:absolute sm:top-1/2 sm:left-1/2 sm:block sm:size-6 sm:-translate-x-1/2 sm:-translate-y-1/2" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" /><path d="M3 6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2 2 2 0 0 1-2 2H5a2 2 0 0 1-2-2M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8M10 12h4" /></svg><span class="sm:sr-only">Archives</span></a></li><li class="col-span-1 flex items-center justify-center"><a href="/blogs/search/" title="Search" aria-label="Search" class="group inline-flex items-center gap-1 hover:text-accent focus-outline relative size-8"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="absolute top-1/2 left-1/2 size-6 -translate-x-1/2 -translate-y-1/2" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" /><path d="M3 10a7 7 0 1 0 14 0 7 7 0 1 0-14 0M21 21l-6-6" /></svg><span class="sr-only">Search</span></a></li><li class="col-span-1 flex items-center justify-center"><button id="theme-btn" class="focus-outline hover:[&amp;&gt;svg]:stroke-accent relative size-12 p-4 sm:size-8" title="Toggle theme" aria-label="auto" aria-live="polite"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="absolute top-[50%] left-[50%] translate-[-50%] scale-100 rotate-0 transition-all dark:scale-0 dark:-rotate-90" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" /><path d="M12 3h.393a7.5 7.5 0 0 0 7.92 12.446A9 9 0 1 1 12 2.992z" /></svg><svg width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="absolute top-[50%] left-[50%] translate-[-50%] scale-0 rotate-90 transition-all dark:scale-100 dark:rotate-0" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" /><path d="M14.828 14.828a4 4 0 1 0-5.656-5.656 4 4 0 0 0 5.656 5.656M6.343 17.657l-1.414 1.414M6.343 6.343 4.929 4.929M17.657 6.343l1.414-1.414M17.657 17.657l1.414 1.414M4 12H2M12 4V2M20 12h2M12 20v2" /></svg></button></li></ul></nav></div></header><script type="module">function e(){let e=document.querySelector(`#menu-btn`),t=document.querySelector(`#menu-items`),n=document.querySelector(`#menu-icon`),r=document.querySelector(`#close-icon`);if(!e||!t||!n||!r)return;let i=e.dataset.labelOpen??`Open menu`,a=e.dataset.labelClose??`Close menu`;e.addEventListener(`click`,()=>{let o=e.getAttribute(`aria-expanded`)===`true`;e.setAttribute(`aria-expanded`,o?`false`:`true`),e.setAttribute(`aria-label`,o?i:a),t.classList.toggle(`hidden`),t.classList.toggle(`grid`),n.classList.toggle(`hidden`),r.classList.toggle(`hidden`)})}function t(){let e=document.getElementById(`skip-to-content`);e&&e.addEventListener(`click`,e=>{if(e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.button!==0)return;e.preventDefault();let t=document.getElementById(`main-content`);t&&(t.setAttribute(`tabindex`,`-1`),t.addEventListener(`blur`,()=>t.removeAttribute(`tabindex`),{once:!0}),t.focus(),t.scrollIntoView())})}e(),document.addEventListener(`astro:after-swap`,e),t(),document.addEventListener(`astro:after-swap`,t);</script><div class="app-layout flex items-center justify-start"><a id="back-button" href="/blogs/" class="group inline-flex items-center gap-1 hover:text-accent focus-outline hover:text-foreground/75 -ms-2 mt-8 mb-2"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="inline-block size-6 rtl:rotate-180" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" /><path d="m15 6-6 6 6 6" /></svg><span>Go back</span></a></div><script type="module">function e(){let e=document.querySelector(`#back-button`),t=sessionStorage.getItem(`backUrl`);t&&e&&(e.href=t)}document.addEventListener(`astro:page-load`,e),e();</script><main id="main-content" class="app-layout" data-pagefind-body><h1 style="view-transition-name:notenumerical-analysisnpucm" class="text-accent inline-block text-2xl font-bold sm:text-3xl">记录全国大学生数学建模竞赛西北工业大学校赛的过程</h1><div class="my-2 flex items-center gap-2"><div class="text-muted-foreground flex items-center gap-x-2"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="inline-block size-6 min-w-5.5" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" /><path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM16 3v4M8 3v4M4 11h16M7 14h.013M10.01 14h.005M13.01 14h.005M16.015 14h.005M13.015 17h.005M7.01 17h.005M10.01 17h.005" /></svg><time class="text-sm sm:text-base" datetime="2026-11-21T00:00:00.000Z">21 Nov, 2026</time></div><span aria-hidden="true" class="text-muted-foreground max-sm:hidden hidden">|</span></div><div class="post-body mt-8"><aside class="toc-side" data-pagefind-ignore><a href="#article" class="toc-skip">Skip table of contents</a><nav aria-labelledby="toc-side-label" data-toc-nav><h2 id="toc-side-label" class="toc-label">Table of contents</h2><ol><li><a href="#模型假设">模型假设</a></li><li><a href="#问题分析">问题分析</a></li><li><a href="#问题一">问题一</a><ol><li><a href="#wilcoxon检验">Wilcoxon检验</a></li><li><a href="#wilcoxon检验wilcoxon-rank-sum-test">Wilcoxon检验（Wilcoxon rank-sum test）：</a></li><li><a href="#构建基因共表达网络">构建基因共表达网络</a></li><li><a href="#基于louvain算法的模块度优化">基于Louvain算法的模块度优化</a></li><li><a href="#基因共表达网络分析">基因共表达网络分析</a></li></ol></li><li><a href="#问题二">问题二</a><ol><li><a href="#模型选择">模型选择</a></li><li><a href="#xgboost分类模型的构建">XGBoost分类模型的构建</a></li><li><a href="#xgboost分类的准确性评估">XGBoost分类的准确性评估</a></li><li><a href="#基于shap机器学习解释器的特征分析">基于SHAP机器学习解释器的特征分析</a></li><li><a href="#诊断标记物的识别准确性分析">诊断标记物的识别准确性分析</a></li></ol></li><li><a href="#问题三">问题三</a><ol><li><a href="#meta回归和混合效应模型">Meta回归和混合效应模型</a></li><li><a href="#亚组分析">亚组分析</a></li><li><a href="#严格的样本选择和分层">严格的样本选择和分层</a></li><li><a href="#其他可行的方法">其他可行的方法</a></li></ol></li></ol><button type="button" class="toc-back-to-top" data-back-to-top><svg width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="size-4" viewBox="0 0 24 24" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" /><path d="M12 5v14M16 9l-4-4M8 9l4-4" /></svg>Back to top</button></nav></aside><script type="module">var e;document.addEventListener(`astro:page-load`,function(){e?.(),e=void 0;let t=Array.from(document.querySelectorAll(`[data-toc-nav] a[href^='#']`));if(!t.length)return;let n=[...new Set(t.map(e=>decodeURIComponent(e.hash.slice(1))))].map(e=>document.getElementById(e)).filter(e=>e!==null),r=null,i=0;function a(){i=0;let e=document.documentElement,a=e.scrollTop+innerHeight>=e.scrollHeight-2,o=null;for(let e of n){if(e.getBoundingClientRect().top>96)break;o=e}a&&(o=n[n.length-1]??o);let s=o?.id??null;if(s!==r){r=s;for(let e of t){let t=decodeURIComponent(e.hash.slice(1))===s;t?e.setAttribute(`aria-current`,`true`):e.removeAttribute(`aria-current`);let n=e.closest(`:is(.toc-side, .toc-popover) nav > ol`);if(t&&n&&n.scrollHeight>n.clientHeight){let t=e.offsetTop-n.clientHeight/2,r=matchMedia(`(prefers-reduced-motion: reduce)`).matches;n.scrollTo({top:t,behavior:r?`auto`:`smooth`})}}}}let o=()=>{i||=requestAnimationFrame(a)},s=document.querySelector(`.toc-side [data-back-to-top]`),c=()=>scrollTo(0,0);s?.addEventListener(`click`,c),addEventListener(`scroll`,o,{passive:!0}),addEventListener(`resize`,o),a(),e=()=>{s?.removeEventListener(`click`,c),removeEventListener(`scroll`,o),removeEventListener(`resize`,o),cancelAnimationFrame(i)}}),document.addEventListener(`astro:before-swap`,()=>e?.());</script><article id="article" class="w-full app-prose max-w-app prose-pre:bg-(--shiki-light-bg) dark:prose-pre:bg-(--shiki-dark-bg)"><p>惊讶的是这次的校赛两道题均为数据题（本来是以为会有类似于国赛A的微分方程赛题，有点想尝试一下A的风格），两题差别不大，但由于B题只有两问且是一个较为基础的规划类问题（感觉能学习的东西不如A题多），遂选择了更符合我们做题习惯的A题</p>
+<blockquote><p><strong>A</strong> <strong>癌症早诊标记物设计及其演化机理认知</strong></p><p>癌症是一种遗传变异相关的疾病。在很多情况下，患者在确诊的时候就已经处于疾病的中晚期了，错过了治疗的最佳时机。因此，如何开展面向癌症早期的诊断标记物，一直以来都是临床医学面临的主要难题之一。</p><p>目前的癌症诊断及病理分期判定，主要依赖肿瘤的大小、肿瘤是否转移、患者的生化指标、临床病理图像分析等手段，这些方法非常依赖检测的精准度和医生的临床经验。而根据生物学中心法则可知，基因是决定表观性状变化的根本因素。患者的肿瘤状态变化、生化指标变化、或病理图像的异常，往往会晚于基因数据的异常。因此，通过对基因数据的分析，有可能更早的发现癌症，为疾病的早诊提供了新的思路，也能够为更深入的了解癌症发生发展的机理提供更深的见解。</p><p>基因表达数据就是这样一种常见的基因相关数据。它反映的是基因转录产物（如信使RNA，也叫mRNA）在细胞中的表达丰度。这些数据可以用于分析不同的条件下哪些基因的表达发生了改变、基因的活动是如何受外界条件的变化而变化、以及基因之间有何共表达关系。这些数据与特诊对于临床诊断标记物设计、癌症发生发展的机制认知等有着重要的作用。</p><p>请仅根据题目所提供的数据，尝试回答下列问题：</p><p>（1） 在癌症的早期与晚期，分别是哪些基因的表达发生了<strong>较为显著的变化</strong>，这些基因之间的<strong>关系</strong>如何？</p><p>（2） 请设计或分析，哪些基因或基因之间关系<strong>所构成的特征能够被用来作为诊断的标记物</strong>，以此判定或分析患者当前的病理状态。请给出具体的量化指标（或特征集合），并评价所设计的诊断标记物的<strong>识别准确性</strong>；更具体的，<strong>给出早期癌症诊断标记物</strong>；</p><p>（3） 不同的患者之间存在着极强的异质性，如何在分析过程中尽可能的<strong>消除异质性</strong>的影响？</p><p>名词解释：</p><p><strong>基因表达数据</strong>：基因转录产物在细胞中的表达丰度，用以描述当前基因的活跃状态；</p><p><strong>生物标记物（或诊断标记物）：</strong>一种用于判定患者病理状态的特征，可以是某个或某些基因表达值，也可以是某些基因表达关系的某种量化值。通常，生物标记物希望规模越小越好，这样可以节省检测成本；使用生物标志物作为输入特征，可以输出或判定该患者的病理分期或病理状态；</p><p><strong>异质性：</strong>数据之间的差异程度的一种描述。不同的患者，即使他们处于同一种病理阶段，他们的基因表达数据、生化指标、医学影像数据也存在着极大的差异性，会给数据分析带来较大的挑战；</p><p>数据文件说明：</p><p>（1） 附件1：Normal_exp.csv: 正常人的基因表达数据；</p><p>（2） 附件2：EarlyStage_exp.csv：早期患者的基因表达数据；</p><p>（3） 附件3：LaterStage_exp.csv：晚期患者的基因表达数据；</p><p>上述文件中，第一行为表头，给出各个患者的样本ID（第一列除外）；第一列为基因名称，第二列至最后一列，为各个患者的基因表达值；</p><p>参考文献：</p><p>[1] <a href="https://ww2.mathworks.cn/help/bioinfo/ug/gene-expression-profile-analysis.html?requestedDomain=cn">https://ww2.mathworks.cn/help/bioinfo/ug/gene-expression-profile-analysis.html?requestedDomain=cn</a></p><p>[2] Langfelder, P., Horvath, S. WGCNA: an R package for weighted correlation network analysis. <strong>BMC Bioinformatics</strong> <em><strong>*9*</strong></em>, 559 (2008). <a href="https://doi.org/10.1186/1471-2105-9-559">https://doi.org/10.1186/1471-2105-9-559</a></p></blockquote>
+<p>首先看了下数据，压缩包中已经提供了正常人、早期患者、晚期患者的13163个基因的表达数据，关于“基因表达数据”题中所给的解释太简洁，查询了下了解到：</p>
+<blockquote><p>基因表达数据通常以矩阵的形式呈现，其中行代表基因，列代表样本（通常是不同的生物体或实验条件）。每个元素表示对应基因在相应样本中的表达水平。</p></blockquote>
+<h2 id="模型假设">模型假设</h2>
+<ul>
+<li>假设提供的基因表达数据不会因为患者的年龄性别等因素而有明显变化</li>
+<li>假设提供的基因表达数据均为正确真实的</li>
+</ul>
+<h2 id="问题分析">问题分析</h2>
+<p>针对问题一，要求找出在早晚期表达水平差异显著的基因，可以比较差异表达分析、t检验、Wilcoxon检验等差异分析方法，选定合适的差异检验方法来计算差异，以此提取出显著变化的基因，之后构建基因共表达网络并进行模块检测，采用Louvain算法进行模块度优化，据此可视化模块内基因之间的关系；根据基因表达数据和基因共表达网络，从共表达关系、共同调控关系两个方面分析基因之间的关系</p>
+<p>针对问题二，需要找出能够作为诊断特征的基因，以此判定或分析患者当前的病理状态。我们考虑将早期、晚期、正常人的基因表达数据随机打乱，比较多层感知机（MLP），支持向量机（SVM）和XGBoost三种模型，之后选定合适的算法对其进行分类，再可以通过机器学习解释性框架得出模型分类的依据排序，以此来确定能够作为诊断依据的基因。</p>
+<p>针对问题三，题中提到不同的患者之间存在着极强的异质性，需要在分析过程中尽可能的消除异质性的影响，异质性源于患者之间的生物学和环境差异。为了减少异质性对研究结果的影响，我们需要制定多种策略。可以通过严格的样本选择和分层来控制实验设计阶段的异质性，也可以尝试用亚组分析来揭示特定亚组的模式和异质性来源。也可以采用随机效应模型和Meta回归分析探索异质性体现显著的患者，最后在解释结果时应进行适当的敏感性分析</p>
+<h2 id="问题一">问题一</h2>
+<p>问题一要求分析在癌症的早期与晚期，分别是哪些基因的表达发生了<strong>较为显著的变化</strong>，以及这些基因之间的<strong>关系</strong>，也就是要先对早期和晚期的基因表达数据进行差异性分析，考虑到：t检验适用于连续型变量且符合正态分布的情况，具有较高的效率和统计功效。它对样本量要求较小，适用于较小的样本量。Wilcoxon符号秩检验适用于连续型变量，对数据分布没有特定要求，可以处理非正态分布和有序分布的数据。它基于观察值的秩次进行比较，因此对异常值不敏感。我们最终确定选用<strong>Wilcoxon检验</strong></p>
+<h3 id="wilcoxon检验">Wilcoxon检验</h3>
+<blockquote><h3 id="wilcoxon检验wilcoxon-rank-sum-test">Wilcoxon检验（Wilcoxon rank-sum test）：</h3><p>在统计学中，Wilcoxon检验（也称为Wilcoxon秩和检验或Mann-Whitney U检验）用于比较两组样本中位数是否有显著差异。中位数是一组数据的中间值，当数据不服从正态分布时，中位数通常被用来代表数据的中心位置。</p><p>Wilcoxon检验的原假设是两组样本的中位数相等，备择假设是两组样本的中位数不相等。通过对两组样本的秩次进行比较，Wilcoxon检验可以确定两组样本的中位数是否存在显著差异。</p><p><strong>具体步骤如下</strong>：</p><ol>
+<li><strong>数据合并和秩次分配</strong>：首先，将两组样本的数据合并，并按大小排序。然后，为每个数据分配一个秩次，其中最小的值为秩次1，依次递增，直至最大的值为秩次n（n为样本总数）。</li>
+<li><strong>计算秩和</strong>：对于每一组样本，计算其秩次之和。对于较小的样本组，记为W1，对于较大的样本组，记为W2。</li>
+<li><strong>计算Wilcoxon统计量</strong>：Wilcoxon统计量是两个秩和中较小的一个，即𝑊=min(𝑊1,𝑊2)<em>W</em>=min(<em>W</em>1,<em>W</em>2)。</li>
+<li><strong>计算p值</strong>：根据Wilcoxon统计量的分布，计算在原假设下获得观察到的或更极端统计量的概率。根据p值来判断在显著性水平（如α=0.05）下，是否拒绝原假设。</li>
+<li><strong>判断显著性</strong>：如果p值小于显著性水平，则拒绝原假设，认为两组样本的中位数存在显著差异；反之，则接受原假设，认为两组样本的中位数没有显著差异。</li>
+</ol></blockquote>
+<p>通过Wilcoxon检验分析两个数据文件后，我们得到了每一个基因对应的Wilcoxon统计量和p值，经过以下筛选原则：</p>
+<ul>
+<li><strong>检查Wilcoxon统计量的符号</strong>：根据Wilcoxon统计量的正负，判断两组样本中哪一组的秩次之和更大。</li>
+<li><strong>p值检验</strong>：根据p值判断两组样本之间的差异是否显著。如果p值小于显著性水平0.05，则可以拒绝原假设，认为两组样本的中位数存在显著差异；反之，则接受原假设，认为两组样本的中位数没有显著差异。</li>
+</ul>
+<p>最终我们从13163个基因中初步筛选出了早晚期表达水平有明显差异的2120个基因。（下表为早晚期表达差异排名前十的基因）</p>
+<div class="table-wrapper" tabindex="0"><table>
+<thead>
+<tr>
+<th>Gene Name</th>
+<th>Wilcoxon Statistic</th>
+<th>p-value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TTC22</td>
+<td>5.507305</td>
+<td>3.64E-08</td>
+</tr>
+<tr>
+<td>CNN3</td>
+<td>5.018858</td>
+<td>5.20E-07</td>
+</tr>
+<tr>
+<td>PARP3</td>
+<td>4.876963</td>
+<td>1.08E-06</td>
+</tr>
+<tr>
+<td>ARMCX2</td>
+<td>4.780774</td>
+<td>1.75E-06</td>
+</tr>
+<tr>
+<td>CALM1</td>
+<td>-4.48266</td>
+<td>7.37E-06</td>
+</tr>
+<tr>
+<td>PIR</td>
+<td>-4.44718</td>
+<td>8.70E-06</td>
+</tr>
+<tr>
+<td>ZFP36L2</td>
+<td>4.417168</td>
+<td>1.00E-05</td>
+</tr>
+<tr>
+<td>RRM2</td>
+<td>-4.38238</td>
+<td>1.17E-05</td>
+</tr>
+<tr>
+<td>ALPK1</td>
+<td>4.367368</td>
+<td>1.26E-05</td>
+</tr>
+<tr>
+<td>C15orf23</td>
+<td>-4.36532</td>
+<td>1.27E-05</td>
+</tr>
+</tbody>
+</table></div>
+<p>找出了这些表达有明显差异的基因，就可以开始分析它们之间的关系。在<em><strong>Genes related to the very early stage of ConA-induced fulminant hepatitis: a gene-chip-based study in a mouse model</strong></em>一文中我了解到一种专门分析基因表达的方法——<strong>基因共表达网络</strong></p>
+<blockquote><p><strong>基因共表达网络</strong>是一种用于分析基因表达数据的工具，它通过检测基因之间的相关性来揭示它们之间的功能联系和调控关系。这种网络通常是通过计算基因表达数据的相关系数或其他相似性度量来构建的。</p><p>通过基因共表达网络分析方法，可以将在功能上相关的基因识别为一个模块（module）,通过对模块的进一步的分析，能够实现筛选module的核心基因，关联性状，代谢通路建模，建立基因互作网络等高级分析。Gene co-expression（基因共表达）是一种使用大量基因表达数据构建基因间的相关性，从而挖掘基因功能的一类分析方法。基因共表达网络（GeneCo-expreesion Network）是用来展现基因间相互作用关系的一种手段，是基于基因间表达数据而构建调控网络图。</p></blockquote>
+<h3 id="构建基因共表达网络">构建基因共表达网络</h3>
+<ol>
+<li><strong>计算基因间的相关性</strong>：对于每一对基因，计算它们的相关系数</li>
+<li><strong>选择阈值</strong>：根据相关性度量的计算结果，选择一个适当的阈值来确定基因之间的连接。根据经验将其定为0.8</li>
+<li><strong>构建网络</strong>：根据选定的阈值0.8，构建基因共表达网络。在网络中，每个基因表示为网络中的一个节点，相关性高于阈值的基因对之间存在一条边。
+<ul>
+<li>圆圈代表基因，直线代表基因之间存在调控关系。圆圈的大小代表degree值，即网络中某一基因与周围基因的关系数量，degree越大，代表与它有相互作用关系的基因越多。</li>
+<li>圆圈的颜色是按照k-core进行划分的聚类结果。k-core表示在一个子图中，所有的点至少连接着k个点，其用以评估基因在网络位置的中心程度，值越大表示degree越大且越中心。</li>
+<li>相同大小的k-core体现的是基因之间的相似性及功能相关性</li>
+</ul>
+</li>
+</ol>
+<h3 id="基于louvain算法的模块度优化">基于Louvain算法的模块度优化</h3>
+<p>Louvain算法是一种用于检测网络中社区结构的基于模块度优化的算法。社区结构指的是网络中节点的聚类，使得同一社区内的节点具有较高的内部连接性，而不同社区之间的连接性较低。Louvain算法旨在将网络中的节点分配到不同的社区中，以最大化网络的模块度。该算法具有高效性和可扩展性，并且在实践中被广泛应用于社交网络分析、生物网络分析、交通网络分析等领域。它能够帮助揭示复杂网络中的社区结构，从而有助于理解网络的组织结构、功能和调控机制。</p>
+<p>Louvain算法步骤：</p>
+<ol>
+<li><strong>定义模块度（Modularity）</strong>：模块度是一种用于评估社区结构质量的指标，它量化了网络中节点与其所在社区内其他节点之间连接的密度与预期连接的差异。具体而言，模块度定义如下：
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>Q</mi><mo>=</mo><mfrac><mn>1</mn><mrow><mn>2</mn><mi>m</mi></mrow></mfrac><munder><mo>∑</mo><mrow><mi>i</mi><mi>j</mi></mrow></munder><mrow><mo fence="true">(</mo><msub><mi>A</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>−</mo><mfrac><mrow><msub><mi>k</mi><mi>i</mi></msub><msub><mi>k</mi><mi>j</mi></msub></mrow><mrow><mn>2</mn><mi>m</mi></mrow></mfrac><mo fence="true">)</mo></mrow><mi>δ</mi><mo stretchy="false">(</mo><msub><mi>c</mi><mi>i</mi></msub><mo separator="true">,</mo><msub><mi>c</mi><mi>j</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">Q = \frac{1}{2m} \sum_{ij} \left( A_{ij} - \frac{k_i k_j}{2m} \right) \delta(c_i, c_j)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">Q</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.8638em;vertical-align:-1.4138em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2</span><span class="mord mathnormal">m</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.05em;"><span style="top:-1.8723em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0572em;">ij</span></span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∑</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.4138em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size3">(</span></span><span class="mord"><span class="mord mathnormal">A</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0572em;">ij</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3714em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2</span><span class="mord mathnormal">m</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0315em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0315em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mclose delimcenter" style="top:0em;"><span class="delimsizing size3">)</span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0379em;">δ</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span></span>
+</li>
+</ol>
+<p>其中，<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow><annotation encoding="application/x-tex">A_{ij}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal">A</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0572em;">ij</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span>是网络中节点(i)和(j)之间的边权重，<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>k</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">k_i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0315em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>和<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>k</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">k_j</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.9805em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0315em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span>分别是节点<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6595em;"></span><span class="mord mathnormal">i</span></span></span></span>和<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi></mrow><annotation encoding="application/x-tex">j</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.854em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0572em;">j</span></span></span></span>的度（即相连边的数量），<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi></mrow><annotation encoding="application/x-tex">m</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">m</span></span></span></span>是网络中所有边的总权重之和，<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">c_i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>和<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">c_j</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7167em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span>是节点<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6595em;"></span><span class="mord mathnormal">i</span></span></span></span>和<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi></mrow><annotation encoding="application/x-tex">j</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.854em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0572em;">j</span></span></span></span>所在的社区，<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mo stretchy="false">(</mo><msub><mi>c</mi><mi>i</mi></msub><mo separator="true">,</mo><msub><mi>c</mi><mi>j</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\delta(c_i, c_j)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0361em;vertical-align:-0.2861em;"></span><span class="mord mathnormal" style="margin-right:0.0379em;">δ</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span>是Kronecker符号，当<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mi>i</mi></msub><mo>=</mo><msub><mi>c</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">c_i = c_j</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7167em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span>时为1，否则为0。</p>
+<ol start="2">
+<li><strong>初始化</strong>：将每个节点视为一个单独的社区，形成初始的社区划分。</li>
+<li><strong>迭代优化</strong>：在每一轮迭代中，遍历网络中的每个节点，计算将该节点移动到相邻社区中所带来的模块度变化。节点会被移动到能够最大化模块度增加的邻居社区中。这个过程会迭代多次，直到不再有节点可以移动为止。</li>
+<li><strong>合并社区</strong>：在每一轮迭代中，可以将模块度增加的节点所在的社区与目标社区合并，以形成更大的社区结构。这有助于减少社区的数量并简化社区结构。</li>
+<li><strong>终止条件</strong>：迭代优化过程会一直进行，直到不再有节点可以被移动为止。在这种情况下，算法收敛，形成最终的社区划分。</li>
+<li><strong>后处理</strong>：通常，可以对社区划分进行后处理，例如合并具有相似特征或功能的社区，以进一步简化社区结构。</li>
+</ol>
+<p>![late](/blogs/note-assets/Note/Numerical analysis/pic/late.webp)</p>
+<p>![early](/blogs/note-assets/Note/Numerical analysis/pic/early.webp)</p>
+<p>​                              晚期基因共表达网络                                                                           早期基因共表达网络</p>
+<p>早期第0类的节点数据表示（部分）：</p>
+<div class="table-wrapper" tabindex="0"><table>
+<thead>
+<tr>
+<th align="left">Node</th>
+<th align="left">Module</th>
+<th align="left">Gene</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">0</td>
+<td align="left">0</td>
+<td align="left">ARHGEF10L</td>
+</tr>
+<tr>
+<td align="left">26</td>
+<td align="left">0</td>
+<td align="left">SMAD7</td>
+</tr>
+<tr>
+<td align="left">55</td>
+<td align="left">0</td>
+<td align="left">FER1L4</td>
+</tr>
+<tr>
+<td align="left">62</td>
+<td align="left">0</td>
+<td align="left">NSUN6</td>
+</tr>
+<tr>
+<td align="left">64</td>
+<td align="left">0</td>
+<td align="left">ERGIC3</td>
+</tr>
+</tbody>
+</table></div>
+<p>晚期第0类节点数据展示（部分）：</p>
+<div class="table-wrapper" tabindex="0"><table>
+<thead>
+<tr>
+<th>Node</th>
+<th>Module</th>
+<th>Gene</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0</td>
+<td>ARHGEF10L</td>
+</tr>
+<tr>
+<td>3</td>
+<td>0</td>
+<td>DHX9</td>
+</tr>
+<tr>
+<td>12</td>
+<td>0</td>
+<td>ITGA1</td>
+</tr>
+<tr>
+<td>16</td>
+<td>0</td>
+<td>TACO1</td>
+</tr>
+<tr>
+<td>22</td>
+<td>0</td>
+<td>GPSM2</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="基因共表达网络分析">基因共表达网络分析</h3>
+<p>基于上述建立的基因共表达网络，可以开始分析基因之间的关系，在生物药理学中，基因之间存在的关系有：</p>
+<ul>
+<li><strong>共表达关系（Co-expression）：</strong> 如果两个基因在不同条件下表达的模式具有高度的相似性，那么它们之间存在共表达关系。共表达关系可能暗示着这两个基因在相同的生物过程中发挥类似的功能。</li>
+<li><strong>共同调控关系（Co-regulation）：</strong> 一些基因可能由相同的转录因子或调控网络调控，因此它们之间可能存在共同调控关系，即它们的表达受到相似的调控因子的影响。</li>
+</ul>
+<p><strong>共表达关系分析</strong></p>
+<p>基因表达数据的相关系数作为共表达关系的衡量方法。计算基因表达数据的相关系数矩阵，然后根据设置的阈值筛选出相关系数大于阈值的基因对，将它们作为共表达的关系。分别对早期和晚期的基因表达数据进行计算，部分结果如下表所示：</p>
+<div class="table-wrapper" tabindex="0"><table>
+<thead>
+<tr>
+<th>Gene1(late)</th>
+<th>Gene2(late)</th>
+<th>Correlation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>KRT6B</td>
+<td>S100A2</td>
+<td>0.9935</td>
+</tr>
+<tr>
+<td>GPD1</td>
+<td>PLIN1</td>
+<td>0.969674</td>
+</tr>
+<tr>
+<td>ADIPOQ</td>
+<td>HSPB1</td>
+<td>0.967722</td>
+</tr>
+<tr>
+<td>KRT14</td>
+<td>KRT6B</td>
+<td>0.965035</td>
+</tr>
+<tr>
+<td>LIPE</td>
+<td>GPD1</td>
+<td>0.964958</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrapper" tabindex="0"><table>
+<thead>
+<tr>
+<th>Gene1(early)</th>
+<th>Gene2(early)</th>
+<th>Correlation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LIPG</td>
+<td>PTN</td>
+<td>0.998122</td>
+</tr>
+<tr>
+<td>ATP1A1</td>
+<td>KCTD14</td>
+<td>0.986526</td>
+</tr>
+<tr>
+<td>SLPI</td>
+<td>KCTD14</td>
+<td>0.98634</td>
+</tr>
+<tr>
+<td>CLTC</td>
+<td>C17orf71</td>
+<td>0.984211</td>
+</tr>
+<tr>
+<td>VTCN1</td>
+<td>KCTD14</td>
+<td>0.984185</td>
+</tr>
+</tbody>
+</table></div>
+<p>这些基因对存在显著的共表达关系。</p>
+<p><strong>共同调控关系分析</strong></p>
+<p>基因之间的共同调控关系指的是这些基因在生物学上由相同的调控因子或调控网络所调控。在生物系统中，基因表达受到复杂的调控，其中包括转录因子、miRNA、染色质修饰等调控因子的作用。当两个或多个基因受到相同调控因子的调控时，它们就会表现出共同调控的特征，可能在相同的生物过程中发挥作用，参与相同的通路或功能模块。基于该定义，根据基因共表达网络的定义可以知道，网络中的社区通常对应于具有相似表达模式或相似调控关系的基因集合。这些社区反映了基因之间的共同调控、共同参与的生物过程或功能模块等特征。<strong>所以在网络中的每一类中的基因之间，存在共同调控关系的可能性较大</strong>。</p>
+<h2 id="问题二">问题二</h2>
+<h3 id="模型选择">模型选择</h3>
+<p>问题二需要找出能够作为诊断特征的基因，以此判定或分析患者当前的病理状态。我们考虑将早期、晚期、正常人的基因表达数据随机打乱，通过算法对其进行分类，得出模型分类的依据，即能够作为诊断依据的基因。关于分类算法的选择，我们比较了多层感知机（MLP），支持向量机（SVM）和XGBoost三种算法模型：</p>
+<p><strong>多层感知机（MLP）</strong></p>
+<p>多层感知机（Multilayer Perceptron，MLP）是一种基本的人工神经网络（Artificial Neural Network，ANN）架构，用于解决分类和回归问题。它由多个神经元组成的多层结构，每一层都与下一层全连接。MLP由输入层、隐藏层和输出层组成。输入层接收来自数据集的特征向量，隐藏层负责将输入特征映射到更高维的空间，并通过激活函数引入非线性。最后，输出层根据模型任务的不同，可以有不同数量的节点，对于分类问题，输出层通常具有与类别数量相同的节点，每个节点对应一个类别，并输出相应的概率。MLP的训练通常通过反向传播算法（Backpropagation）完成，该算法使用梯度下降法来最小化模型的损失函数。在训练过程中，模型通过不断调整权重和偏差来最小化预测值与真实值之间的误差。</p>
+<p>MLP的优点体现在能够学习复杂的非线性关系，相对于简单的线性模型，MLP能够更好地捕捉数据中的特征。</p>
+<p><strong>支持向量机（SVM）</strong></p>
+<p>支持向量机（Support Vector Machine，SVM）是一种经典的监督学习算法，用于解决分类和回归问题。它的主要思想是找到一个最优的超平面，将不同类别的数据分隔开来，并且尽量保持数据点与超平面之间的间隔最大化。在二分类情况下，SVM试图找到一个决策边界，将两个类别的数据点分开。这个决策边界就是一个超平面，它可以用一个线性方程表示。如果数据不是线性可分的，SVM可以通过使用核函数将数据映射到高维空间中，从而找到一个更复杂的超平面来分割数据。</p>
+<p>SVM的优点在于其在高维空间中表现良好，适用于处理非线性可分的数据。</p>
+<p><strong>XGBoost</strong></p>
+<p>XGBoost（eXtreme Gradient Boosting）是一种高效的、灵活的机器学习算法，主要用于解决分类和回归问题。它是一种基于决策树的集成学习方法，通过集成多个弱分类器（通常是决策树），从而构建一个强大的集成模型。</p>
+<ol>
+<li>
+<p><strong>梯度提升算法（Gradient Boosting）</strong>：XGBoost基于梯度提升算法，通过迭代地训练决策树，每一棵树都试图纠正前面所有树的残差，从而逐步提高模型的预测性能。</p>
+</li>
+<li>
+<p><strong>正则化</strong>：XGBoost引入了正则化项，包括L1和L2正则化，以防止过拟合，提高模型的泛化能力。</p>
+</li>
+<li>
+<p><strong>自定义损失函数</strong>：除了常见的损失函数（如均方误差、交叉熵等），XGBoost还支持用户自定义的损失函数，以适应不同的问题需求。</p>
+</li>
+<li>
+<p><strong>特征重要性评估</strong>：XGBoost可以计算每个特征的重要性，帮助理解模型对特征的使用情况，从而进行特征选择和解释模型。</p>
+</li>
+<li>
+<p><strong>并行化处理</strong>：XGBoost使用了并行化技术，包括多线程和分布式计算，以加速训练过程，特别是在处理大规模数据时效果显著。</p>
+</li>
+<li>
+<p><strong>缺失值处理</strong>：XGBoost能够自动处理输入数据中的缺失值，无需进行额外的预处理。</p>
+</li>
+<li>
+<p><strong>支持分类和回归任务</strong>：XGBoost既适用于分类问题，也适用于回归问题，因此具有广泛的应用范围。</p>
+</li>
+</ol>
+<p>在比较以上三种算法的过程中发现，多层感知机的分类准确性最高，对于筛选出正常人的准确性高达96%，但从模型中提取特征效果不佳，只能很好地按照数据进行分类；采用支持向量机的分类效果一般，对于识别出早期的正确率只有30%；实验中XGBoost表现出了良好的分类效果，从模型中提取特征也相对方便，最终决定使用XGBoost来找出能够被用来作为诊断的标记物的特征基因</p>
+<h3 id="xgboost分类模型的构建">XGBoost分类模型的构建</h3>
+<p>Python提供的XGBoost库可以方便地构建出初步的模型。XGBoost的构建过程可以分为初始化模型、计算损失函数的梯度和二阶导数、构建树模型、更新叶子节点权重等几个关键步骤。</p>
+<ol>
+<li><strong>初始化模型参数：</strong> 首先，XGBoost会初始化一些模型参数，如学习率（learning rate）、树的数量（n_estimators）、树的最大深度（max_depth）等。</li>
+<li><strong>计算损失函数的梯度和二阶导数：</strong> XGBoost的优化目标是最小化损失函数，通常使用梯度提升方法进行优化。在每一轮迭代中，XGBoost会计算每个样本的损失函数关于预测值的一阶导数（梯度）和二阶导数（Hessian矩阵），以便构建弱学习器。</li>
+<li><strong>构建树模型：</strong> XGBoost通过迭代地添加新的树来逼近损失函数的负梯度。在每一轮迭代中，XGBoost会构建一棵回归树，该树的结构是通过贪心地最小化当前节点的损失函数和正则项得到的。构建树的过程中，XGBoost会使用特征的子集，以增加模型的随机性，并减少过拟合。</li>
+<li><strong>更新叶子节点权重：</strong> 在构建完树模型后，XGBoost会使用一阶和二阶导数来更新每个叶子节点的权重，以最小化损失函数。这个更新过程是通过梯度下降法实现的，同时也会考虑到模型的正则化项，如树的叶子节点权重的L1和L2正则化。</li>
+<li><strong>重复迭代：</strong> XGBoost会重复执行构建树和更新叶子节点权重的步骤，直到达到预先设定的迭代次数或损失函数的改善不再显著。</li>
+<li><strong>集成弱学习器：</strong> 最后，XGBoost会将所有构建的树模型进行加权集成，得到最终的强学习器模型。</li>
+</ol>
+<p>尝试用XGBoost对打乱的正常、早期、晚期数据进行学习与分类，将数据集划分为训练集、验证集和测试集，其中训练集占比___，验证集占比---，测试集占比---。确保三个数据集在目标变量的分布上保持一致。得到如下结果：</p>
+<div class="table-wrapper" tabindex="0"><table>
+<thead>
+<tr>
+<th></th>
+<th>precision</th>
+<th>recall</th>
+<th>f1-score</th>
+<th>support</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>正常人</td>
+<td>0.96</td>
+<td>1</td>
+<td>0.98</td>
+<td>23</td>
+</tr>
+<tr>
+<td>早期患者</td>
+<td>0.77</td>
+<td>0.73</td>
+<td>0.75</td>
+<td>22</td>
+</tr>
+<tr>
+<td>晚期患者</td>
+<td>0.62</td>
+<td>0.66</td>
+<td>0.64</td>
+<td>35</td>
+</tr>
+<tr>
+<td>accuracy</td>
+<td></td>
+<td></td>
+<td>0.66</td>
+<td>80</td>
+</tr>
+<tr>
+<td>macro avg</td>
+<td>0.65</td>
+<td>0.66</td>
+<td>0.65</td>
+<td>80</td>
+</tr>
+<tr>
+<td>weighted avg</td>
+<td>0.65</td>
+<td>0.66</td>
+<td>0.65</td>
+<td>80</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="xgboost分类的准确性评估">XGBoost分类的准确性评估</h3>
+<p>为了评估XGBoost分类的准确性，我们选用绘制ROC曲线来展示和说明。</p>
+<p>ROC曲线，全称为“受试者工作特征曲线”（Receiver Operating Characteristic curve），是一种评估二分类问题中分类器性能的图形工具。它通过描绘在不同阈值下分类器的真阳性率（True Positive Rate, TPR）和假阳性率（False Positive Rate, FPR）之间的关系来展示分类器的性能。</p>
+<p><strong>真阳性率（TPR）</strong>，也称为敏感性或召回率，表示在所有实际为正例的样本中，模型正确预测为正例的比例。计算公式为：</p>
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>TPR</mtext><mo>=</mo><mfrac><mtext>TP</mtext><mrow><mtext>TP</mtext><mo>+</mo><mtext>FN</mtext></mrow></mfrac></mrow><annotation encoding="application/x-tex">\text{TPR} = \frac{\text{TP}}{\text{TP} + \text{FN}}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord text"><span class="mord">TPR</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.1297em;vertical-align:-0.7693em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord text"><span class="mord">TP</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord text"><span class="mord">FN</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord text"><span class="mord">TP</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.7693em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span>
+<p>其中，TP 是真阳性数量，FN 是假阴性数量。</p>
+<p><strong>假阳性率（FPR）</strong>，表示在所有实际为负例的样本中，模型错误预测为正例的比例。计算公式为：</p>
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>FPR</mtext><mo>=</mo><mfrac><mtext>FP</mtext><mrow><mtext>FP</mtext><mo>+</mo><mtext>TN</mtext></mrow></mfrac></mrow><annotation encoding="application/x-tex">\text{FPR} = \frac{\text{FP}}{\text{FP} + \text{TN}}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord text"><span class="mord">FPR</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.1297em;vertical-align:-0.7693em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord text"><span class="mord">FP</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord text"><span class="mord">TN</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord text"><span class="mord">FP</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.7693em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span>
+<p>其中，FP 是假阳性数量，TN 是真阴性数量。</p>
+<p>ROC曲线的横坐标是FPR，纵坐标是TPR。曲线下的面积被称为AUC（Area Under the Curve），它是一个介于0和1之间的值，用于量化分类器的整体性能。AUC值越接近1，表示分类器的性能越好；AUC值越接近0.5，表示分类器的性能接近随机猜测。一般来说，AUC-ROC值越高，模型的性能越好；ROC曲线越靠近左上角，表示模型在保持低FPR的同时实现了高TPR。</p>
+<p>![bf0833dfec8cec678a8b93361e8f33e](/blogs/note-assets/Note/Numerical analysis/pic/ROC.webp)</p>
+<p>从图中可以看出，我们所构建的XGBoost模型判断早期、晚期患者的效果显著。</p>
+<h3 id="基于shap机器学习解释器的特征分析">基于SHAP机器学习解释器的特征分析</h3>
+<p>前述过程已经建立好了可以通过分析基因表达数据判断患者患病情况的XGBoost分类模型，想要提取该模型中对基因表达数据的分类依据，即基因表达数据的特征，我们选用SHAP机器学习解释性框架来对XGBoost模型进行特征分析</p>
+<p>SHAP（SHapley Additive exPlanations）是一个流行的机器学习解释性框架，它基于合作博弈论中的Shapley值来解释模型预测。Shapley值是一种公平分配游戏中奖励的方法，SHAP利用这一概念来分配每个特征对模型预测的贡献度。以下为SHAP分析的过程：</p>
+<ol>
+<li><strong>训练XGBoost模型</strong>：前文已经建立好了可以通过分析基因表达数据判断患者患病情况的XGBoost分类模型，可以用于进行分类和预测。</li>
+<li><strong>创建SHAP解释器</strong>：使用SHAP库中的<code>TreeExplainer</code>类创建一个解释器对象。这个对象接受XGBoost模型作为输入。</li>
+<li><strong>计算SHAP值</strong>：使用解释器对象的<code>shap_values</code>方法来计算特征的SHAP值。用XGBoost模型作为输入，并返回一个与数据集同样形状的数组，其中包含了每个样本的每个特征对预测结果的贡献值。</li>
+<li><strong>解释SHAP值</strong>：SHAP值可以帮助理解每个特征是如何影响每个预测结果的。一个正的SHAP值表示该特征对预测结果有正向影响，而一个负的SHAP值表示有负向影响。</li>
+<li><strong>可视化SHAP值</strong>：SHAP库提供了多种可视化工具来帮助解释这些值。本文选用<code>summary_plot</code>，其可以显示所有特征对所有样本预测的平均影响，<code>force_plot</code>可以显示单个样本的特征贡献。</li>
+</ol>
+<p>将每个基因对应的SHAP值进行排序并输出，得到下图所示数据：</p>
+<p>![74a5b7915c7ac86b23f8b7d9d23de8e](/blogs/note-assets/Note/Numerical analysis/pic/shap2.webp)</p>
+<p>![b9dc53b23c8b97ac8004bf2b6bc38e3](/blogs/note-assets/Note/Numerical analysis/pic/shap1.webp)</p>
+<p>图一为力图（Force Plot）：力图是瀑布图的另一种形式，以直观的方式展示单个样本的特征贡献。红蓝色箭头表示特征对预测结果的影响方向和大小。基准值（base value）和最终预测值（f(x)）在图中标出。</p>
+<p>图二为瀑布图（Waterfall Plot）：瀑布图展示了单个样本的特征贡献。横轴表示SHAP值，纵轴列出了各个特征。蓝色条表示特征对预测有负向影响，红色条表示正向影响。图的底部显示模型的基准值（E[f(x)]），即模型预测的平均值。从图底向上看，每个条形的长度表示该特征对预测结果的贡献大小。</p>
+<p>根据SHAP机器学习解释器框架给出的每个基因的SHAP值排序，我们可以得出SPRY2、PPP1R12B、SCN4B、TMEM220、SDPR等基因在XGBoost模型进行分类时起到了较为显著的作用，它们可以看作是判断早晚期的特征基因，例如，当观测到SPRY2比以前有明显的减少，就可以说明患者有偏向晚期的疾病演化趋势；当观测到S100B比以前有明显的增加，就可以说明患者有从正常偏向早期的疾病演化趋势。</p>
+<h3 id="诊断标记物的识别准确性分析">诊断标记物的识别准确性分析</h3>
+<p>为分析诊断标记物的识别准确性，我们将筛选出的基因从原始基因表达数据中提取出来，只对这些具有显著影响的基因应用XGBoost进行分类。结果显示，只采用这些基因来判断早期、晚期、正常人的效果比采用所有数据判断的准确性要高，其中前文提到的SPRY2基因用于对正常人进行判断的准确性高达94%，KANK1基因对于判断早期患者的正确率最高，同时其对于晚期患者的准确性高达70%</p>
+<h2 id="问题三">问题三</h2>
+<p>问题三提到不同的患者之间存在着极强的异质性，需要在分析过程中尽可能的消除异质性的影响。异质性是指在一个群体、材料或数据集中存在的差异或多样性。它可以出现在个体层面上，也可以是群体层面上的总体异质性。在社会科学、生物学和医学等领域，异质性是一个常见的现象，它可以源于遗传、环境、社会经济因素、随机事件等多种原因。根据异质性产生的原因，本文从以下几点分析讨论异质性消除的方法：</p>
+<h3 id="meta回归和混合效应模型"><strong>Meta回归和混合效应模型</strong></h3>
+<p>由于题中所给数据仅有患者编号和基因名称，导致异质性来源不明确，我们使用Meta回归分析来探索可能影响效应大小的患者。Meta回归分析是一种统计方法，用于合并多个独立研究的结果，以估计变量间的效应大小。它通常用于汇总多个研究的数据，以获得更可靠、更准确的估计值。通过Meta回归分析，可以找出异质性体现明显的患者，也就是说，他们的基因表达数据不能很好的契合分类模型，最后通过调查这些患者的其他信息如年龄，性别，遗传病史等来确定异质性的来源。本文使用Python中的<code>statsmodels</code>库进行Meta回归分析。</p>
+<p>Meta回归分析步骤：</p>
+<ol>
+<li><strong>数据提取</strong>：读入题中所给基因表达数据，包括作为因变量的统计量（如参数估计量、显著性、t统计量等）。</li>
+<li><strong>模型建立</strong>：建立相应的回归模型，检验各自变量对因变量的影响。</li>
+<li><strong>回归分析</strong>：采用适当的回归方法（如最小二乘法、最大似然法等）进行分析，我们选用普通最小二乘回归（Ordinary Least Squares, OLS）以确定哪些协变量与研究结果的异质性有关。</li>
+</ol>
+<p>下图为标号为TCGA-A8-A079-01患者的数据表单，在这个回归结果中，我们可以查看条件数（Cond. No.）来判断自变量之间的共线性。共线性是指自变量之间存在高度相关性的情况，这可能会导致回归系数估计不准确，增加参数估计的不稳定性。条件数是一个指标，用于衡量自变量矩阵的条件（condition）的大小，其值越大，表示共线性越严重。通常，当条件数大于30时，就表明存在较严重的共线性问题。可以看到条件数的值远远超过了标准值，表明该患者存在较严重的共线性问题。因此，可以推断在这个患者身上，自变量之间可能存在较严重的相关性，即存在异质性。</p>
+<p>![image-20240504131250162](/blogs/note-assets/Note/Numerical analysis/pic/Meta.png)</p>
+<p>由Meta回归分析找出的异质性表现最显著的患者为TCGA-A8-A09G-01、TCGA-AQ-A04H-01、TCGA-A8-A079-01、TCGA-BH-A0BA-01、TCGA-A8-A06T-01。后续研究者可以着重关注这些患者的基本信息，找出能消除异质性的分类信息以提高诊断正确性。</p>
+<h3 id="亚组分析">亚组分析</h3>
+<p>对不同的患者亚组进行单独分析，然后比较这些亚组之间的结果。这有助于识别特定亚组中的模式，也可以揭示潜在的异质性来源。</p>
+<h3 id="严格的样本选择和分层">严格的样本选择和分层</h3>
+<p>由于题中所给的数据只有患者的编号，没有具体的患者性别，年龄等基本信息，而这些信息可以作为初步分类的标准，并且这些因素可能会导致基因表达数据的差异。所以在实验设计阶段，通过设定严格的入选和排除标准来控制异质性。例如，可以根据年龄、性别、疾病阶段等因素对样本进行分层，以确保每个子组内部的同质性。</p>
+<h3 id="其他可行的方法">其他可行的方法</h3>
+<p>在数据分析阶段，可以使用统计模型对已知的混杂因素进行调整，如可以使用协变量分析（ANCOVA）或多变量回归模型来控制这些变量的影响。</p></article></div><hr class="my-8 border-dashed"><div id="post-fab" class="post-fab" data-pagefind-ignore><button type="button" class="post-fab-btn" aria-label="Table of contents" popovertarget="toc-popover" data-has-toc><span class="post-fab-progress" aria-hidden="true"></span><svg width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="post-fab-icon-toc size-6" viewBox="0 0 24 24" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" /><path d="M9 6h11M12 12h8M15 18h5M5 6v.01M8 12v.01M11 18v.01" /></svg><svg width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="post-fab-icon-close size-6" viewBox="0 0 24 24" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" /><path d="M18 6 6 18M6 6l12 12" /></svg><svg width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="post-fab-icon-top size-6" viewBox="0 0 24 24" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" /><path d="M12 5v14M16 9l-4-4M8 9l4-4" /></svg></button></div><div id="toc-popover" class="toc-popover" popover data-pagefind-ignore><nav aria-labelledby="toc-popover-label" data-toc-nav><h2 id="toc-popover-label" class="toc-label">Table of contents</h2><ol><li><a href="#模型假设">模型假设</a></li><li><a href="#问题分析">问题分析</a></li><li><a href="#问题一">问题一</a><ol><li><a href="#wilcoxon检验">Wilcoxon检验</a></li><li><a href="#wilcoxon检验wilcoxon-rank-sum-test">Wilcoxon检验（Wilcoxon rank-sum test）：</a></li><li><a href="#构建基因共表达网络">构建基因共表达网络</a></li><li><a href="#基于louvain算法的模块度优化">基于Louvain算法的模块度优化</a></li><li><a href="#基因共表达网络分析">基因共表达网络分析</a></li></ol></li><li><a href="#问题二">问题二</a><ol><li><a href="#模型选择">模型选择</a></li><li><a href="#xgboost分类模型的构建">XGBoost分类模型的构建</a></li><li><a href="#xgboost分类的准确性评估">XGBoost分类的准确性评估</a></li><li><a href="#基于shap机器学习解释器的特征分析">基于SHAP机器学习解释器的特征分析</a></li><li><a href="#诊断标记物的识别准确性分析">诊断标记物的识别准确性分析</a></li></ol></li><li><a href="#问题三">问题三</a><ol><li><a href="#meta回归和混合效应模型">Meta回归和混合效应模型</a></li><li><a href="#亚组分析">亚组分析</a></li><li><a href="#严格的样本选择和分层">严格的样本选择和分层</a></li><li><a href="#其他可行的方法">其他可行的方法</a></li></ol></li></ol><button type="button" class="toc-back-to-top" data-back-to-top><svg width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="size-4" viewBox="0 0 24 24" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" /><path d="M12 5v14M16 9l-4-4M8 9l4-4" /></svg>Back to top</button></nav></div><script type="module">var e;document.addEventListener(`astro:page-load`,function(){e?.(),e=void 0;let t=document.documentElement,n=document.getElementById(`post-fab`),r=n?.querySelector(`button`),i=n?.querySelector(`.post-fab-progress`),a=document.getElementById(`toc-popover`),o=document.querySelector(`.toc-side > nav`);if(!n||!r||!i)return;let s=()=>{t.scrollTop=0,document.body.scrollTop=0},c=r.hasAttribute(`data-has-toc`),l=()=>{c||s()},u=()=>{a?.hidePopover&&a.matches(`:popover-open`)&&a.hidePopover()},d=e=>{let t=e.target;t.closest(`.toc-popover [data-back-to-top]`)?(s(),u()):t.closest(`.toc-popover a`)&&u()},f=e=>{let t=a?.querySelector(`nav > ol`);if(e.newState!==`open`||!t)return;let n=t.querySelector(`[aria-current]`);n&&t.scrollHeight>t.clientHeight&&(t.scrollTop=n.offsetTop-t.clientHeight/2)},p=null,m=0;function h(){m=0,n.toggleAttribute(`data-side-toc-hidden`,o?.offsetWidth===0),n.offsetWidth===0&&u();let e=t.scrollHeight-t.clientHeight,r=e>0?t.scrollTop/e:0;i.style.setProperty(`--progress`,`${r*100}%`);let a=c||r>.3;a!==p&&(n.toggleAttribute(`data-visible`,a),p=a)}let g=()=>{m||=requestAnimationFrame(h)};r.addEventListener(`click`,l),document.addEventListener(`click`,d),a?.addEventListener(`toggle`,f),addEventListener(`scroll`,g,{passive:!0}),addEventListener(`resize`,g),h(),e=()=>{r.removeEventListener(`click`,l),document.removeEventListener(`click`,d),a?.removeEventListener(`toggle`,f),removeEventListener(`scroll`,g),removeEventListener(`resize`,g),cancelAnimationFrame(m)}}),document.addEventListener(`astro:before-swap`,()=>e?.());</script><div class="sm:my-8 sm:flex sm:items-start sm:justify-between sm:gap-8"><div class="mt-4 mb-8 flex items-start justify-between gap-4 sm:my-0"><ul class="flex flex-wrap gap-4"><li><a data-astro-transition-scope="astro-bztu2lml-1" href="/blogs/tags/numerical-analysis/" class="flex items-center gap-0.5 border-foreground border-b-2 border-dashed hover:border-accent hover:text-accent hover:-mt-0.5 focus-visible:text-accent focus-visible:border-none text-sm"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="opacity-80 size-4" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" /><path d="M5 9h14M5 15h14M11 4 7 20M17 4l-4 16" /></svg>Numerical analysis</a></li><li><a data-astro-transition-scope="astro-bztu2lml-2" href="/blogs/tags/algorithms/" class="flex items-center gap-0.5 border-foreground border-b-2 border-dashed hover:border-accent hover:text-accent hover:-mt-0.5 focus-visible:text-accent focus-visible:border-none text-sm"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="opacity-80 size-4" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" /><path d="M5 9h14M5 15h14M11 4 7 20M17 4l-4 16" /></svg>Algorithms</a></li><li><a data-astro-transition-scope="astro-bztu2lml-3" href="/blogs/tags/machine-learning/" class="flex items-center gap-0.5 border-foreground border-b-2 border-dashed hover:border-accent hover:text-accent hover:-mt-0.5 focus-visible:text-accent focus-visible:border-none text-sm"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="opacity-80 size-4" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" /><path d="M5 9h14M5 15h14M11 4 7 20M17 4l-4 16" /></svg>Machine Learning</a></li><li><a data-astro-transition-scope="astro-bztu2lml-4" href="/blogs/tags/web-development/" class="flex items-center gap-0.5 border-foreground border-b-2 border-dashed hover:border-accent hover:text-accent hover:-mt-0.5 focus-visible:text-accent focus-visible:border-none text-sm"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="opacity-80 size-4" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" /><path d="M5 9h14M5 15h14M11 4 7 20M17 4l-4 16" /></svg>Web Development</a></li><li><a data-astro-transition-scope="astro-bztu2lml-5" href="/blogs/tags/mathematics/" class="flex items-center gap-0.5 border-foreground border-b-2 border-dashed hover:border-accent hover:text-accent hover:-mt-0.5 focus-visible:text-accent focus-visible:border-none text-sm"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="opacity-80 size-4" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" /><path d="M5 9h14M5 15h14M11 4 7 20M17 4l-4 16" /></svg>Mathematics</a></li></ul></div><div class="flex flex-none flex-col items-center justify-center gap-1 sm:items-end"><span class="italic">Share this post:</span><div class="text-center"><a href="https://wa.me/?text=https://q1ucheng.github.io/blogs/posts/note/numerical-analysis/npucm/" title="Share this post on Whatsapp" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center gap-1 hover:text-accent scale-90 p-2 hover:rotate-6 sm:p-1"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="inline-block size-6 scale-125 fill-transparent stroke-current stroke-2 opacity-90 group-hover:fill-transparent sm:scale-110" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" /><path d="m3 21 1.65-3.8a9 9 0 1 1 3.4 2.9z" /><path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0za5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1" /></svg><span class="sr-only">Share this post on Whatsapp</span></a><a href="https://www.facebook.com/sharer.php?u=https://q1ucheng.github.io/blogs/posts/note/numerical-analysis/npucm/" title="Share this post on Facebook" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center gap-1 hover:text-accent scale-90 p-2 hover:rotate-6 sm:p-1"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="inline-block size-6 scale-125 fill-transparent stroke-current stroke-2 opacity-90 group-hover:fill-transparent sm:scale-110" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" /><path d="M7 10v4h3v7h4v-7h3l1-4h-4V8a1 1 0 0 1 1-1h3V3h-3a5 5 0 0 0-5 5v2z" /></svg><span class="sr-only">Share this post on Facebook</span></a><a href="https://x.com/intent/post?url=https://q1ucheng.github.io/blogs/posts/note/numerical-analysis/npucm/" title="Share this post on X" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center gap-1 hover:text-accent scale-90 p-2 hover:rotate-6 sm:p-1"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="inline-block size-6 scale-125 fill-transparent stroke-current stroke-2 opacity-90 group-hover:fill-transparent sm:scale-110" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" /><path d="m4 4 11.733 16H20L8.267 4zM4 20l6.768-6.768m2.46-2.46L20 4" /></svg><span class="sr-only">Share this post on X</span></a><a href="https://t.me/share/url?url=https://q1ucheng.github.io/blogs/posts/note/numerical-analysis/npucm/" title="Share this post on Telegram" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center gap-1 hover:text-accent scale-90 p-2 hover:rotate-6 sm:p-1"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="inline-block size-6 scale-125 fill-transparent stroke-current stroke-2 opacity-90 group-hover:fill-transparent sm:scale-110" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" /><path d="m15 10-4 4 6 6 4-16-18 7 4 2 2 6 3-4" /></svg><span class="sr-only">Share this post on Telegram</span></a><a href="https://pinterest.com/pin/create/button/?url=https://q1ucheng.github.io/blogs/posts/note/numerical-analysis/npucm/" title="Share this post on Pinterest" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center gap-1 hover:text-accent scale-90 p-2 hover:rotate-6 sm:p-1"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="inline-block size-6 scale-125 fill-transparent stroke-current stroke-2 opacity-90 group-hover:fill-transparent sm:scale-110" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" /><path d="m8 20 4-9M10.7 14c.437 1.263 1.43 2 2.55 2 2.071 0 3.75-1.554 3.75-4a5 5 0 1 0-9.7 1.7" /><path d="M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0" /></svg><span class="sr-only">Share this post on Pinterest</span></a><a href="mailto:?subject=See%20this%20post&amp;body=https://q1ucheng.github.io/blogs/posts/note/numerical-analysis/npucm/" title="Share this post via email" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center gap-1 hover:text-accent scale-90 p-2 hover:rotate-6 sm:p-1"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="inline-block size-6 scale-125 fill-transparent stroke-current stroke-2 opacity-90 group-hover:fill-transparent sm:scale-110" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" /><path d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /><path d="m3 7 9 6 9-6" /></svg><span class="sr-only">Share this post via email</span></a></div></div></div><div data-pagefind-ignore></div><hr class="my-8 border-dashed"><div data-pagefind-ignore class="my-8 grid grid-cols-1 gap-6 sm:grid-cols-2"><a href="/blogs/posts/note/numerical-analysis/number_analysis/" class="flex w-full gap-1 hover:opacity-75"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="inline-block flex-none rtl:rotate-180" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" /><path d="M5 12h14M5 12l6 6M5 12l6-6" /></svg><div><span>Previous Post</span><div class="text-accent/85 text-sm">计算方法第二章</div></div></a><a href="/blogs/posts/note/mysql/mysql_learning/" class="flex w-full justify-end gap-1 text-end hover:opacity-75 sm:col-start-2"><div><span>Next Post</span><div class="text-accent/85 text-sm">记录学习和使用MySQL的过程</div></div><svg width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="inline-block flex-none rtl:rotate-180" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" /><path d="M5 12h14M13 18l6-6M13 6l6 6" /></svg></a></div></main><footer class="app-layout mt-auto"><div class="border-border flex flex-col items-center justify-between border-t py-6 sm:flex-row-reverse sm:py-4"><div class="flex flex-wrap items-center gap-1"><a href="https://github.com/Q1ucheng" title="Wayne’s Notebook on Github" class="group inline-flex items-center gap-1 hover:text-accent p-2 hover:rotate-6 sm:p-1"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="inline-block size-6 scale-125 fill-transparent stroke-current stroke-2 opacity-90 group-hover:fill-transparent sm:scale-110" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" /><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21" /></svg><span class="sr-only">Wayne’s Notebook on Github</span></a><a href="https://www.linkedin.com/in/wayne-zhao-083538390/" title="Wayne’s Notebook on Linkedin" class="group inline-flex items-center gap-1 hover:text-accent p-2 hover:rotate-6 sm:p-1"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="inline-block size-6 scale-125 fill-transparent stroke-current stroke-2 opacity-90 group-hover:fill-transparent sm:scale-110" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" /><path d="M8 11v5M8 8v.01M12 16v-5M16 16v-3a2 2 0 1 0-4 0" /><path d="M3 7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z" /></svg><span class="sr-only">Wayne’s Notebook on Linkedin</span></a><a href="mailto:zhaoqiucheng@hust.edu.cn" title="Send an email to Wayne’s Notebook" class="group inline-flex items-center gap-1 hover:text-accent p-2 hover:rotate-6 sm:p-1"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="inline-block size-6 scale-125 fill-transparent stroke-current stroke-2 opacity-90 group-hover:fill-transparent sm:scale-110" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" /><path d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /><path d="m3 7 9 6 9-6" /></svg><span class="sr-only">Send an email to Wayne’s Notebook</span></a></div><div class="my-2 flex flex-col items-center whitespace-nowrap sm:flex-row"><span>Copyright &#169; 2026</span><span class="hidden sm:inline">&nbsp;|&nbsp;</span><span>All rights reserved.</span></div></div></footer><script type="module">var e=`theme`,t=`light`,n=`dark`,r=window.__theme?.value??(localStorage.getItem(e)||(window.matchMedia(`(prefers-color-scheme: dark)`).matches?n:t));function i(){localStorage.setItem(e,r),a()}function a(){let e=document.firstElementChild;e?.setAttribute(`data-theme`,r),e?.classList.toggle(`dark`,r===n),document.querySelector(`#theme-btn`)?.setAttribute(`aria-label`,r);let t=window.getComputedStyle(document.body).backgroundColor;document.querySelector(`meta[name='theme-color']`)?.setAttribute(`content`,t)}function o(){a(),document.querySelector(`#theme-btn`)?.addEventListener(`click`,()=>{r=r===t?n:t,i()})}o(),document.addEventListener(`astro:after-swap`,o),document.addEventListener(`astro:before-swap`,e=>{let t=document.querySelector(`meta[name='theme-color']`)?.getAttribute(`content`);t&&e.newDocument.querySelector(`meta[name='theme-color']`)?.setAttribute(`content`,t)}),window.matchMedia(`(prefers-color-scheme: dark)`).addEventListener(`change`,({matches:e})=>{r=e?n:t,i()}),document.addEventListener(`astro:page-load`,function(){document.querySelectorAll(`[data-note-tabs]`).forEach(e=>{if(e.dataset.initialized)return;let t=Array.from(e.querySelectorAll(`:scope > .note-tab`));if(!t.length)return;e.dataset.initialized=`true`;let n=document.createElement(`div`);n.className=`note-tab-list`,n.setAttribute(`role`,`tablist`),n.setAttribute(`aria-label`,`Code examples`);let r=t.map(e=>{let t=document.createElement(`button`);return t.type=`button`,t.className=`note-tab-button`,t.textContent=e.dataset.tabLabel||`Example`,t.setAttribute(`role`,`tab`),e.setAttribute(`role`,`tabpanel`),e.querySelector(`:scope > p:first-child`)?.remove(),n.append(t),t});function i(e,n=!1){r.forEach((n,r)=>{let i=r===e;n.setAttribute(`aria-selected`,String(i)),n.tabIndex=i?0:-1,t[r].hidden=!i}),n&&r[e].focus()}r.forEach((e,t)=>{e.addEventListener(`click`,()=>i(t)),e.addEventListener(`keydown`,e=>{(e.key===`ArrowLeft`||e.key===`ArrowRight`)&&(e.preventDefault(),i((t+(e.key===`ArrowRight`?1:-1)+r.length)%r.length,!0))})}),e.prepend(n),i(0)})});</script></body></html><script data-astro-rerun>
+  function createProgressBar() {
+    const progressContainer = document.createElement("div");
+    progressContainer.className =
+      "progress-container fixed top-0 z-10 h-1 w-full bg-background";
+
+    const progressBar = document.createElement("div");
+    progressBar.className = "progress-bar h-1 w-0 bg-accent";
+    progressBar.id = "myBar";
+
+    progressContainer.appendChild(progressBar);
+    document.body.appendChild(progressContainer);
+  }
+  createProgressBar();
+
+  function updateScrollProgress() {
+    document.addEventListener("scroll", () => {
+      const winScroll =
+        document.body.scrollTop || document.documentElement.scrollTop;
+      const height =
+        document.documentElement.scrollHeight -
+        document.documentElement.clientHeight;
+      const scrolled = (winScroll / height) * 100;
+      if (document) {
+        const myBar = document.getElementById("myBar");
+        if (myBar) {
+          myBar.style.width = scrolled + "%";
+        }
+      }
+    });
+  }
+  updateScrollProgress();
+
+  function addHeadingLinks() {
+    const headings = Array.from(
+      document.querySelectorAll("#article :is(h2, h3, h4, h5, h6)")
+    );
+    for (const heading of headings) {
+      heading.classList.add("group");
+      const link = document.createElement("a");
+      link.className =
+        "heading-link ms-2 no-underline opacity-75 md:opacity-0 md:group-hover:opacity-100 md:focus:opacity-100";
+      link.href = "#" + heading.id;
+
+      const span = document.createElement("span");
+      span.ariaHidden = "true";
+      span.innerText = "#";
+      link.appendChild(span);
+      heading.appendChild(link);
+    }
+  }
+  addHeadingLinks();
+
+  function attachCopyButtons() {
+    const copyButtonLabel = "Copy";
+    const codeBlocks = Array.from(document.querySelectorAll("pre"));
+
+    for (const codeBlock of codeBlocks) {
+      const wrapper = document.createElement("div");
+      wrapper.style.position = "relative";
+
+      const computedStyle = getComputedStyle(codeBlock);
+      const hasFileNameOffset =
+        computedStyle.getPropertyValue("--file-name-offset").trim() !== "";
+
+      const topClass = hasFileNameOffset
+        ? "top-(--file-name-offset)"
+        : "-top-3";
+
+      const copyButton = document.createElement("button");
+      copyButton.className = `copy-code absolute end-3 ${topClass} rounded bg-muted border border-muted px-2 py-1 text-xs leading-4 text-foreground font-medium`;
+      copyButton.innerHTML = copyButtonLabel;
+      codeBlock.setAttribute("tabindex", "0");
+      codeBlock.appendChild(copyButton);
+
+      codeBlock?.parentNode?.insertBefore(wrapper, codeBlock);
+      wrapper.appendChild(codeBlock);
+
+      copyButton.addEventListener("click", async () => {
+        await copyCode(codeBlock, copyButton);
+      });
+    }
+
+    async function copyCode(block, button) {
+      const code = block.querySelector("code");
+      const text = code?.innerText;
+
+      await navigator.clipboard.writeText(text ?? "");
+
+      button.innerText = "Copied";
+
+      setTimeout(() => {
+        button.innerText = copyButtonLabel;
+      }, 700);
+    }
+  }
+  attachCopyButtons();
+
+  /** Accessible image lightbox for article images. */
+  function initLightbox() {
+    const article = document.getElementById("article");
+    if (!article) return;
+
+    const prefersReducedMotion = () =>
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    let overlay = null;
+    let lastFocused = null;
+    let removeDragListeners = null;
+
+    // Defer attribute mutations so they don't push the LCP timestamp.
+    // Event listeners below use delegation and don't need the attributes to exist yet.
+    requestAnimationFrame(() => {
+      const images = Array.from(article.querySelectorAll("img"));
+      for (const image of images) {
+        if (image.closest("a")) continue;
+        image.setAttribute("role", "button");
+        image.setAttribute("tabindex", "0");
+        image.setAttribute("aria-haspopup", "dialog");
+        image.setAttribute(
+          "aria-label",
+          image.alt ? `Zoom image: ${image.alt}` : "Zoom image"
+        );
+      }
+    });
+
+    function open(src, alt, trigger) {
+      if (overlay) return;
+      lastFocused = trigger ?? document.activeElement;
+
+      overlay = document.createElement("div");
+      overlay.setAttribute("role", "dialog");
+      overlay.setAttribute("aria-modal", "true");
+      overlay.setAttribute(
+        "aria-label",
+        alt ? `Image preview: ${alt}` : "Image preview"
+      );
+      overlay.className =
+        "fixed inset-0 z-50 flex cursor-zoom-out items-center justify-center bg-black/70 backdrop-blur-sm opacity-0 transition-opacity duration-200 motion-reduce:transition-none";
+
+      const closeButton = document.createElement("button");
+      closeButton.type = "button";
+      closeButton.setAttribute("aria-label", "Close image preview");
+      closeButton.className =
+        "absolute end-4 top-4 z-1 flex size-11 items-center justify-center rounded bg-black/50 text-3xl leading-none text-white";
+      closeButton.innerHTML = "&#10005;";
+      closeButton.addEventListener("click", close);
+
+      const image = document.createElement("img");
+      image.src = src;
+      image.alt = "";
+      image.className =
+        "max-h-[90dvh] max-w-[90dvw] cursor-default object-contain transition-transform duration-100 ease-out motion-reduce:transition-none data-[zoom=drag]:cursor-grabbing data-[zoom=drag]:transition-none data-[zoom=in]:cursor-grab";
+
+      overlay.append(closeButton, image);
+      overlay.addEventListener("click", e => {
+        if (e.target === overlay && currentScale <= 1) close();
+      });
+
+      let currentScale = 1;
+      let translateX = 0;
+      let translateY = 0;
+      let initialDist = 0;
+      let initialScale = 1;
+      let panStartX = 0;
+      let panStartY = 0;
+      let panStartTranslateX = 0;
+      let panStartTranslateY = 0;
+      let lastTapTime = 0;
+
+      function applyTransform() {
+        image.style.transform = `scale(${currentScale}) translate(${translateX}px, ${translateY}px)`;
+        // A backdrop click only closes at fit size, so drop the zoom-out cursor while zoomed.
+        overlay?.classList.toggle("cursor-zoom-out", currentScale <= 1);
+      }
+
+      function resetTransform() {
+        currentScale = 1;
+        translateX = 0;
+        translateY = 0;
+        image.style.transform = "";
+        image.removeAttribute("data-zoom");
+        overlay?.classList.add("cursor-zoom-out");
+      }
+
+      // Keep the zoomed image from being panned past its edges.
+      function clampTranslate() {
+        if (!overlay) return;
+        const maxX = Math.max(
+          0,
+          (image.clientWidth - overlay.clientWidth / currentScale) / 2
+        );
+        const maxY = Math.max(
+          0,
+          (image.clientHeight - overlay.clientHeight / currentScale) / 2
+        );
+        translateX = Math.min(maxX, Math.max(-maxX, translateX));
+        translateY = Math.min(maxY, Math.max(-maxY, translateY));
+      }
+
+      overlay.addEventListener(
+        "touchstart",
+        e => {
+          const t = e.touches;
+          if (t.length === 2) {
+            image.setAttribute("data-zoom", "drag");
+            initialDist = Math.hypot(
+              t[1].clientX - t[0].clientX,
+              t[1].clientY - t[0].clientY
+            );
+            initialScale = currentScale;
+          } else if (t.length === 1) {
+            const now = Date.now();
+            if (now - lastTapTime < 300) {
+              e.preventDefault();
+              if (currentScale > 1) {
+                resetTransform();
+              } else {
+                currentScale = 2;
+                translateX = 0;
+                translateY = 0;
+                applyTransform();
+                image.setAttribute("data-zoom", "in");
+              }
+              lastTapTime = 0;
+              panStartX = t[0].clientX;
+              panStartY = t[0].clientY;
+              panStartTranslateX = translateX;
+              panStartTranslateY = translateY;
+            } else {
+              lastTapTime = now;
+              if (currentScale > 1) {
+                image.setAttribute("data-zoom", "drag");
+                panStartX = t[0].clientX;
+                panStartY = t[0].clientY;
+                panStartTranslateX = translateX;
+                panStartTranslateY = translateY;
+              }
+            }
+          }
+        },
+        { passive: false }
+      );
+
+      overlay.addEventListener(
+        "touchmove",
+        e => {
+          const t = e.touches;
+          if (t.length === 2) {
+            e.preventDefault();
+            const dist = Math.hypot(
+              t[1].clientX - t[0].clientX,
+              t[1].clientY - t[0].clientY
+            );
+            const oldScale = currentScale;
+            currentScale = Math.min(
+              4,
+              Math.max(1, initialScale * (dist / initialDist))
+            );
+
+            // Zoom to the geometric center of the two fingers
+            const midX = (t[0].clientX + t[1].clientX) / 2;
+            const midY = (t[0].clientY + t[1].clientY) / 2;
+            const ox = overlay.clientWidth / 2;
+            const oy = overlay.clientHeight / 2;
+            translateX =
+              (midX - ox) * (1 / currentScale - 1 / oldScale) + translateX;
+            translateY =
+              (midY - oy) * (1 / currentScale - 1 / oldScale) + translateY;
+            clampTranslate();
+            applyTransform();
+          } else if (t.length === 1) {
+            if (currentScale > 1) {
+              e.preventDefault();
+              image.setAttribute("data-zoom", "drag");
+              translateX =
+                panStartTranslateX + (t[0].clientX - panStartX) / currentScale;
+              translateY =
+                panStartTranslateY + (t[0].clientY - panStartY) / currentScale;
+              clampTranslate();
+              applyTransform();
+            } else {
+              e.preventDefault();
+            }
+          }
+        },
+        { passive: false }
+      );
+
+      overlay.addEventListener("touchend", e => {
+        if (e.touches.length === 0) {
+          if (currentScale > 1) {
+            image.setAttribute("data-zoom", "in");
+          } else {
+            image.removeAttribute("data-zoom");
+          }
+          if (currentScale <= 1.05) resetTransform();
+        }
+      });
+
+      overlay.addEventListener("touchcancel", e => {
+        if (e.touches.length === 0) {
+          if (currentScale > 1) {
+            image.setAttribute("data-zoom", "in");
+          } else {
+            image.removeAttribute("data-zoom");
+          }
+          if (currentScale <= 1.05) resetTransform();
+        }
+      });
+
+      overlay.addEventListener(
+        "wheel",
+        e => {
+          e.preventDefault();
+          const oldScale = currentScale;
+          const delta = -e.deltaY * 0.001;
+          currentScale = Math.min(4, Math.max(1, currentScale * (1 + delta)));
+
+          if (currentScale <= 1.05) {
+            resetTransform();
+          } else {
+            image.setAttribute("data-zoom", "in");
+            // Zoom to cursor: adjust translate so the point under cursor stays fixed
+            const ox = overlay.clientWidth / 2;
+            const oy = overlay.clientHeight / 2;
+            translateX =
+              (e.clientX - ox) * (1 / currentScale - 1 / oldScale) + translateX;
+            translateY =
+              (e.clientY - oy) * (1 / currentScale - 1 / oldScale) + translateY;
+            clampTranslate();
+            applyTransform();
+          }
+        },
+        { passive: false }
+      );
+
+      let isMouseDown = false;
+      let mouseStartX = 0;
+      let mouseStartY = 0;
+
+      overlay.addEventListener("mousedown", e => {
+        if (e.button !== 0 || currentScale <= 1) return;
+        if (e.target.closest("button")) return;
+        isMouseDown = true;
+        mouseStartX = e.clientX;
+        mouseStartY = e.clientY;
+        panStartTranslateX = translateX;
+        panStartTranslateY = translateY;
+        image.setAttribute("data-zoom", "drag");
+        e.preventDefault();
+      });
+
+      function onMouseMove(e) {
+        if (!isMouseDown || !overlay) return;
+        translateX =
+          panStartTranslateX + (e.clientX - mouseStartX) / currentScale;
+        translateY =
+          panStartTranslateY + (e.clientY - mouseStartY) / currentScale;
+        clampTranslate();
+        applyTransform();
+      }
+
+      function onMouseUp() {
+        if (!isMouseDown) return;
+        isMouseDown = false;
+        if (currentScale > 1) {
+          image.setAttribute("data-zoom", "in");
+        } else {
+          image.removeAttribute("data-zoom");
+        }
+      }
+
+      document.addEventListener("mousemove", onMouseMove);
+      document.addEventListener("mouseup", onMouseUp);
+      removeDragListeners = () => {
+        document.removeEventListener("mousemove", onMouseMove);
+        document.removeEventListener("mouseup", onMouseUp);
+      };
+
+      document.body.appendChild(overlay);
+      document.documentElement.style.overflow = "hidden";
+      document.addEventListener("keydown", onKeyDown);
+      window.__closeLightbox = close;
+
+      requestAnimationFrame(() => overlay?.classList.add("opacity-100"));
+      closeButton.focus();
+    }
+
+    function close() {
+      if (!overlay) return;
+      const el = overlay;
+      overlay = null;
+      el.classList.add("pointer-events-none");
+      window.__closeLightbox = null;
+
+      document.removeEventListener("keydown", onKeyDown);
+      removeDragListeners?.();
+      removeDragListeners = null;
+      document.documentElement.style.overflow = "";
+      lastFocused?.focus();
+      lastFocused = null;
+
+      if (prefersReducedMotion()) {
+        el.remove();
+        return;
+      }
+      const remove = () => el.remove();
+      el.addEventListener("transitionend", remove, { once: true });
+      setTimeout(remove, 250); // fallback in case transitionend never fires
+      el.classList.remove("opacity-100");
+    }
+
+    function onKeyDown(e) {
+      if (e.key === "Escape") {
+        close();
+      } else if (e.key === "Tab") {
+        trapFocus(e);
+      }
+    }
+
+    // Keep keyboard focus inside the open dialog.
+    function trapFocus(e) {
+      if (!overlay) return;
+      const focusables = overlay.querySelectorAll(
+        'a[href], button, [tabindex]:not([tabindex="-1"])'
+      );
+      if (focusables.length === 0) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+
+    function triggerFromEvent(e) {
+      const image = e.target.closest("img");
+      if (!image || !article.contains(image) || image.closest("a")) return null;
+      return image;
+    }
+
+    function activate(image) {
+      open(image.currentSrc || image.src, image.alt, image);
+    }
+
+    article.addEventListener("click", e => {
+      const image = triggerFromEvent(e);
+      if (!image) return;
+      e.preventDefault();
+      activate(image);
+    });
+
+    article.addEventListener("keydown", e => {
+      if (e.key !== "Enter" && e.key !== " " && e.key !== "Spacebar") return;
+      const image = triggerFromEvent(e);
+      if (!image) return;
+      e.preventDefault();
+      activate(image);
+    });
+  }
+  initLightbox();
+
+  if (!window.__lightboxSwapBound) {
+    window.__lightboxSwapBound = true;
+    document.addEventListener("astro:before-swap", () =>
+      window.__closeLightbox?.()
+    );
+  }
+
+  document.addEventListener("astro:after-swap", () =>
+    window.scrollTo({ left: 0, top: 0, behavior: "instant" })
+  );
+</script>
