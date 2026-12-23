@@ -14,6 +14,8 @@ npm run dev
 
 Open the URL shown in the terminal. Posts are in `src/content/posts`; Markdown frontmatter supplies `title`, `pubDatetime`, `description`, and `tags`. Place images in `public/note-assets` and use `/blogs/note-assets/...` paths. `astro-paper.config.ts` contains site and social settings.
 
+LXGW WenKai is split into commonly used character shards with the original font as a fallback for other characters. New characters remain available without regenerating the shards, but may cause the full fallback font to download. To rebuild the shards based on the current content, install Python packages `fonttools` and `brotli`, then run `python tools/split_wenkai.py`. Include the regenerated CSS and font files when committing.
+
 ## Publish
 
 Commit and push source changes from `D:\blogs`. Then run:

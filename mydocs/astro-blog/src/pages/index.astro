@@ -1,5 +1,6 @@
 ---
 import { getCollection } from "astro:content";
+import { Image } from "astro:assets";
 import { getRelativeLocaleUrl } from "astro:i18n";
 import IconRss from "@/assets/icons/IconRss.svg";
 import IconArrowRight from "@/assets/icons/IconArrowRight.svg";
@@ -58,7 +59,7 @@ const homePath = getRelativeLocaleUrl(locale, "");
           <p>I am currently a first-year master's student at the <a href="http://mse.hust.edu.cn/">School of Mechanical Science and Engineering</a>, <a href="https://www.hust.edu.cn/">Huazhong University of Science and Technology (HUST)</a>.</p>
           <p class="mt-2">Here I share my journey of learning new technologies, thoughts and reflections on life, and my adventures in exploring hand-brewed coffee ☕.</p>
         </div>
-        <img src={portrait.src} alt="Wayne's blog profile" width="144" height="144" class="order-first aspect-square h-auto w-[70vw] max-w-full shrink-0 self-center object-cover sm:h-52 sm:w-52" />
+        <Image src={portrait} alt="Wayne's blog profile" width={960} height={960} widths={[320, 480, 640, 960]} sizes="(min-width: 640px) 208px, 70vw" format="webp" loading="eager" class="order-first aspect-square h-auto w-[70vw] max-w-full shrink-0 self-center object-cover sm:h-52 sm:w-52" />
       </div>
       {
         socials.length > 0 && (

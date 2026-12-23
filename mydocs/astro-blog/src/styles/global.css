@@ -1,13 +1,8 @@
 @import "tailwindcss";
 @import "./theme.css";
 @import "./typography.css";
+@import "./wenkai-shards.css";
 @import "rehype-callouts/theme/obsidian";
-
-@font-face {
-  font-family: "LXGW WenKai";
-  src: url("../assets/fonts/lxgw-wenkai.woff2") format("woff2");
-  font-display: swap;
-}
 
 @font-face {
   font-family: "JetBrains Mono";
