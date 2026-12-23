@@ -28,17 +28,13 @@ const {
 
 const t = useTranslations(Astro.currentLocale);
 
-const isModified = modDatetime && modDatetime > pubDatetime;
-
-const datetime = dayjs(isModified ? modDatetime : pubDatetime).tz(
-  resolveTimezone(postTimezone ?? config.site.timezone)
-);
-
-const date = datetime.format("D MMM, YYYY");
+const published = dayjs(pubDatetime).tz(resolveTimezone(postTimezone ?? config.site.timezone));
+const isModified = modDatetime && dayjs(modDatetime).valueOf() > dayjs(pubDatetime).valueOf();
+const updated = isModified ? dayjs(modDatetime).tz(resolveTimezone(postTimezone ?? config.site.timezone)) : null;
 ---
 
 <div
-  class:list={["text-muted-foreground flex items-center gap-x-2", className]}
+  class:list={["text-muted-foreground flex flex-wrap items-center gap-x-2", className]}
 >
   <IconCalendar
     class:list={[
@@ -46,17 +42,12 @@ const date = datetime.format("D MMM, YYYY");
       { "scale-90": size === "sm" },
     ]}
   />
-  {
-    isModified && (
-      <span class:list={["text-sm", { "sm:text-base": size === "lg" }]}>
-        {t.post.updatedAt}:
-      </span>
-    )
-  }
+  <span class:list={["text-sm", { "sm:text-base": size === "lg" }]}>Published:</span>
   <time
     class:list={["text-sm", { "sm:text-base": size === "lg" }]}
-    datetime={datetime.toISOString()}
+    datetime={published.toISOString()}
   >
-    {date}
+    {published.format("D MMM, YYYY")}
   </time>
+  {updated && <><span aria-hidden="true">·</span><span class:list={["text-sm", { "sm:text-base": size === "lg" }]}>{t.post.updatedAt}:</span><time class:list={["text-sm", { "sm:text-base": size === "lg" }]} datetime={updated.toISOString()}>{updated.format("D MMM, YYYY")}</time></>}
 </div>

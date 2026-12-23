@@ -14,6 +14,10 @@ npm run dev
 
 Open the URL shown in the terminal. Posts are in `src/content/posts`; Markdown frontmatter supplies `title`, `pubDatetime`, `description`, and `tags`. Place images in `public/note-assets` and use `/blogs/note-assets/...` paths. `astro-paper.config.ts` contains site and social settings.
 
+### Automatic publication dates
+
+Install the Git hook once per clone with `python tools/install-git-hook.py`. When a new Markdown post is first committed, the hook sets `pubDatetime` to the current time in UTC. Later commits modifying that post update `modDatetime` and keep `pubDatetime` unchanged. Posts are ordered by `pubDatetime`; both dates are displayed when the post has been updated. The site displays dates in the `Asia/Shanghai` timezone. Keep a valid `pubDatetime` placeholder for previews before the first commit. Stage complete post files: the hook stops if a changed post has unstaged changes. Hooks do not run for commits made directly on GitHub or with hooks disabled. Scheduled posts can be committed first, then their desired `pubDatetime` set in a later commit.
+
 LXGW WenKai is split into commonly used character shards with the original font as a fallback for other characters. New characters remain available without regenerating the shards, but may cause the full fallback font to download. To rebuild the shards based on the current content, install Python packages `fonttools` and `brotli`, then run `python tools/split_wenkai.py`. Include the regenerated CSS and font files when committing.
 
 ## Publish
