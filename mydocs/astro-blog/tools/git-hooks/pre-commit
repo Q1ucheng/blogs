@@ -2,3 +2,4 @@
 set -e
 repo_root=$(git rev-parse --show-toplevel)
 node "$repo_root/mydocs/astro-blog/tools/date-new-posts.mjs"
+python "$repo_root/mydocs/astro-blog/tools/refresh-bangumi-on-commit.py"

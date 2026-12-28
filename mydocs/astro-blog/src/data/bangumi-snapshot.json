@@ -1,0 +1,355 @@
+{
+  "updatedAt": "2026-12-28T09:21:22.978927+00:00",
+  "items": [
+    {
+      "id": 292970,
+      "status": 3,
+      "rating": 0,
+      "name": "魔女の旅々",
+      "nameCn": "魔女之旅",
+      "date": "2020-10-02",
+      "episodes": 12,
+      "image": "https://lain.bgm.tv/r/400/pic/cover/l/99/17/292970_mxMxx.jpg"
+    },
+    {
+      "id": 315069,
+      "status": 2,
+      "rating": 10,
+      "name": "ホリミヤ",
+      "nameCn": "堀与宫村",
+      "date": "2021-01-09",
+      "episodes": 13,
+      "image": "https://lain.bgm.tv/r/400/pic/cover/l/23/a2/315069_2zYW6.jpg"
+    },
+    {
+      "id": 400602,
+      "status": 1,
+      "rating": 0,
+      "name": "葬送のフリーレン",
+      "nameCn": "葬送的芙莉莲",
+      "date": "2023-09-29",
+      "episodes": 28,
+      "image": "https://lain.bgm.tv/r/400/pic/cover/l/13/c5/400602_ZI8Y9.jpg"
+    },
+    {
+      "id": 10380,
+      "status": 1,
+      "rating": 0,
+      "name": "STEINS;GATE",
+      "nameCn": "命运石之门",
+      "date": "2011-04-06",
+      "episodes": 25,
+      "image": "https://lain.bgm.tv/r/400/pic/cover/l/a9/79/10380_YwP4R.jpg"
+    },
+    {
+      "id": 140001,
+      "status": 1,
+      "rating": 0,
+      "name": "Re:ゼロから始める異世界生活",
+      "nameCn": "Re：从零开始的异世界生活",
+      "date": "2016-04-03",
+      "episodes": 25,
+      "image": "https://lain.bgm.tv/r/400/pic/cover/l/cb/78/140001_Ew1mo.jpg"
+    },
+    {
+      "id": 213816,
+      "status": 2,
+      "rating": 10,
+      "name": "ReLIFE 完結編",
+      "nameCn": "ReLIFE 完结篇",
+      "date": "2018-03-21",
+      "episodes": 4,
+      "image": "https://lain.bgm.tv/r/400/pic/cover/l/55/63/213816_y91Nb.jpg"
+    },
+    {
+      "id": 126173,
+      "status": 2,
+      "rating": 10,
+      "name": "ReLIFE",
+      "nameCn": "",
+      "date": "2016-07-01",
+      "episodes": 13,
+      "image": "https://lain.bgm.tv/r/400/pic/cover/l/e0/a2/126173_II0Y1.jpg"
+    },
+    {
+      "id": 309311,
+      "status": 2,
+      "rating": 10,
+      "name": "Cyberpunk: Edgerunners",
+      "nameCn": "赛博朋克：边缘行者",
+      "date": "2022-09-13",
+      "episodes": 10,
+      "image": "https://lain.bgm.tv/r/400/pic/cover/l/39/83/309311_dJU58.jpg"
+    },
+    {
+      "id": 90880,
+      "status": 2,
+      "rating": 10,
+      "name": "たまこラブストーリー",
+      "nameCn": "玉子爱情故事",
+      "date": "2014-04-26",
+      "episodes": 1,
+      "image": "https://lain.bgm.tv/r/400/pic/cover/l/59/8d/90880_NYUDd.jpg"
+    },
+    {
+      "id": 55113,
+      "status": 2,
+      "rating": 10,
+      "name": "たまこまーけっと",
+      "nameCn": "玉子市场",
+      "date": "2013-01-09",
+      "episodes": 12,
+      "image": "https://lain.bgm.tv/r/400/pic/cover/l/f8/7f/55113_TR5Is.jpg"
+    },
+    {
+      "id": 289138,
+      "status": 2,
+      "rating": 10,
+      "name": "岸辺露伴は動かない OVA",
+      "nameCn": "岸边露伴一动不动 OVA",
+      "date": "2020-03-25",
+      "episodes": 2,
+      "image": "https://lain.bgm.tv/r/400/pic/cover/l/8a/f9/289138_vFI8v.jpg"
+    },
+    {
+      "id": 639938,
+      "status": 2,
+      "rating": 10,
+      "name": "スティール・ボール・ラン ジョジョの奇妙な冒険 2nd & 3rd STAGE",
+      "nameCn": "飙马野郎 JOJO的奇妙冒险 第二&第三赛段",
+      "date": "2026-09-25",
+      "episodes": 11,
+      "image": "https://lain.bgm.tv/r/400/pic/cover/l/ab/4f/639938_2JKQ7.jpg"
+    },
+    {
+      "id": 551918,
+      "status": 2,
+      "rating": 10,
+      "name": "スティール・ボール・ラン ジョジョの奇妙な冒険 1st STAGE",
+      "nameCn": "飙马野郎 JOJO的奇妙冒险 第一赛段",
+      "date": "2026-03-19",
+      "episodes": 1,
+      "image": "https://lain.bgm.tv/r/400/pic/cover/l/31/06/551918_k5ppS.jpg"
+    },
+    {
+      "id": 85631,
+      "status": 2,
+      "rating": 10,
+      "name": "ジョジョの奇妙な冒険 スターダストクルセイダース",
+      "nameCn": "JOJO的奇妙冒险 星尘斗士",
+      "date": "2014-04-04",
+      "episodes": 24,
+      "image": "https://lain.bgm.tv/r/400/pic/cover/l/6b/c7/85631_Gi7oH.jpg"
+    },
+    {
+      "id": 395782,
+      "status": 2,
+      "rating": 10,
+      "name": "ジョジョの奇妙な冒険 ストーンオーシャン 第3クール",
+      "nameCn": "JOJO的奇妙冒险 石之海 第3部分",
+      "date": "2023-01-06",
+      "episodes": 14,
+      "image": "https://lain.bgm.tv/r/400/pic/cover/l/f7/40/395782_2KxQx.jpg"
+    },
+    {
+      "id": 235128,
+      "status": 2,
+      "rating": 10,
+      "name": "ジョジョの奇妙な冒険 黄金の風",
+      "nameCn": "JOJO的奇妙冒险 黄金之风",
+      "date": "2018-10-05",
+      "episodes": 39,
+      "image": "https://lain.bgm.tv/r/400/pic/cover/l/42/29/235128_RYOcp.jpg"
+    },
+    {
+      "id": 43558,
+      "status": 2,
+      "rating": 10,
+      "name": "ジョジョの奇妙な冒険",
+      "nameCn": "JOJO的奇妙冒险",
+      "date": "2012-10-05",
+      "episodes": 26,
+      "image": "https://lain.bgm.tv/r/400/pic/cover/l/23/5d/43558_ECoSc.jpg"
+    },
+    {
+      "id": 375913,
+      "status": 2,
+      "rating": 10,
+      "name": "ジョジョの奇妙な冒険 ストーンオーシャン 第2クール",
+      "nameCn": "JOJO的奇妙冒险 石之海 第2部分",
+      "date": "2022-10-07",
+      "episodes": 12,
+      "image": "https://lain.bgm.tv/r/400/pic/cover/l/84/a6/375913_ApBCz.jpg"
+    },
+    {
+      "id": 332261,
+      "status": 2,
+      "rating": 10,
+      "name": "ジョジョの奇妙な冒険 ストーンオーシャン",
+      "nameCn": "JOJO的奇妙冒险 石之海",
+      "date": "2022-01-07",
+      "episodes": 12,
+      "image": "https://lain.bgm.tv/r/400/pic/cover/l/d6/4f/332261_szZEK.jpg"
+    },
+    {
+      "id": 150490,
+      "status": 2,
+      "rating": 10,
+      "name": "ジョジョの奇妙な冒険 ダイヤモンドは砕けない",
+      "nameCn": "JOJO的奇妙冒险 不灭钻石",
+      "date": "2016-04-01",
+      "episodes": 39,
+      "image": "https://lain.bgm.tv/r/400/pic/cover/l/d0/d5/150490_h8ffV.jpg"
+    },
+    {
+      "id": 113292,
+      "status": 2,
+      "rating": 10,
+      "name": "ジョジョの奇妙な冒険 スターダストクルセイダース エジプト編",
+      "nameCn": "JOJO的奇妙冒险 星尘斗士 埃及篇",
+      "date": "2015-01-09",
+      "episodes": 24,
+      "image": "https://lain.bgm.tv/r/400/pic/cover/l/1b/e9/113292_z4z21.jpg"
+    },
+    {
+      "id": 61534,
+      "status": 2,
+      "rating": 10,
+      "name": "ジョジョの奇妙な冒険 ファントムブラッド",
+      "nameCn": "JOJO的奇妙冒险 幻影血脉",
+      "date": "2007-02-17",
+      "episodes": 1,
+      "image": "https://lain.bgm.tv/r/400/pic/cover/l/61/c0/61534_6vlKR.jpg"
+    },
+    {
+      "id": 470660,
+      "status": 2,
+      "rating": 10,
+      "name": "劇場版 チェンソーマン レゼ篇",
+      "nameCn": "剧场版 链锯人 蕾塞篇",
+      "date": "2025-09-19",
+      "episodes": 1,
+      "image": "https://lain.bgm.tv/r/400/pic/cover/l/e0/d8/470660_uLY5M.jpg"
+    },
+    {
+      "id": 321885,
+      "status": 2,
+      "rating": 10,
+      "name": "チェンソーマン",
+      "nameCn": "链锯人",
+      "date": "2022-10-11",
+      "episodes": 12,
+      "image": "https://lain.bgm.tv/r/400/pic/cover/l/26/b4/321885_92uzU.jpg"
+    },
+    {
+      "id": 398951,
+      "status": 2,
+      "rating": 9,
+      "name": "その着せ替え人形は恋をする Season 2",
+      "nameCn": "更衣人偶坠入爱河 第二季",
+      "date": "2025-07-05",
+      "episodes": 12,
+      "image": "https://lain.bgm.tv/r/400/pic/cover/l/38/44/398951_M97dM.jpg"
+    },
+    {
+      "id": 333158,
+      "status": 2,
+      "rating": 9,
+      "name": "その着せ替え人形は恋をする",
+      "nameCn": "更衣人偶坠入爱河",
+      "date": "2022-01-08",
+      "episodes": 12,
+      "image": "https://lain.bgm.tv/r/400/pic/cover/l/9c/4d/333158_PA0F4.jpg"
+    },
+    {
+      "id": 331559,
+      "status": 2,
+      "rating": 9,
+      "name": "劇場版 呪術廻戦 0",
+      "nameCn": "剧场版 咒术回战 0",
+      "date": "2021-12-24",
+      "episodes": 1,
+      "image": "https://lain.bgm.tv/r/400/pic/cover/l/14/be/331559_Cib1m.jpg"
+    },
+    {
+      "id": 472741,
+      "status": 2,
+      "rating": 9,
+      "name": "呪術廻戦 死滅回游 前編",
+      "nameCn": "咒术回战 死灭回游 前篇",
+      "date": "2026-01-08",
+      "episodes": 12,
+      "image": "https://lain.bgm.tv/r/400/pic/cover/l/ab/77/472741_MqsB8.jpg"
+    },
+    {
+      "id": 616668,
+      "status": 2,
+      "rating": 9,
+      "name": "呪術廻戦 死滅回游 後編",
+      "nameCn": "咒术回战 死灭回游 后篇",
+      "date": null,
+      "episodes": 0,
+      "image": "https://lain.bgm.tv/r/400/pic/cover/l/5f/c2/616668_ZVzQ3.jpg"
+    },
+    {
+      "id": 582014,
+      "status": 2,
+      "rating": 9,
+      "name": "劇場版 呪術廻戦『渋谷事変 特別編集版』×『死滅回游 先行上映』",
+      "nameCn": "剧场版 咒术回战《涩谷事变 特别剪辑版》×《死灭回游 先行上映》",
+      "date": "2025-11-07",
+      "episodes": 1,
+      "image": "https://lain.bgm.tv/r/400/pic/cover/l/82/47/582014_igV99.jpg"
+    },
+    {
+      "id": 294993,
+      "status": 2,
+      "rating": 9,
+      "name": "呪術廻戦",
+      "nameCn": "咒术回战",
+      "date": "2020-10-02",
+      "episodes": 24,
+      "image": "https://lain.bgm.tv/r/400/pic/cover/l/60/fe/294993_JrrzK.jpg"
+    },
+    {
+      "id": 240287,
+      "status": 2,
+      "rating": 10,
+      "name": "ドラゴンボール超 ブロリー",
+      "nameCn": "龙珠超 布罗利",
+      "date": "2018-12-14",
+      "episodes": 1,
+      "image": "https://lain.bgm.tv/r/400/pic/cover/l/79/a4/240287_CQpr9.jpg"
+    },
+    {
+      "id": 132220,
+      "status": 2,
+      "rating": 10,
+      "name": "ドラゴンボール超",
+      "nameCn": "龙珠超",
+      "date": "2015-07-05",
+      "episodes": 131,
+      "image": "https://lain.bgm.tv/r/400/pic/cover/l/0d/a2/132220_E3vck.jpg"
+    },
+    {
+      "id": 9565,
+      "status": 2,
+      "rating": 10,
+      "name": "ドラゴンボール",
+      "nameCn": "龙珠",
+      "date": "1986-02-26",
+      "episodes": 153,
+      "image": "https://lain.bgm.tv/r/400/pic/cover/l/84/45/9565_s98m3.jpg"
+    },
+    {
+      "id": 9005,
+      "status": 2,
+      "rating": 10,
+      "name": "ドラゴンボールZ",
+      "nameCn": "龙珠Z",
+      "date": "1989-04-26",
+      "episodes": 291,
+      "image": "https://lain.bgm.tv/r/400/pic/cover/l/68/72/9005_XZmlL.jpg"
+    }
+  ]
+}

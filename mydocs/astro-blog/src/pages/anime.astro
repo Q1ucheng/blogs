@@ -1,0 +1,85 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Breadcrumb from "@/components/Breadcrumb.astro";
+import Main from "@/components/Main.astro";
+import Footer from "@/components/Footer.astro";
+import config from "@/config";
+import { getAnimeCollection } from "@/utils/bangumi";
+
+const { items, snapshotDate, snapshotReason } = await getAnimeCollection();
+const statuses = [{ id: 0, label: "All" }, { id: 2, label: "Completed" }, { id: 3, label: "Watching" }, { id: 1, label: "Plan to Watch" }, { id: 4, label: "On Hold" }, { id: 5, label: "Dropped" }];
+const statusName = (id: number) => statuses.find(status => status.id === id)?.label ?? "Other";
+---
+<Layout title={`Anime | ${config.site.title}`} description="Wayne's anime collection on Bangumi.">
+  <Header />
+  <Breadcrumb />
+  <Main pageTitle="Anime" pageDesc="A little collection of stories I've watched, loved, and hope to discover.">
+    <p class="anime-intro">From <a href="https://bgm.tv/user/1312000" target="_blank" rel="noopener noreferrer">Bangumi ↗</a> · {items.length} titles</p>
+    {snapshotDate && <p class="anime-notice">{snapshotReason === "development" ? "Local preview uses" : "Bangumi was unavailable when this site was built. Showing"} a saved collection from <time datetime={snapshotDate}>{snapshotDate.slice(0, 10)}</time>.</p>}
+    {items.length === 0 ? <p class="anime-empty">No public anime collections yet.</p> : <>
+      <div class="anime-filters" role="group" aria-label="Filter anime by collection status" data-anime-filters hidden>
+        {statuses.map(status => <button type="button" data-filter={status.id} aria-pressed={status.id === 0}>{status.label} <span>{status.id === 0 ? items.length : items.filter(item => item.status === status.id).length}</span></button>)}
+      </div>
+      <p class="anime-empty" data-anime-empty hidden>No titles in this category yet.</p>
+      <ul class="anime-grid" data-anime-grid>
+        {items.map(item => <li class="anime-card" data-status={item.status}>
+          <a href={`https://bgm.tv/subject/${item.id}`} target="_blank" rel="noopener noreferrer" aria-label={`${item.nameCn || item.name} on Bangumi`}>
+            <div class="anime-poster">{item.image ? <img src={item.image} alt="" loading="lazy" decoding="async" width="400" height="570" referrerpolicy="no-referrer" /> : <span>No cover</span>}</div>
+            <h2>{item.nameCn || item.name}</h2>
+          </a>
+          <p class="anime-meta"><span>{statusName(item.status)}</span>{item.date && <><span aria-hidden="true">·</span><span>{item.date.slice(0, 4)}</span></>}{item.episodes > 0 && <><span aria-hidden="true">·</span><span>{item.episodes} eps</span></>}</p>
+          {item.rating > 0 && <p class="anime-rating"><span aria-hidden="true">★</span> {item.rating}<span class="anime-rating-scale"> / 10</span><span class="sr-only"> personal rating</span></p>}
+        </li>)}
+      </ul>
+    </>}
+  </Main>
+  <Footer />
+</Layout>
+<style>
+  .anime-intro { margin-top: -1rem; color: var(--color-muted-foreground); font-size: .9rem; }
+  .anime-intro a { color: var(--color-accent); text-decoration: underline dashed; text-underline-offset: .2em; }
+  .anime-notice { margin-top: 1rem; font-size: .85rem; color: var(--color-muted-foreground); }
+  .anime-filters { display: flex; flex-wrap: wrap; gap: .4rem 1.1rem; margin: 2rem 0 1.5rem; border-bottom: 1px solid var(--color-border); }
+  .anime-filters[hidden] { display: none; }
+  .anime-filters button { padding: .45rem 0 .65rem; border-bottom: 2px solid transparent; color: var(--color-muted-foreground); cursor: pointer; font-size: .88rem; }
+  .anime-filters button:hover, .anime-filters button[aria-pressed="true"] { color: var(--color-accent); }
+  .anime-filters button[aria-pressed="true"] { border-bottom-color: var(--color-accent); }
+  .anime-filters span { font-size: .75rem; opacity: .8; }
+  .anime-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.8rem 1rem; }
+  .anime-card[hidden] { display: none; }
+  .anime-poster { aspect-ratio: 2 / 3; overflow: hidden; background: var(--color-muted); display: grid; place-items: center; color: var(--color-muted-foreground); font-size: .8rem; }
+  .anime-poster img { width: 100%; height: 100%; object-fit: cover; transition: transform .25s ease; }
+  .anime-card a:hover img { transform: scale(1.025); }
+  .anime-card h2 { margin-top: .55rem; font-weight: 600; line-height: 1.4; font-size: .95rem; overflow-wrap: anywhere; }
+  .anime-card a:hover h2 { color: var(--color-accent); }
+  .anime-meta { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .2rem; color: var(--color-muted-foreground); font-size: .75rem; }
+  .anime-rating { color: var(--color-accent); font-size: .8rem; margin-top: .2rem; }
+  .anime-rating-scale { color: var(--color-muted-foreground); }
+  .anime-empty { margin: 2rem 0; color: var(--color-muted-foreground); }
+  @media (min-width: 480px) { .anime-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (min-width: 700px) { .anime-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem 1.25rem; } }
+  @media (prefers-reduced-motion: reduce) { .anime-poster img { transition: none; } }
+</style>
+<script>
+  function initAnimeFilters() {
+    const filters = document.querySelector<HTMLElement>("[data-anime-filters]");
+    const grid = document.querySelector<HTMLElement>("[data-anime-grid]");
+    const empty = document.querySelector<HTMLElement>("[data-anime-empty]");
+    if (!filters || !grid || !empty || filters.dataset.ready) return;
+    filters.dataset.ready = "true";
+    filters.hidden = false;
+    filters.addEventListener("click", event => {
+      const button = (event.target as Element).closest<HTMLButtonElement>("button[data-filter]");
+      if (!button) return;
+      filters.querySelectorAll("button").forEach(item => item.setAttribute("aria-pressed", String(item === button)));
+      let visible = 0;
+      grid.querySelectorAll<HTMLElement>("[data-status]").forEach(card => {
+        card.hidden = button.dataset.filter !== "0" && card.dataset.status !== button.dataset.filter;
+        if (!card.hidden) visible++;
+      });
+      empty.hidden = visible !== 0;
+    });
+  }
+  document.addEventListener("astro:page-load", initAnimeFilters);
+</script>
